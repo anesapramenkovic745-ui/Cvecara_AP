@@ -130,6 +130,12 @@
     <Compile Include="Forms\FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormMojePorudzbine.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormMojePorudzbine.Designer.cs">
+      <DependentUpon>FormMojePorudzbine.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormPonuda.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -147,6 +153,12 @@
     </Compile>
     <Compile Include="Forms\FormTipovi.Designer.cs">
       <DependentUpon>FormTipovi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormRegistracija.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormRegistracija.Designer.cs">
+      <DependentUpon>FormRegistracija.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Cvece.cs" />
     <Compile Include="Models\Dobavljac.cs" />

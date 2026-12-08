@@ -15,15 +15,29 @@ namespace Cvecara_AP.Forms
 
             lblDobrodosli.Text = "Dobrodošli, " + Sesija.TrenutniKorisnik.KorisnickoIme + "!";
 
-            btnPonuda.Click += (s, e) => new FormPonuda().ShowDialog();
-            btnMojePorudzbine.Click += (s, e) => Uskoro("Moje porudžbine");
+            // meni, ikonice i kartice otvaraju iste forme
+            btnPonuda.Click += (s, e) => OtvoriPonudu();
+            lblIkonaPonuda.Click += (s, e) => OtvoriPonudu();
+            btnKarticaPonuda.Click += (s, e) => OtvoriPonudu();
+
+            btnMojePorudzbine.Click += (s, e) => OtvoriPorudzbine();
+            lblIkonaPorudzbine.Click += (s, e) => OtvoriPorudzbine();
+            btnKarticaPorudzbine.Click += (s, e) => OtvoriPorudzbine();
+
             btnOdjava.Click += btnOdjava_Click;
+            lblIkonaOdjava.Click += btnOdjava_Click;
+
             this.FormClosed += FormKupac_FormClosed;
         }
 
-        private void Uskoro(string naziv)
+        private void OtvoriPonudu()
         {
-            MessageBox.Show("Deo \"" + naziv + "\" pravimo u narednom koraku.");
+            new FormPonuda().ShowDialog();
+        }
+
+        private void OtvoriPorudzbine()
+        {
+            new FormMojePorudzbine().ShowDialog();
         }
 
         private void btnOdjava_Click(object sender, EventArgs e)

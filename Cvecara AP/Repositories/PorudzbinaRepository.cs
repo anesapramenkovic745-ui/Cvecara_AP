@@ -15,20 +15,20 @@ namespace Cvecara_AP.Repositories
             List<Porudzbina> lista = new List<Porudzbina>();
 
             string sql =
-                "SELECT p.porudzbina_id, CONCAT(k.ime, ' ', IFNULL(k.prezime, '')) AS kupac, " +
+                "SELECT p.porudzbine_id AS porudzbina_id, CONCAT(k.ime, ' ', IFNULL(k.prezime, '')) AS kupac, " +
                 "p.datum, p.ukupna_cena " +
                 "FROM porudzbine p JOIN korisnici k ON k.korisnici_id = p.kupac_id " +
                 "WHERE 1 = 1 ";
 
             if (!string.IsNullOrWhiteSpace(tekst))
                 sql += "AND (k.ime LIKE @tekst OR k.prezime LIKE @tekst " +
-                       "OR CAST(p.porudzbina_id AS CHAR) = @broj) ";
+                       "OR CAST(p.porudzbine_id AS CHAR) = @broj) ";
             if (od.HasValue)
                 sql += "AND p.datum >= @od ";
             if (@do.HasValue)
                 sql += "AND p.datum <= @do ";
 
-            sql += "ORDER BY p.porudzbina_id";
+            sql += "ORDER BY p.porudzbine_id";
 
             using (MySqlConnection conn = Konekcija.NapraviKonekciju())
             using (MySqlCommand cmd = new MySqlCommand(sql, conn))
@@ -48,12 +48,35 @@ namespace Cvecara_AP.Repositories
                 {
                     while (r.Read())
                     {
-                        Porudzbina p = new Porudzbina();
-                        p.PorudzbinaId = Convert.ToInt32(r["porudzbina_id"]);
-                        p.Kupac = r["kupac"].ToString();
-                        p.Datum = Convert.ToDateTime(r["datum"]);
-                        p.UkupnaCena = Convert.ToDecimal(r["ukupna_cena"]);
-                        lista.Add(p);
+                        lista.Add(NapraviPorudzbinu(r));
+                    }
+                }
+            }
+            return lista;
+        }
+
+        // Porudžbine jednog kupca (za kupca: "Moje porudžbine")
+        public List<Porudzbina> VratiZaKupca(int kupacId)
+        {
+            List<Porudzbina> lista = new List<Porudzbina>();
+
+            string sql =
+                "SELECT p.porudzbine_id AS porudzbina_id, CONCAT(k.ime, ' ', IFNULL(k.prezime, '')) AS kupac, " +
+                "p.datum, p.ukupna_cena " +
+                "FROM porudzbine p JOIN korisnici k ON k.korisnici_id = p.kupac_id " +
+                "WHERE p.kupac_id = @kupac " +
+                "ORDER BY p.porudzbine_id DESC";
+
+            using (MySqlConnection conn = Konekcija.NapraviKonekciju())
+            using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@kupac", kupacId);
+                conn.Open();
+                using (MySqlDataReader r = cmd.ExecuteReader())
+                {
+                    while (r.Read())
+                    {
+                        lista.Add(NapraviPorudzbinu(r));
                     }
                 }
             }
@@ -160,6 +183,16 @@ namespace Cvecara_AP.Repositories
                     }
                 }
             }
+        }
+
+        private Porudzbina NapraviPorudzbinu(MySqlDataReader r)
+        {
+            Porudzbina p = new Porudzbina();
+            p.PorudzbinaId = Convert.ToInt32(r["porudzbina_id"]);
+            p.Kupac = r["kupac"].ToString();
+            p.Datum = Convert.ToDateTime(r["datum"]);
+            p.UkupnaCena = Convert.ToDecimal(r["ukupna_cena"]);
+            return p;
         }
     }
 }

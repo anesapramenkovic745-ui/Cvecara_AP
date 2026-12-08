@@ -17,7 +17,6 @@ namespace Cvecara_AP.Repositories
             using (MySqlConnection conn = Konekcija.NapraviKonekciju())
             using (MySqlCommand cmd = new MySqlCommand(sql, conn))
             {
-                // parametrizovan upit (štiti od SQL injection-a)
                 cmd.Parameters.AddWithValue("@ime", korisnickoIme);
                 cmd.Parameters.AddWithValue("@lozinka", lozinka);
 
@@ -40,6 +39,64 @@ namespace Cvecara_AP.Repositories
                 }
             }
             return null;
+        }
+
+        // Da li korisničko ime već postoji
+        public bool KorisnickoImePostoji(string korisnickoIme)
+        {
+            string sql = "SELECT COUNT(*) FROM korisnici_aplikacije WHERE korisnicko_ime = @ime";
+            using (MySqlConnection conn = Konekcija.NapraviKonekciju())
+            using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@ime", korisnickoIme);
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
+        // Registruje novog kupca: red u korisnici + red u korisnici_aplikacije (transakcija)
+        public void Registruj(Korisnik kupac, string korisnickoIme, string lozinka)
+        {
+            using (MySqlConnection conn = Konekcija.NapraviKonekciju())
+            {
+                conn.Open();
+                using (MySqlTransaction tran = conn.BeginTransaction())
+                {
+                    try
+                    {
+                        long noviId;
+                        using (MySqlCommand cmd = new MySqlCommand(
+                            "INSERT INTO korisnici (ime, prezime, email, telefon, adresa, tip) " +
+                            "VALUES (@ime, @prezime, @email, @telefon, @adresa, 'KUPAC')", conn, tran))
+                        {
+                            cmd.Parameters.AddWithValue("@ime", kupac.Ime);
+                            cmd.Parameters.AddWithValue("@prezime", kupac.Prezime);
+                            cmd.Parameters.AddWithValue("@email", kupac.Email);
+                            cmd.Parameters.AddWithValue("@telefon", kupac.Telefon);
+                            cmd.Parameters.AddWithValue("@adresa", kupac.Adresa);
+                            cmd.ExecuteNonQuery();
+                            noviId = cmd.LastInsertedId;
+                        }
+
+                        using (MySqlCommand cmd = new MySqlCommand(
+                            "INSERT INTO korisnici_aplikacije (korisnicko_ime, lozinka, uloga, kupac_id) " +
+                            "VALUES (@ime, @lozinka, 'KUPAC', @kupac)", conn, tran))
+                        {
+                            cmd.Parameters.AddWithValue("@ime", korisnickoIme);
+                            cmd.Parameters.AddWithValue("@lozinka", lozinka);
+                            cmd.Parameters.AddWithValue("@kupac", noviId);
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        tran.Commit();
+                    }
+                    catch
+                    {
+                        tran.Rollback();
+                        throw;
+                    }
+                }
+            }
         }
     }
 }

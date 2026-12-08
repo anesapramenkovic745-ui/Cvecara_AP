@@ -92,7 +92,13 @@ namespace Cvecara_AP.Forms
 
         private void lblRegistracija_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Registraciju pravimo u jednom od narednih koraka.");
+            FormRegistracija forma = new FormRegistracija();
+            if (forma.ShowDialog() == DialogResult.OK)
+            {
+                txtKorisnickoIme.Text = forma.NovoKorisnickoIme;
+                txtLozinka.Clear();
+                txtLozinka.Focus();
+            }
         }
     }
 }
