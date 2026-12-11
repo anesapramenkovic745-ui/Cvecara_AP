@@ -19,6 +19,13 @@
         {
             this.pnlMeni = new System.Windows.Forms.Panel();
             this.lblLogo = new System.Windows.Forms.Label();
+            this.pnlLinijaMeni = new System.Windows.Forms.Panel();
+            this.lblIkonaKupci = new System.Windows.Forms.Label();
+            this.lblIkonaDobavljaci = new System.Windows.Forms.Label();
+            this.lblIkonaTipovi = new System.Windows.Forms.Label();
+            this.lblIkonaCvece = new System.Windows.Forms.Label();
+            this.lblIkonaPorudzbine = new System.Windows.Forms.Label();
+            this.lblIkonaOdjava = new System.Windows.Forms.Label();
             this.btnKupci = new System.Windows.Forms.Button();
             this.btnDobavljaci = new System.Windows.Forms.Button();
             this.btnTipovi = new System.Windows.Forms.Button();
@@ -27,140 +34,393 @@
             this.btnOdjava = new System.Windows.Forms.Button();
             this.pnlSadrzaj = new System.Windows.Forms.Panel();
             this.lblDobrodosli = new System.Windows.Forms.Label();
+            this.lblOpis = new System.Windows.Forms.Label();
+            this.pnlRazdelnik = new System.Windows.Forms.Panel();
+            this.pnlStatKupci = new System.Windows.Forms.Panel();
+            this.lblBrojKupci = new System.Windows.Forms.Label();
+            this.lblNazivKupci = new System.Windows.Forms.Label();
+            this.pnlStatCvece = new System.Windows.Forms.Panel();
+            this.lblBrojCvece = new System.Windows.Forms.Label();
+            this.lblNazivCvece = new System.Windows.Forms.Label();
+            this.pnlStatPorudzbine = new System.Windows.Forms.Panel();
+            this.lblBrojPorudzbine = new System.Windows.Forms.Label();
+            this.lblNazivPorudzbine = new System.Windows.Forms.Label();
+            this.lblFooter = new System.Windows.Forms.Label();
             this.pnlMeni.SuspendLayout();
             this.pnlSadrzaj.SuspendLayout();
+            this.pnlStatKupci.SuspendLayout();
+            this.pnlStatCvece.SuspendLayout();
+            this.pnlStatPorudzbine.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlMeni
             // 
-            this.pnlMeni.BackColor = System.Drawing.Color.FromArgb(214, 51, 108);
+            this.pnlMeni.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.pnlMeni.Controls.Add(this.lblIkonaOdjava);
+            this.pnlMeni.Controls.Add(this.lblIkonaPorudzbine);
+            this.pnlMeni.Controls.Add(this.lblIkonaCvece);
+            this.pnlMeni.Controls.Add(this.lblIkonaTipovi);
+            this.pnlMeni.Controls.Add(this.lblIkonaDobavljaci);
+            this.pnlMeni.Controls.Add(this.lblIkonaKupci);
             this.pnlMeni.Controls.Add(this.btnOdjava);
             this.pnlMeni.Controls.Add(this.btnPorudzbine);
             this.pnlMeni.Controls.Add(this.btnCvece);
             this.pnlMeni.Controls.Add(this.btnTipovi);
             this.pnlMeni.Controls.Add(this.btnDobavljaci);
             this.pnlMeni.Controls.Add(this.btnKupci);
+            this.pnlMeni.Controls.Add(this.pnlLinijaMeni);
             this.pnlMeni.Controls.Add(this.lblLogo);
             this.pnlMeni.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMeni.Location = new System.Drawing.Point(0, 0);
             this.pnlMeni.Name = "pnlMeni";
-            this.pnlMeni.Size = new System.Drawing.Size(240, 650);
+            this.pnlMeni.Size = new System.Drawing.Size(250, 650);
             this.pnlMeni.TabIndex = 0;
             // 
             // lblLogo
             // 
             this.lblLogo.AutoSize = true;
             this.lblLogo.BackColor = System.Drawing.Color.Transparent;
-            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblLogo.Font = new System.Drawing.Font("Georgia", 22F, System.Drawing.FontStyle.Bold);
             this.lblLogo.ForeColor = System.Drawing.Color.White;
-            this.lblLogo.Location = new System.Drawing.Point(40, 30);
+            this.lblLogo.Location = new System.Drawing.Point(40, 40);
             this.lblLogo.Name = "lblLogo";
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "Cvećara";
             // 
+            // pnlLinijaMeni
+            // 
+            this.pnlLinijaMeni.BackColor = System.Drawing.Color.FromArgb(214, 120, 156);
+            this.pnlLinijaMeni.Location = new System.Drawing.Point(25, 100);
+            this.pnlLinijaMeni.Name = "pnlLinijaMeni";
+            this.pnlLinijaMeni.Size = new System.Drawing.Size(200, 1);
+            this.pnlLinijaMeni.TabIndex = 1;
+            // 
             // btnKupci
             // 
+            this.btnKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnKupci.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnKupci.FlatAppearance.BorderSize = 0;
             this.btnKupci.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKupci.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnKupci.Font = new System.Drawing.Font("Georgia", 11F);
             this.btnKupci.ForeColor = System.Drawing.Color.White;
-            this.btnKupci.Location = new System.Drawing.Point(0, 110);
+            this.btnKupci.Location = new System.Drawing.Point(15, 125);
             this.btnKupci.Name = "btnKupci";
-            this.btnKupci.Size = new System.Drawing.Size(240, 50);
-            this.btnKupci.TabIndex = 1;
+            this.btnKupci.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
+            this.btnKupci.Size = new System.Drawing.Size(220, 50);
+            this.btnKupci.TabIndex = 2;
             this.btnKupci.Text = "Kupci";
-            this.btnKupci.UseVisualStyleBackColor = true;
+            this.btnKupci.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnKupci.UseVisualStyleBackColor = false;
             // 
             // btnDobavljaci
             // 
+            this.btnDobavljaci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnDobavljaci.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnDobavljaci.FlatAppearance.BorderSize = 0;
             this.btnDobavljaci.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDobavljaci.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnDobavljaci.Font = new System.Drawing.Font("Georgia", 11F);
             this.btnDobavljaci.ForeColor = System.Drawing.Color.White;
-            this.btnDobavljaci.Location = new System.Drawing.Point(0, 165);
+            this.btnDobavljaci.Location = new System.Drawing.Point(15, 185);
             this.btnDobavljaci.Name = "btnDobavljaci";
-            this.btnDobavljaci.Size = new System.Drawing.Size(240, 50);
-            this.btnDobavljaci.TabIndex = 2;
+            this.btnDobavljaci.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
+            this.btnDobavljaci.Size = new System.Drawing.Size(220, 50);
+            this.btnDobavljaci.TabIndex = 3;
             this.btnDobavljaci.Text = "Dobavljači";
-            this.btnDobavljaci.UseVisualStyleBackColor = true;
+            this.btnDobavljaci.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDobavljaci.UseVisualStyleBackColor = false;
             // 
             // btnTipovi
             // 
+            this.btnTipovi.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnTipovi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnTipovi.FlatAppearance.BorderSize = 0;
             this.btnTipovi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTipovi.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnTipovi.Font = new System.Drawing.Font("Georgia", 11F);
             this.btnTipovi.ForeColor = System.Drawing.Color.White;
-            this.btnTipovi.Location = new System.Drawing.Point(0, 220);
+            this.btnTipovi.Location = new System.Drawing.Point(15, 245);
             this.btnTipovi.Name = "btnTipovi";
-            this.btnTipovi.Size = new System.Drawing.Size(240, 50);
-            this.btnTipovi.TabIndex = 3;
+            this.btnTipovi.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
+            this.btnTipovi.Size = new System.Drawing.Size(220, 50);
+            this.btnTipovi.TabIndex = 4;
             this.btnTipovi.Text = "Tipovi cveća";
-            this.btnTipovi.UseVisualStyleBackColor = true;
+            this.btnTipovi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTipovi.UseVisualStyleBackColor = false;
             // 
             // btnCvece
             // 
+            this.btnCvece.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnCvece.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCvece.FlatAppearance.BorderSize = 0;
             this.btnCvece.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCvece.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnCvece.Font = new System.Drawing.Font("Georgia", 11F);
             this.btnCvece.ForeColor = System.Drawing.Color.White;
-            this.btnCvece.Location = new System.Drawing.Point(0, 275);
+            this.btnCvece.Location = new System.Drawing.Point(15, 305);
             this.btnCvece.Name = "btnCvece";
-            this.btnCvece.Size = new System.Drawing.Size(240, 50);
-            this.btnCvece.TabIndex = 4;
+            this.btnCvece.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
+            this.btnCvece.Size = new System.Drawing.Size(220, 50);
+            this.btnCvece.TabIndex = 5;
             this.btnCvece.Text = "Cveće";
-            this.btnCvece.UseVisualStyleBackColor = true;
+            this.btnCvece.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnCvece.UseVisualStyleBackColor = false;
             // 
             // btnPorudzbine
             // 
+            this.btnPorudzbine.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnPorudzbine.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPorudzbine.FlatAppearance.BorderSize = 0;
             this.btnPorudzbine.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPorudzbine.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnPorudzbine.Font = new System.Drawing.Font("Georgia", 11F);
             this.btnPorudzbine.ForeColor = System.Drawing.Color.White;
-            this.btnPorudzbine.Location = new System.Drawing.Point(0, 330);
+            this.btnPorudzbine.Location = new System.Drawing.Point(15, 365);
             this.btnPorudzbine.Name = "btnPorudzbine";
-            this.btnPorudzbine.Size = new System.Drawing.Size(240, 50);
-            this.btnPorudzbine.TabIndex = 5;
+            this.btnPorudzbine.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
+            this.btnPorudzbine.Size = new System.Drawing.Size(220, 50);
+            this.btnPorudzbine.TabIndex = 6;
             this.btnPorudzbine.Text = "Porudžbine";
-            this.btnPorudzbine.UseVisualStyleBackColor = true;
+            this.btnPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPorudzbine.UseVisualStyleBackColor = false;
             // 
             // btnOdjava
             // 
+            this.btnOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnOdjava.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdjava.FlatAppearance.BorderSize = 0;
             this.btnOdjava.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOdjava.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnOdjava.Font = new System.Drawing.Font("Georgia", 11F);
             this.btnOdjava.ForeColor = System.Drawing.Color.White;
-            this.btnOdjava.Location = new System.Drawing.Point(0, 590);
+            this.btnOdjava.Location = new System.Drawing.Point(15, 575);
             this.btnOdjava.Name = "btnOdjava";
-            this.btnOdjava.Size = new System.Drawing.Size(240, 50);
-            this.btnOdjava.TabIndex = 6;
+            this.btnOdjava.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
+            this.btnOdjava.Size = new System.Drawing.Size(220, 50);
+            this.btnOdjava.TabIndex = 7;
             this.btnOdjava.Text = "Odjava";
-            this.btnOdjava.UseVisualStyleBackColor = true;
+            this.btnOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnOdjava.UseVisualStyleBackColor = false;
+            // 
+            // lblIkonaKupci
+            // 
+            this.lblIkonaKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaKupci.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblIkonaKupci.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaKupci.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaKupci.Location = new System.Drawing.Point(25, 135);
+            this.lblIkonaKupci.Name = "lblIkonaKupci";
+            this.lblIkonaKupci.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaKupci.TabIndex = 8;
+            this.lblIkonaKupci.Text = "\uE716";
+            this.lblIkonaKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblIkonaDobavljaci
+            // 
+            this.lblIkonaDobavljaci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaDobavljaci.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblIkonaDobavljaci.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaDobavljaci.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaDobavljaci.Location = new System.Drawing.Point(25, 195);
+            this.lblIkonaDobavljaci.Name = "lblIkonaDobavljaci";
+            this.lblIkonaDobavljaci.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaDobavljaci.TabIndex = 9;
+            this.lblIkonaDobavljaci.Text = "\uE707";
+            this.lblIkonaDobavljaci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblIkonaTipovi
+            // 
+            this.lblIkonaTipovi.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaTipovi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblIkonaTipovi.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaTipovi.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaTipovi.Location = new System.Drawing.Point(25, 255);
+            this.lblIkonaTipovi.Name = "lblIkonaTipovi";
+            this.lblIkonaTipovi.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaTipovi.TabIndex = 10;
+            this.lblIkonaTipovi.Text = "\uE8FD";
+            this.lblIkonaTipovi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblIkonaCvece
+            // 
+            this.lblIkonaCvece.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaCvece.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblIkonaCvece.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaCvece.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaCvece.Location = new System.Drawing.Point(25, 315);
+            this.lblIkonaCvece.Name = "lblIkonaCvece";
+            this.lblIkonaCvece.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaCvece.TabIndex = 11;
+            this.lblIkonaCvece.Text = "\uE734";
+            this.lblIkonaCvece.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblIkonaPorudzbine
+            // 
+            this.lblIkonaPorudzbine.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaPorudzbine.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblIkonaPorudzbine.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaPorudzbine.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaPorudzbine.Location = new System.Drawing.Point(25, 375);
+            this.lblIkonaPorudzbine.Name = "lblIkonaPorudzbine";
+            this.lblIkonaPorudzbine.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaPorudzbine.TabIndex = 12;
+            this.lblIkonaPorudzbine.Text = "\uE7BF";
+            this.lblIkonaPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblIkonaOdjava
+            // 
+            this.lblIkonaOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaOdjava.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblIkonaOdjava.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaOdjava.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaOdjava.Location = new System.Drawing.Point(25, 585);
+            this.lblIkonaOdjava.Name = "lblIkonaOdjava";
+            this.lblIkonaOdjava.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaOdjava.TabIndex = 13;
+            this.lblIkonaOdjava.Text = "\uE7E8";
+            this.lblIkonaOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnlSadrzaj
             // 
-            this.pnlSadrzaj.BackColor = System.Drawing.Color.FromArgb(255, 250, 252);
+            this.pnlSadrzaj.BackColor = System.Drawing.Color.FromArgb(253, 240, 245);
+            this.pnlSadrzaj.Controls.Add(this.lblFooter);
+            this.pnlSadrzaj.Controls.Add(this.pnlStatPorudzbine);
+            this.pnlSadrzaj.Controls.Add(this.pnlStatCvece);
+            this.pnlSadrzaj.Controls.Add(this.pnlStatKupci);
+            this.pnlSadrzaj.Controls.Add(this.pnlRazdelnik);
+            this.pnlSadrzaj.Controls.Add(this.lblOpis);
             this.pnlSadrzaj.Controls.Add(this.lblDobrodosli);
             this.pnlSadrzaj.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlSadrzaj.Location = new System.Drawing.Point(240, 0);
+            this.pnlSadrzaj.Location = new System.Drawing.Point(250, 0);
             this.pnlSadrzaj.Name = "pnlSadrzaj";
-            this.pnlSadrzaj.Size = new System.Drawing.Size(960, 650);
+            this.pnlSadrzaj.Size = new System.Drawing.Size(950, 650);
             this.pnlSadrzaj.TabIndex = 1;
             // 
             // lblDobrodosli
             // 
             this.lblDobrodosli.AutoSize = true;
-            this.lblDobrodosli.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblDobrodosli.ForeColor = System.Drawing.Color.FromArgb(64, 64, 64);
-            this.lblDobrodosli.Location = new System.Drawing.Point(40, 40);
+            this.lblDobrodosli.Font = new System.Drawing.Font("Georgia", 26F, System.Drawing.FontStyle.Bold);
+            this.lblDobrodosli.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
+            this.lblDobrodosli.Location = new System.Drawing.Point(44, 40);
             this.lblDobrodosli.Name = "lblDobrodosli";
             this.lblDobrodosli.TabIndex = 0;
             this.lblDobrodosli.Text = "Dobrodošli, administratore!";
+            // 
+            // lblOpis
+            // 
+            this.lblOpis.AutoSize = true;
+            this.lblOpis.Font = new System.Drawing.Font("Georgia", 12F);
+            this.lblOpis.ForeColor = System.Drawing.Color.FromArgb(100, 80, 90);
+            this.lblOpis.Location = new System.Drawing.Point(48, 105);
+            this.lblOpis.Name = "lblOpis";
+            this.lblOpis.TabIndex = 1;
+            this.lblOpis.Text = "Upravljajte kupcima, dobavljačima, cvećem i porudžbinama iz menija sa leve strane.";
+            // 
+            // pnlRazdelnik
+            // 
+            this.pnlRazdelnik.BackColor = System.Drawing.Color.FromArgb(225, 160, 185);
+            this.pnlRazdelnik.Location = new System.Drawing.Point(48, 150);
+            this.pnlRazdelnik.Name = "pnlRazdelnik";
+            this.pnlRazdelnik.Size = new System.Drawing.Size(850, 1);
+            this.pnlRazdelnik.TabIndex = 2;
+            // 
+            // pnlStatKupci
+            // 
+            this.pnlStatKupci.BackColor = System.Drawing.Color.White;
+            this.pnlStatKupci.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlStatKupci.Controls.Add(this.lblNazivKupci);
+            this.pnlStatKupci.Controls.Add(this.lblBrojKupci);
+            this.pnlStatKupci.Location = new System.Drawing.Point(48, 190);
+            this.pnlStatKupci.Name = "pnlStatKupci";
+            this.pnlStatKupci.Size = new System.Drawing.Size(265, 170);
+            this.pnlStatKupci.TabIndex = 3;
+            // 
+            // lblBrojKupci
+            // 
+            this.lblBrojKupci.AutoSize = true;
+            this.lblBrojKupci.Font = new System.Drawing.Font("Georgia", 40F, System.Drawing.FontStyle.Bold);
+            this.lblBrojKupci.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblBrojKupci.Location = new System.Drawing.Point(20, 25);
+            this.lblBrojKupci.Name = "lblBrojKupci";
+            this.lblBrojKupci.TabIndex = 0;
+            this.lblBrojKupci.Text = "0";
+            // 
+            // lblNazivKupci
+            // 
+            this.lblNazivKupci.AutoSize = true;
+            this.lblNazivKupci.Font = new System.Drawing.Font("Georgia", 13F);
+            this.lblNazivKupci.ForeColor = System.Drawing.Color.FromArgb(80, 60, 70);
+            this.lblNazivKupci.Location = new System.Drawing.Point(24, 115);
+            this.lblNazivKupci.Name = "lblNazivKupci";
+            this.lblNazivKupci.TabIndex = 1;
+            this.lblNazivKupci.Text = "Registrovanih kupaca";
+            // 
+            // pnlStatCvece
+            // 
+            this.pnlStatCvece.BackColor = System.Drawing.Color.White;
+            this.pnlStatCvece.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlStatCvece.Controls.Add(this.lblNazivCvece);
+            this.pnlStatCvece.Controls.Add(this.lblBrojCvece);
+            this.pnlStatCvece.Location = new System.Drawing.Point(343, 190);
+            this.pnlStatCvece.Name = "pnlStatCvece";
+            this.pnlStatCvece.Size = new System.Drawing.Size(265, 170);
+            this.pnlStatCvece.TabIndex = 4;
+            // 
+            // lblBrojCvece
+            // 
+            this.lblBrojCvece.AutoSize = true;
+            this.lblBrojCvece.Font = new System.Drawing.Font("Georgia", 40F, System.Drawing.FontStyle.Bold);
+            this.lblBrojCvece.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblBrojCvece.Location = new System.Drawing.Point(20, 25);
+            this.lblBrojCvece.Name = "lblBrojCvece";
+            this.lblBrojCvece.TabIndex = 0;
+            this.lblBrojCvece.Text = "0";
+            // 
+            // lblNazivCvece
+            // 
+            this.lblNazivCvece.AutoSize = true;
+            this.lblNazivCvece.Font = new System.Drawing.Font("Georgia", 13F);
+            this.lblNazivCvece.ForeColor = System.Drawing.Color.FromArgb(80, 60, 70);
+            this.lblNazivCvece.Location = new System.Drawing.Point(24, 115);
+            this.lblNazivCvece.Name = "lblNazivCvece";
+            this.lblNazivCvece.TabIndex = 1;
+            this.lblNazivCvece.Text = "Vrsta cveća u ponudi";
+            // 
+            // pnlStatPorudzbine
+            // 
+            this.pnlStatPorudzbine.BackColor = System.Drawing.Color.White;
+            this.pnlStatPorudzbine.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlStatPorudzbine.Controls.Add(this.lblNazivPorudzbine);
+            this.pnlStatPorudzbine.Controls.Add(this.lblBrojPorudzbine);
+            this.pnlStatPorudzbine.Location = new System.Drawing.Point(638, 190);
+            this.pnlStatPorudzbine.Name = "pnlStatPorudzbine";
+            this.pnlStatPorudzbine.Size = new System.Drawing.Size(265, 170);
+            this.pnlStatPorudzbine.TabIndex = 5;
+            // 
+            // lblBrojPorudzbine
+            // 
+            this.lblBrojPorudzbine.AutoSize = true;
+            this.lblBrojPorudzbine.Font = new System.Drawing.Font("Georgia", 40F, System.Drawing.FontStyle.Bold);
+            this.lblBrojPorudzbine.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblBrojPorudzbine.Location = new System.Drawing.Point(20, 25);
+            this.lblBrojPorudzbine.Name = "lblBrojPorudzbine";
+            this.lblBrojPorudzbine.TabIndex = 0;
+            this.lblBrojPorudzbine.Text = "0";
+            // 
+            // lblNazivPorudzbine
+            // 
+            this.lblNazivPorudzbine.AutoSize = true;
+            this.lblNazivPorudzbine.Font = new System.Drawing.Font("Georgia", 13F);
+            this.lblNazivPorudzbine.ForeColor = System.Drawing.Color.FromArgb(80, 60, 70);
+            this.lblNazivPorudzbine.Location = new System.Drawing.Point(24, 115);
+            this.lblNazivPorudzbine.Name = "lblNazivPorudzbine";
+            this.lblNazivPorudzbine.TabIndex = 1;
+            this.lblNazivPorudzbine.Text = "Ukupno porudžbina";
+            // 
+            // lblFooter
+            // 
+            this.lblFooter.AutoSize = true;
+            this.lblFooter.Font = new System.Drawing.Font("Georgia", 11F, System.Drawing.FontStyle.Italic);
+            this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblFooter.Location = new System.Drawing.Point(48, 560);
+            this.lblFooter.Name = "lblFooter";
+            this.lblFooter.TabIndex = 6;
+            this.lblFooter.Text = "Najlepše cveće za svaku priliku";
             // 
             // FormAdmin
             // 
@@ -176,6 +436,12 @@
             this.pnlMeni.PerformLayout();
             this.pnlSadrzaj.ResumeLayout(false);
             this.pnlSadrzaj.PerformLayout();
+            this.pnlStatKupci.ResumeLayout(false);
+            this.pnlStatKupci.PerformLayout();
+            this.pnlStatCvece.ResumeLayout(false);
+            this.pnlStatCvece.PerformLayout();
+            this.pnlStatPorudzbine.ResumeLayout(false);
+            this.pnlStatPorudzbine.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -184,6 +450,13 @@
 
         private System.Windows.Forms.Panel pnlMeni;
         private System.Windows.Forms.Label lblLogo;
+        private System.Windows.Forms.Panel pnlLinijaMeni;
+        private System.Windows.Forms.Label lblIkonaKupci;
+        private System.Windows.Forms.Label lblIkonaDobavljaci;
+        private System.Windows.Forms.Label lblIkonaTipovi;
+        private System.Windows.Forms.Label lblIkonaCvece;
+        private System.Windows.Forms.Label lblIkonaPorudzbine;
+        private System.Windows.Forms.Label lblIkonaOdjava;
         private System.Windows.Forms.Button btnKupci;
         private System.Windows.Forms.Button btnDobavljaci;
         private System.Windows.Forms.Button btnTipovi;
@@ -192,5 +465,17 @@
         private System.Windows.Forms.Button btnOdjava;
         private System.Windows.Forms.Panel pnlSadrzaj;
         private System.Windows.Forms.Label lblDobrodosli;
+        private System.Windows.Forms.Label lblOpis;
+        private System.Windows.Forms.Panel pnlRazdelnik;
+        private System.Windows.Forms.Panel pnlStatKupci;
+        private System.Windows.Forms.Label lblBrojKupci;
+        private System.Windows.Forms.Label lblNazivKupci;
+        private System.Windows.Forms.Panel pnlStatCvece;
+        private System.Windows.Forms.Label lblBrojCvece;
+        private System.Windows.Forms.Label lblNazivCvece;
+        private System.Windows.Forms.Panel pnlStatPorudzbine;
+        private System.Windows.Forms.Label lblBrojPorudzbine;
+        private System.Windows.Forms.Label lblNazivPorudzbine;
+        private System.Windows.Forms.Label lblFooter;
     }
 }

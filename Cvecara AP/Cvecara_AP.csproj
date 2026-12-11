@@ -175,6 +175,7 @@
     <Compile Include="Repositories\KorisnikAplikacijeRepository.cs" />
     <Compile Include="Repositories\KorisnikRepository.cs" />
     <Compile Include="Repositories\PorudzbinaRepository.cs" />
+    <Compile Include="Repositories\StatistikaRepository.cs" />
     <Compile Include="Repositories\TipCvecaRepository.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
