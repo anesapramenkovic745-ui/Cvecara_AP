@@ -62,8 +62,7 @@ namespace Cvecara_AP.Forms
         {
             dgvCvece.DataSource = repo.VratiSve();
 
-            dgvCvece.Columns["CveceId"].HeaderText = "ID";
-            dgvCvece.Columns["CveceId"].FillWeight = 25;
+            dgvCvece.Columns["CveceId"].Visible = false;
 
             dgvCvece.Columns["Kolicina"].HeaderText = "Količina";
             dgvCvece.Columns["Kolicina"].FillWeight = 40;

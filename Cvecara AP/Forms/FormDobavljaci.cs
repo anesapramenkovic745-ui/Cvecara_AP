@@ -67,8 +67,7 @@ namespace Cvecara_AP.Forms
         {
             if (dgvDobavljaci.Columns["DobavljacId"] != null)
             {
-                dgvDobavljaci.Columns["DobavljacId"].HeaderText = "ID";
-                dgvDobavljaci.Columns["DobavljacId"].FillWeight = 30;
+                dgvDobavljaci.Columns["DobavljacId"].Visible = false;
             }
 
             if (dgvDobavljaci.Columns["KontaktOsoba"] != null)

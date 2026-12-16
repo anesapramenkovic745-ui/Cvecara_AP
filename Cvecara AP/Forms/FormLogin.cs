@@ -13,17 +13,7 @@ namespace Cvecara_AP.Forms
         public FormLogin()
         {
             InitializeComponent();
-            cmbUloga.SelectedIndex = 1;   // podrazumevano: Kupac
             btnPrijava.Click += btnPrijava_Click;
-            lblRegistracija.Click += lblRegistracija_Click;
-            cmbUloga.SelectedIndexChanged += (s, e) => PrikaziRegistraciju();
-            PrikaziRegistraciju();
-        }
-
-        // registracija je samo za kupce
-        private void PrikaziRegistraciju()
-        {
-            lblRegistracija.Visible = (cmbUloga.SelectedIndex == 1);
         }
 
         public void OcistiPolja()
@@ -77,19 +67,9 @@ namespace Cvecara_AP.Forms
                     return;
                 }
 
-                // provera da li se izabrana uloga poklapa sa ulogom naloga
-                bool izabranAdmin = (cmbUloga.SelectedIndex == 0);
-                if (izabranAdmin != korisnik.JeAdmin())
-                {
-                    string stvarna = korisnik.JeAdmin() ? "Administrator" : "Kupac";
-                    MessageBox.Show("Ovaj nalog nije " + cmbUloga.Text.ToLower() +
-                        ". Izaberite ulogu: " + stvarna + ".", "Pogrešna uloga",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
                 Sesija.TrenutniKorisnik = korisnik;
 
+                // uloga iz baze određuje koji se prozor otvara
                 if (korisnik.JeAdmin())
                 {
                     FormAdmin adminForma = new FormAdmin(this);
@@ -98,8 +78,8 @@ namespace Cvecara_AP.Forms
                 }
                 else
                 {
-                    FormKupac kupacForma = new FormKupac(this);
-                    kupacForma.Show();
+                    FormRadnik radnikForma = new FormRadnik(this);
+                    radnikForma.Show();
                     this.Hide();
                 }
             }
@@ -107,17 +87,6 @@ namespace Cvecara_AP.Forms
             {
                 MessageBox.Show("Greška prilikom povezivanja sa bazom:\n" + ex.Message,
                     "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void lblRegistracija_Click(object sender, EventArgs e)
-        {
-            FormRegistracija forma = new FormRegistracija();
-            if (forma.ShowDialog() == DialogResult.OK)
-            {
-                txtKorisnickoIme.Text = forma.NovoKorisnickoIme;
-                txtLozinka.Clear();
-                txtLozinka.Focus();
             }
         }
     }

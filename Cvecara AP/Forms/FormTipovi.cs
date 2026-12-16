@@ -27,8 +27,7 @@ namespace Cvecara_AP.Forms
             try
             {
                 dgvTipovi.DataSource = repo.VratiSve();
-                dgvTipovi.Columns["TipId"].HeaderText = "ID";
-                dgvTipovi.Columns["TipId"].FillWeight = 25;
+                dgvTipovi.Columns["TipId"].Visible = false;
                 OcistiPolja();
             }
             catch (Exception ex)

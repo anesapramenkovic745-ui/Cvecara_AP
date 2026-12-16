@@ -11,14 +11,24 @@ namespace Cvecara_AP.Repositories
         // Vraća sve korisnike zadatog tipa (KUPAC ili DOBAVLJAC)
         public List<Korisnik> VratiSve(string tip)
         {
+            return Pretrazi(tip, "");
+        }
+
+        // Pretraga po imenu, prezimenu, emailu, telefonu ili adresi
+        public List<Korisnik> Pretrazi(string tip, string tekst)
+        {
             List<Korisnik> lista = new List<Korisnik>();
             string sql = "SELECT korisnici_id, ime, prezime, email, telefon, adresa, tip " +
-                         "FROM korisnici WHERE tip = @tip ORDER BY prezime, ime";
+                         "FROM korisnici WHERE tip = @tip " +
+                         "AND (ime LIKE @t OR prezime LIKE @t OR email LIKE @t " +
+                         "OR telefon LIKE @t OR adresa LIKE @t) " +
+                         "ORDER BY prezime, ime";
 
             using (MySqlConnection conn = Konekcija.NapraviKonekciju())
             using (MySqlCommand cmd = new MySqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@tip", tip);
+                cmd.Parameters.AddWithValue("@t", "%" + (tekst ?? "").Trim() + "%");
                 conn.Open();
                 using (MySqlDataReader r = cmd.ExecuteReader())
                 {

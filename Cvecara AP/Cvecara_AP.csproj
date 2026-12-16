@@ -136,6 +136,12 @@
     <Compile Include="Forms\FormMojePorudzbine.Designer.cs">
       <DependentUpon>FormMojePorudzbine.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormNovaPorudzbina.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormNovaPorudzbina.Designer.cs">
+      <DependentUpon>FormNovaPorudzbina.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormPonuda.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -147,6 +153,12 @@
     </Compile>
     <Compile Include="Forms\FormPorudzbine.Designer.cs">
       <DependentUpon>FormPorudzbine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FormRadnik.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormRadnik.Designer.cs">
+      <DependentUpon>FormRadnik.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FormTipovi.cs">
       <SubType>Form</SubType>

@@ -23,5 +23,11 @@
             Adresa = adresa;
             Tip = tip;
         }
+
+        // za padajuće liste
+        public override string ToString()
+        {
+            return Ime + " " + Prezime;
+        }
     }
 }
