@@ -15,6 +15,8 @@ namespace Cvecara_AP.Forms
         public FormKupci()
         {
             InitializeComponent();
+            dgvKupci.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvKupci.MultiSelect = false;
 
             btnDodaj.Click += btnDodaj_Click;
             btnIzmeni.Click += btnIzmeni_Click;
@@ -54,7 +56,9 @@ namespace Cvecara_AP.Forms
 
         private void dgvKupci_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgvKupci.CurrentRow == null) return;
+            if (dgvKupci.CurrentRow == null ||
+                !dgvKupci.CurrentRow.Selected)
+                return;
 
             Korisnik k = dgvKupci.CurrentRow.DataBoundItem as Korisnik;
 

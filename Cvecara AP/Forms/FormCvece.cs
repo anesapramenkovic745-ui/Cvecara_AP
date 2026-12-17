@@ -3,7 +3,9 @@ using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
+using System.Drawing;
 
 namespace Cvecara_AP.Forms
 {
@@ -15,9 +17,50 @@ namespace Cvecara_AP.Forms
 
         private int izabraniId = 0;
 
+        private ComboBox cmbSortiranje;
+        private Label lblSortiranje;
+
+        private bool inicijalizovano = false;
+
         public FormCvece()
         {
             InitializeComponent();
+
+            // Kreiranje ComboBox-a preko koda
+            lblSortiranje = new Label();
+            lblSortiranje.Text = "Sortiraj cveće:";
+            lblSortiranje.AutoSize = true;
+            lblSortiranje.Location = new Point(
+                dgvCvece.Left,
+                Math.Max(10, dgvCvece.Top - 55)
+            );
+
+            cmbSortiranje = new ComboBox();
+            cmbSortiranje.Name = "cmbSortiranje";
+            cmbSortiranje.DropDownStyle =
+                ComboBoxStyle.DropDownList;
+            cmbSortiranje.Size = new Size(200, 25);
+
+            cmbSortiranje.Location = new Point(
+                dgvCvece.Left,
+                Math.Max(30, dgvCvece.Top - 35)
+            );
+
+            cmbSortiranje.Items.Add("Podrazumevano");
+            cmbSortiranje.Items.Add("Najskuplje prvo");
+            cmbSortiranje.Items.Add("Najjeftinije prvo");
+            cmbSortiranje.Items.Add("Najviše na stanju");
+            cmbSortiranje.Items.Add("Najmanje na stanju");
+
+            cmbSortiranje.SelectedIndex = 0;
+
+            this.Controls.Add(lblSortiranje);
+            this.Controls.Add(cmbSortiranje);
+
+            cmbSortiranje.BringToFront();
+
+            cmbSortiranje.SelectedIndexChanged +=
+                cmbSortiranje_SelectedIndexChanged;
 
             btnDodaj.Click += btnDodaj_Click;
             btnIzmeni.Click += btnIzmeni_Click;
@@ -46,6 +89,8 @@ namespace Cvecara_AP.Forms
                     clbTipovi.Items.Add(t);
                 }
 
+                inicijalizovano = true;
+
                 UcitajCvece();
             }
             catch (Exception ex)
@@ -58,27 +103,81 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // SORTIRANJE
+        private void cmbSortiranje_SelectedIndexChanged(
+            object sender, EventArgs e)
+        {
+            if (!inicijalizovano)
+                return;
+
+            UcitajCvece();
+        }
+
         private void UcitajCvece()
         {
-            dgvCvece.DataSource = repo.VratiSve();
+            List<Cvece> lista = repo.VratiSve();
 
-            dgvCvece.Columns["CveceId"].Visible = false;
+            // Izbor načina sortiranja
+            switch (cmbSortiranje.SelectedIndex)
+            {
+                case 1:
+                    lista = lista
+                        .OrderByDescending(c => c.Cena)
+                        .ToList();
+                    break;
 
-            dgvCvece.Columns["Kolicina"].HeaderText = "Količina";
-            dgvCvece.Columns["Kolicina"].FillWeight = 40;
+                case 2:
+                    lista = lista
+                        .OrderBy(c => c.Cena)
+                        .ToList();
+                    break;
 
-            dgvCvece.Columns["Cena"].FillWeight = 40;
-            dgvCvece.Columns["Cena"].DefaultCellStyle.Format = "N2";
+                case 3:
+                    lista = lista
+                        .OrderByDescending(c => c.Kolicina)
+                        .ToList();
+                    break;
 
-            dgvCvece.Columns["Dobavljac"].HeaderText = "Dobavljač";
-            dgvCvece.Columns["Tipovi"].FillWeight = 120;
+                case 4:
+                    lista = lista
+                        .OrderBy(c => c.Kolicina)
+                        .ToList();
+                    break;
+            }
+
+            dgvCvece.DataSource = lista;
+
+            // Sakrivanje ID-a
+            if (dgvCvece.Columns["CveceId"] != null)
+                dgvCvece.Columns["CveceId"].Visible = false;
+
+            if (dgvCvece.Columns["Kolicina"] != null)
+            {
+                dgvCvece.Columns["Kolicina"].HeaderText = "Količina";
+                dgvCvece.Columns["Kolicina"].FillWeight = 40;
+            }
+
+            if (dgvCvece.Columns["Cena"] != null)
+            {
+                dgvCvece.Columns["Cena"].FillWeight = 40;
+                dgvCvece.Columns["Cena"]
+                    .DefaultCellStyle.Format = "N2";
+            }
+
+            if (dgvCvece.Columns["Dobavljac"] != null)
+                dgvCvece.Columns["Dobavljac"].HeaderText = "Dobavljač";
+
+            if (dgvCvece.Columns["Tipovi"] != null)
+                dgvCvece.Columns["Tipovi"].FillWeight = 120;
 
             OcistiPolja();
         }
 
-        private void dgvCvece_SelectionChanged(object sender, EventArgs e)
+        private void dgvCvece_SelectionChanged(
+            object sender, EventArgs e)
         {
-            if (dgvCvece.CurrentRow == null)
+            if (dgvCvece.CurrentRow == null ||
+                !dgvCvece.CurrentRow.Selected)
                 return;
 
             Cvece c = dgvCvece.CurrentRow.DataBoundItem as Cvece;
@@ -125,7 +224,6 @@ namespace Cvecara_AP.Forms
             if (cmbDobavljac.Items.Count > 0)
                 cmbDobavljac.SelectedIndex = 0;
 
-            // Poništavanje svih tipova
             for (int i = 0; i < clbTipovi.Items.Count; i++)
             {
                 clbTipovi.SetItemChecked(i, false);
@@ -183,7 +281,7 @@ namespace Cvecara_AP.Forms
                 return false;
             }
 
-            // Tipovi cveća NISU obavezni.
+            // Tipovi cveća nisu obavezni.
             return true;
         }
 
@@ -196,7 +294,8 @@ namespace Cvecara_AP.Forms
             c.Boja = txtBoja.Text.Trim();
             c.Cena = nudCena.Value;
             c.Kolicina = Convert.ToInt32(nudKolicina.Value);
-            c.DobavljacId = Convert.ToInt32(cmbDobavljac.SelectedValue);
+            c.DobavljacId =
+                Convert.ToInt32(cmbDobavljac.SelectedValue);
 
             return c;
         }

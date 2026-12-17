@@ -44,9 +44,10 @@
             // 
             this.lblNaslov.AutoSize = true;
             this.lblNaslov.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblNaslov.ForeColor = System.Drawing.Color.FromArgb(214, 51, 108);
+            this.lblNaslov.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(51)))), ((int)(((byte)(108)))));
             this.lblNaslov.Location = new System.Drawing.Point(20, 15);
             this.lblNaslov.Name = "lblNaslov";
+            this.lblNaslov.Size = new System.Drawing.Size(291, 41);
             this.lblNaslov.TabIndex = 0;
             this.lblNaslov.Text = "Upravljanje cvećem";
             // 
@@ -56,11 +57,13 @@
             this.dgvCvece.AllowUserToDeleteRows = false;
             this.dgvCvece.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvCvece.BackgroundColor = System.Drawing.Color.White;
+            this.dgvCvece.ColumnHeadersHeight = 29;
             this.dgvCvece.Location = new System.Drawing.Point(20, 70);
             this.dgvCvece.MultiSelect = false;
             this.dgvCvece.Name = "dgvCvece";
             this.dgvCvece.ReadOnly = true;
             this.dgvCvece.RowHeadersVisible = false;
+            this.dgvCvece.RowHeadersWidth = 51;
             this.dgvCvece.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCvece.Size = new System.Drawing.Size(700, 510);
             this.dgvCvece.TabIndex = 1;
@@ -70,6 +73,7 @@
             this.lblNaziv.AutoSize = true;
             this.lblNaziv.Location = new System.Drawing.Point(750, 70);
             this.lblNaziv.Name = "lblNaziv";
+            this.lblNaziv.Size = new System.Drawing.Size(41, 16);
             this.lblNaziv.TabIndex = 2;
             this.lblNaziv.Text = "Naziv";
             // 
@@ -85,6 +89,7 @@
             this.lblBoja.AutoSize = true;
             this.lblBoja.Location = new System.Drawing.Point(750, 125);
             this.lblBoja.Name = "lblBoja";
+            this.lblBoja.Size = new System.Drawing.Size(35, 16);
             this.lblBoja.TabIndex = 4;
             this.lblBoja.Text = "Boja";
             // 
@@ -100,6 +105,7 @@
             this.lblCena.AutoSize = true;
             this.lblCena.Location = new System.Drawing.Point(750, 180);
             this.lblCena.Name = "lblCena";
+            this.lblCena.Size = new System.Drawing.Size(79, 16);
             this.lblCena.TabIndex = 6;
             this.lblCena.Text = "Cena (RSD)";
             // 
@@ -107,7 +113,11 @@
             // 
             this.nudCena.DecimalPlaces = 2;
             this.nudCena.Location = new System.Drawing.Point(750, 202);
-            this.nudCena.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudCena.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
             this.nudCena.Name = "nudCena";
             this.nudCena.Size = new System.Drawing.Size(330, 22);
             this.nudCena.TabIndex = 7;
@@ -117,13 +127,18 @@
             this.lblKolicina.AutoSize = true;
             this.lblKolicina.Location = new System.Drawing.Point(750, 235);
             this.lblKolicina.Name = "lblKolicina";
+            this.lblKolicina.Size = new System.Drawing.Size(110, 16);
             this.lblKolicina.TabIndex = 8;
             this.lblKolicina.Text = "Količina na stanju";
             // 
             // nudKolicina
             // 
             this.nudKolicina.Location = new System.Drawing.Point(750, 257);
-            this.nudKolicina.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            this.nudKolicina.Maximum = new decimal(new int[] {
+            100000,
+            0,
+            0,
+            0});
             this.nudKolicina.Name = "nudKolicina";
             this.nudKolicina.Size = new System.Drawing.Size(330, 22);
             this.nudKolicina.TabIndex = 9;
@@ -133,6 +148,7 @@
             this.lblDobavljac.AutoSize = true;
             this.lblDobavljac.Location = new System.Drawing.Point(750, 290);
             this.lblDobavljac.Name = "lblDobavljac";
+            this.lblDobavljac.Size = new System.Drawing.Size(69, 16);
             this.lblDobavljac.TabIndex = 10;
             this.lblDobavljac.Text = "Dobavljač";
             // 
@@ -149,6 +165,7 @@
             this.lblTipovi.AutoSize = true;
             this.lblTipovi.Location = new System.Drawing.Point(750, 345);
             this.lblTipovi.Name = "lblTipovi";
+            this.lblTipovi.Size = new System.Drawing.Size(157, 16);
             this.lblTipovi.TabIndex = 12;
             this.lblTipovi.Text = "Tipovi cveća (može više)";
             // 
@@ -162,7 +179,7 @@
             // 
             // btnDodaj
             // 
-            this.btnDodaj.BackColor = System.Drawing.Color.FromArgb(214, 51, 108);
+            this.btnDodaj.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(51)))), ((int)(((byte)(108)))));
             this.btnDodaj.FlatAppearance.BorderSize = 0;
             this.btnDodaj.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDodaj.ForeColor = System.Drawing.Color.White;
@@ -175,7 +192,7 @@
             // 
             // btnIzmeni
             // 
-            this.btnIzmeni.BackColor = System.Drawing.Color.FromArgb(214, 51, 108);
+            this.btnIzmeni.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(51)))), ((int)(((byte)(108)))));
             this.btnIzmeni.FlatAppearance.BorderSize = 0;
             this.btnIzmeni.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnIzmeni.ForeColor = System.Drawing.Color.White;
@@ -188,7 +205,7 @@
             // 
             // btnObrisi
             // 
-            this.btnObrisi.BackColor = System.Drawing.Color.FromArgb(120, 120, 120);
+            this.btnObrisi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
             this.btnObrisi.FlatAppearance.BorderSize = 0;
             this.btnObrisi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnObrisi.ForeColor = System.Drawing.Color.White;
@@ -201,7 +218,7 @@
             // 
             // btnOcisti
             // 
-            this.btnOcisti.BackColor = System.Drawing.Color.FromArgb(120, 120, 120);
+            this.btnOcisti.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
             this.btnOcisti.FlatAppearance.BorderSize = 0;
             this.btnOcisti.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOcisti.ForeColor = System.Drawing.Color.White;
@@ -216,8 +233,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(255, 250, 252);
-            this.ClientSize = new System.Drawing.Size(1110, 600);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.ClientSize = new System.Drawing.Size(1143, 629);
             this.Controls.Add(this.btnOcisti);
             this.Controls.Add(this.btnObrisi);
             this.Controls.Add(this.btnIzmeni);

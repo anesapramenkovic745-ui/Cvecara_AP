@@ -189,6 +189,9 @@
     <Compile Include="Repositories\PorudzbinaRepository.cs" />
     <Compile Include="Repositories\StatistikaRepository.cs" />
     <Compile Include="Repositories\TipCvecaRepository.cs" />
+    <EmbeddedResource Include="Forms\FormCvece.resx">
+      <DependentUpon>FormCvece.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
