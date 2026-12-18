@@ -3,17 +3,14 @@ using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
 using System.Linq;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace Cvecara_AP.Forms
 {
     public partial class FormPorudzbine : Form
     {
-        private PorudzbinaRepository repo = new PorudzbinaRepository();
-
-        private ComboBox cmbSortiranje;
-        private Label lblSortiranje;
+        private PorudzbinaRepository repo =
+            new PorudzbinaRepository();
 
         public FormPorudzbine()
         {
@@ -24,34 +21,7 @@ namespace Cvecara_AP.Forms
 
             dgvPorudzbine.MultiSelect = false;
 
-            // Kreiranje sortiranja automatski preko koda
-            KreirajSortiranje();
-
-            btnPretrazi.Click += (s, e) => UcitajPorudzbine();
-            btnPrikaziSve.Click += btnPrikaziSve_Click;
-
-            dgvPorudzbine.SelectionChanged +=
-                dgvPorudzbine_SelectionChanged;
-
-            this.AcceptButton = btnPretrazi;
-
-            this.Load += (s, e) => UcitajPorudzbine();
-        }
-
-        private void KreirajSortiranje()
-        {
-            lblSortiranje = new Label();
-
-            lblSortiranje.Text = "Sortiraj porudžbine:";
-            lblSortiranje.AutoSize = true;
-            lblSortiranje.Location =
-                new Point(20, 20);
-
-            cmbSortiranje = new ComboBox();
-
-            cmbSortiranje.DropDownStyle =
-                ComboBoxStyle.DropDownList;
-
+            // Opcije sortiranja
             cmbSortiranje.Items.Add("Podrazumevani redosled");
             cmbSortiranje.Items.Add("Najnovije prvo");
             cmbSortiranje.Items.Add("Najstarije prvo");
@@ -60,19 +30,20 @@ namespace Cvecara_AP.Forms
 
             cmbSortiranje.SelectedIndex = 0;
 
-            cmbSortiranje.Size = new Size(190, 25);
-
-            cmbSortiranje.Location =
-     new Point(150, 15);
-
             cmbSortiranje.SelectedIndexChanged +=
                 (s, e) => UcitajPorudzbine();
 
-            lblSortiranje.BringToFront();
-            cmbSortiranje.BringToFront();
+            btnPretrazi.Click +=
+                (s, e) => UcitajPorudzbine();
 
-            this.Controls.Add(lblSortiranje);
-            this.Controls.Add(cmbSortiranje);
+            btnPrikaziSve.Click += btnPrikaziSve_Click;
+
+            dgvPorudzbine.SelectionChanged +=
+                dgvPorudzbine_SelectionChanged;
+
+            this.AcceptButton = btnPretrazi;
+
+            this.Load += (s, e) => UcitajPorudzbine();
         }
 
         private void UcitajPorudzbine()
@@ -87,11 +58,10 @@ namespace Cvecara_AP.Forms
                     ? dtpDo.Value.Date
                     : (DateTime?)null;
 
-                // Preuzimanje porudžbina uz postojeću pretragu
                 var lista =
                     repo.Pretrazi(txtPretraga.Text, od, doDatuma);
 
-                // Sortiranje
+                // Sortiranje porudžbina
                 switch (cmbSortiranje.SelectedIndex)
                 {
                     case 1:
@@ -119,7 +89,6 @@ namespace Cvecara_AP.Forms
                         break;
 
                     default:
-                        // Podrazumevani redosled iz baze
                         break;
                 }
 

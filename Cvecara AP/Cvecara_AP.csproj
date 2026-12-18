@@ -189,6 +189,9 @@
     <Compile Include="Repositories\PorudzbinaRepository.cs" />
     <Compile Include="Repositories\StatistikaRepository.cs" />
     <Compile Include="Repositories\TipCvecaRepository.cs" />
+    <EmbeddedResource Include="Forms\FormAdmin.resx">
+      <DependentUpon>FormAdmin.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormCvece.resx">
       <DependentUpon>FormCvece.cs</DependentUpon>
     </EmbeddedResource>

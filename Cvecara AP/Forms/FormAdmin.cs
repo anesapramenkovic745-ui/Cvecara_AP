@@ -1,4 +1,5 @@
-﻿using Cvecara_AP.Data;
+﻿
+using Cvecara_AP.Data;
 using Cvecara_AP.Repositories;
 using System;
 using System.Windows.Forms;
@@ -13,9 +14,10 @@ namespace Cvecara_AP.Forms
         public FormAdmin(FormLogin login)
         {
             InitializeComponent();
+
             loginForma = login;
 
-            // meni i ikonice otvaraju iste forme
+            // Meni
             btnKupci.Click += (s, e) => Otvori(new FormKupci());
             lblIkonaKupci.Click += (s, e) => Otvori(new FormKupci());
 
@@ -34,42 +36,95 @@ namespace Cvecara_AP.Forms
             btnOdjava.Click += btnOdjava_Click;
             lblIkonaOdjava.Click += btnOdjava_Click;
 
-            this.Load += (s, e) => OsveziBrojeve();
+            this.Load += (s, e) =>
+            {
+                OsveziBrojeve();
+                UcitajPoslednjePorudzbine();
+            };
+
             this.FormClosed += FormAdmin_FormClosed;
         }
 
-        // otvara formu, a posle zatvaranja osvežava brojeve
-        private void Otvori(Form forma)
-        {
-            forma.ShowDialog();
-            OsveziBrojeve();
-        }
-
+        // Učitavanje statistike
         private void OsveziBrojeve()
         {
             try
             {
-                lblBrojKupci.Text = statistika.BrojKupaca().ToString();
-                lblBrojCvece.Text = statistika.BrojCveca().ToString();
-                lblBrojPorudzbine.Text = statistika.BrojPorudzbina().ToString();
+                lblBrojKupci.Text =
+                    statistika.BrojKupaca().ToString();
+
+                lblBrojCvece.Text =
+                    statistika.BrojCveca().ToString();
+
+                lblBrojPorudzbine.Text =
+                    statistika.BrojPorudzbina().ToString();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Greška pri učitavanju:\n" + ex.Message, "Greška",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Greška pri učitavanju statistike:\n" + ex.Message,
+                    "Greška",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
+        // Učitavanje poslednjih pet porudžbina
+        private void UcitajPoslednjePorudzbine()
+        {
+            try
+            {
+                dgvPoslednjePorudzbine.DataSource =
+                    statistika.PoslednjePorudzbine();
+
+                if (dgvPoslednjePorudzbine.Columns["Datum"] != null)
+                {
+                    dgvPoslednjePorudzbine.Columns["Datum"]
+                        .DefaultCellStyle.Format = "dd.MM.yyyy.";
+                }
+
+                if (dgvPoslednjePorudzbine.Columns["Ukupna cena"] != null)
+                {
+                    dgvPoslednjePorudzbine.Columns["Ukupna cena"]
+                        .DefaultCellStyle.Format = "N2";
+                }
+
+                dgvPoslednjePorudzbine.ClearSelection();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Greška pri učitavanju poslednjih porudžbina:\n"
+                    + ex.Message,
+                    "Greška",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // Otvaranje drugih formi
+        private void Otvori(Form forma)
+        {
+            forma.ShowDialog();
+
+            OsveziBrojeve();
+            UcitajPoslednjePorudzbine();
+        }
+
+        // Odjava administratora
         private void btnOdjava_Click(object sender, EventArgs e)
         {
             Sesija.TrenutniKorisnik = null;
+
             loginForma.OcistiPolja();
             loginForma.Show();
+
             this.Hide();
         }
 
-        // Ako se prozor zatvori na X, gasi se cela aplikacija
-        private void FormAdmin_FormClosed(object sender, FormClosedEventArgs e)
+        // Zatvaranje aplikacije klikom na X
+        private void FormAdmin_FormClosed(
+            object sender, FormClosedEventArgs e)
         {
             Application.Exit();
         }
