@@ -1,5 +1,4 @@
-﻿
-namespace Cvecara_AP.Forms
+﻿namespace Cvecara_AP.Forms
 {
     partial class FormPorudzbine
     {
@@ -8,9 +7,7 @@ namespace Cvecara_AP.Forms
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
 
             base.Dispose(disposing);
         }
@@ -22,6 +19,8 @@ namespace Cvecara_AP.Forms
             this.lblNaslov = new System.Windows.Forms.Label();
             this.lblSortiranje = new System.Windows.Forms.Label();
             this.cmbSortiranje = new System.Windows.Forms.ComboBox();
+            this.btnStorniraj = new System.Windows.Forms.Button();
+            this.btnIsporuceno = new System.Windows.Forms.Button();
             this.lblPretraga = new System.Windows.Forms.Label();
             this.txtPretraga = new System.Windows.Forms.TextBox();
             this.lblOd = new System.Windows.Forms.Label();
@@ -69,6 +68,40 @@ namespace Cvecara_AP.Forms
             this.cmbSortiranje.Size =
                 new System.Drawing.Size(190, 24);
             this.cmbSortiranje.TabIndex = 13;
+
+            // btnStorniraj
+            this.btnStorniraj.BackColor =
+                System.Drawing.Color.FromArgb(190, 40, 60);
+            this.btnStorniraj.FlatAppearance.BorderSize = 0;
+            this.btnStorniraj.FlatStyle =
+                System.Windows.Forms.FlatStyle.Flat;
+            this.btnStorniraj.ForeColor =
+                System.Drawing.Color.White;
+            this.btnStorniraj.Location =
+                new System.Drawing.Point(680, 358);
+            this.btnStorniraj.Name = "btnStorniraj";
+            this.btnStorniraj.Size =
+                new System.Drawing.Size(125, 30);
+            this.btnStorniraj.TabIndex = 14;
+            this.btnStorniraj.Text = "Storniraj";
+            this.btnStorniraj.UseVisualStyleBackColor = false;
+
+            // btnIsporuceno
+            this.btnIsporuceno.BackColor =
+                System.Drawing.Color.FromArgb(46, 139, 87);
+            this.btnIsporuceno.FlatAppearance.BorderSize = 0;
+            this.btnIsporuceno.FlatStyle =
+                System.Windows.Forms.FlatStyle.Flat;
+            this.btnIsporuceno.ForeColor =
+                System.Drawing.Color.White;
+            this.btnIsporuceno.Location =
+                new System.Drawing.Point(815, 358);
+            this.btnIsporuceno.Name = "btnIsporuceno";
+            this.btnIsporuceno.Size =
+                new System.Drawing.Size(135, 30);
+            this.btnIsporuceno.TabIndex = 15;
+            this.btnIsporuceno.Text = "Isporučeno";
+            this.btnIsporuceno.UseVisualStyleBackColor = false;
 
             // lblPretraga
             this.lblPretraga.AutoSize = true;
@@ -217,7 +250,6 @@ namespace Cvecara_AP.Forms
                 System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor =
                 System.Drawing.Color.FromArgb(255, 250, 252);
-
             this.ClientSize =
                 new System.Drawing.Size(980, 620);
 
@@ -232,6 +264,8 @@ namespace Cvecara_AP.Forms
             this.Controls.Add(this.lblOd);
             this.Controls.Add(this.txtPretraga);
             this.Controls.Add(this.lblPretraga);
+            this.Controls.Add(this.btnIsporuceno);
+            this.Controls.Add(this.btnStorniraj);
             this.Controls.Add(this.cmbSortiranje);
             this.Controls.Add(this.lblSortiranje);
             this.Controls.Add(this.lblNaslov);
@@ -256,6 +290,8 @@ namespace Cvecara_AP.Forms
         private System.Windows.Forms.Label lblNaslov;
         private System.Windows.Forms.Label lblSortiranje;
         private System.Windows.Forms.ComboBox cmbSortiranje;
+        private System.Windows.Forms.Button btnStorniraj;
+        private System.Windows.Forms.Button btnIsporuceno;
         private System.Windows.Forms.Label lblPretraga;
         private System.Windows.Forms.TextBox txtPretraga;
         private System.Windows.Forms.Label lblOd;

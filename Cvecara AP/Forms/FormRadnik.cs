@@ -23,8 +23,8 @@ namespace Cvecara_AP.Forms
             btnNovaPorudzbina.Click += (s, e) => NovaPorudzbina();
             lblIkonaNovaPorudzbina.Click += (s, e) => NovaPorudzbina();
 
-            btnPorudzbine.Click += (s, e) => Otvori(new FormPorudzbine());
-            lblIkonaPorudzbine.Click += (s, e) => Otvori(new FormPorudzbine());
+            btnPorudzbine.Click += (s, e) => Otvori(new FormPorudzbine(true));
+            lblIkonaPorudzbine.Click += (s, e) => Otvori(new FormPorudzbine(true));
 
             btnOdjava.Click += btnOdjava_Click;
             lblIkonaOdjava.Click += btnOdjava_Click;

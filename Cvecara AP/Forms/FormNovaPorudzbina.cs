@@ -1,4 +1,5 @@
-﻿using Cvecara_AP.Models;
+﻿
+using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,17 +16,21 @@ namespace Cvecara_AP.Forms
         private KorisnikRepository korisnikRepo = new KorisnikRepository();
         private PorudzbinaRepository porudzbinaRepo = new PorudzbinaRepository();
 
-        private BindingList<StavkaKorpe> korpa = new BindingList<StavkaKorpe>();
+        private BindingList<StavkaKorpe> korpa =
+            new BindingList<StavkaKorpe>();
 
         public FormNovaPorudzbina()
         {
             InitializeComponent();
+
             btnPretrazi.Click += (s, e) => UcitajPonudu();
             btnPonisti.Click += btnPonisti_Click;
             btnDodajUKorpu.Click += btnDodajUKorpu_Click;
             btnUkloni.Click += btnUkloni_Click;
             btnPotvrdi.Click += btnPotvrdi_Click;
+
             korpa.ListChanged += (s, e) => OsveziUkupno();
+
             this.AcceptButton = btnPretrazi;
             this.Load += FormNovaPorudzbina_Load;
         }
@@ -34,15 +39,23 @@ namespace Cvecara_AP.Forms
         {
             try
             {
+                // Podešavanje datuma isporuke
+                dtpDatumIsporuke.MinDate = DateTime.Today;
+                dtpDatumIsporuke.Value = DateTime.Today;
+                dtpDatumIsporuke.Format = DateTimePickerFormat.Custom;
+                dtpDatumIsporuke.CustomFormat = "dd.MM.yyyy.";
+
                 cmbKupac.DataSource = korisnikRepo.VratiSve("KUPAC");
 
                 List<TipCveca> tipovi = tipRepo.VratiSve();
                 tipovi.Insert(0, new TipCveca(0, "Svi tipovi"));
+
                 cmbTip.DataSource = tipovi;
                 cmbTip.DisplayMember = "Naziv";
                 cmbTip.ValueMember = "TipId";
 
                 dgvKorpa.DataSource = korpa;
+
                 dgvKorpa.Columns["CveceId"].Visible = false;
                 dgvKorpa.Columns["Cena"].HeaderText = "Cena (RSD)";
                 dgvKorpa.Columns["Cena"].DefaultCellStyle.Format = "N2";
@@ -51,39 +64,57 @@ namespace Cvecara_AP.Forms
                 dgvKorpa.Columns["Kolicina"].HeaderText = "Količina";
 
                 UcitajPonudu();
+                OsveziUkupno();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Greška pri učitavanju:\n" + ex.Message, "Greška",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Greška pri učitavanju:\n" + ex.Message,
+                    "Greška",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
         private void UcitajPonudu()
         {
-            if (nudCenaDo.Value > 0 && nudCenaOd.Value > nudCenaDo.Value)
+            if (nudCenaDo.Value > 0 &&
+                nudCenaOd.Value > nudCenaDo.Value)
             {
-                MessageBox.Show("Cena \"od\" ne može biti veća od cene \"do\".", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Cena \"od\" ne može biti veća od cene \"do\".",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
             try
             {
                 int tipId = Convert.ToInt32(cmbTip.SelectedValue);
-                dgvPonuda.DataSource = repo.Pretrazi(txtNaziv.Text, txtBoja.Text,
-                    nudCenaOd.Value, nudCenaDo.Value, tipId);
+
+                dgvPonuda.DataSource = repo.Pretrazi(
+                    txtNaziv.Text,
+                    txtBoja.Text,
+                    nudCenaOd.Value,
+                    nudCenaDo.Value,
+                    tipId);
 
                 dgvPonuda.Columns["CveceId"].Visible = false;
                 dgvPonuda.Columns["Dobavljac"].Visible = false;
+
                 dgvPonuda.Columns["Cena"].HeaderText = "Cena (RSD)";
                 dgvPonuda.Columns["Cena"].DefaultCellStyle.Format = "N2";
                 dgvPonuda.Columns["Kolicina"].HeaderText = "Na stanju";
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Greška pri učitavanju:\n" + ex.Message, "Greška",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Greška pri učitavanju:\n" + ex.Message,
+                    "Greška",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
@@ -94,29 +125,43 @@ namespace Cvecara_AP.Forms
             nudCenaOd.Value = 0;
             nudCenaDo.Value = 0;
             cmbTip.SelectedIndex = 0;
+
             UcitajPonudu();
         }
 
         private void btnDodajUKorpu_Click(object sender, EventArgs e)
         {
             Cvece izabrano = dgvPonuda.CurrentRow == null
-                ? null : dgvPonuda.CurrentRow.DataBoundItem as Cvece;
+                ? null
+                : dgvPonuda.CurrentRow.DataBoundItem as Cvece;
 
             if (izabrano == null)
             {
-                MessageBox.Show("Izaberite cveće iz tabele.", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Izaberite cveće iz tabele.",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
             int trazeno = Convert.ToInt32(nudKolicina.Value);
-            StavkaKorpe postojeca = korpa.FirstOrDefault(s => s.CveceId == izabrano.CveceId);
-            int ukupnoTrazeno = trazeno + (postojeca == null ? 0 : postojeca.Kolicina);
+
+            StavkaKorpe postojeca = korpa.FirstOrDefault(
+                s => s.CveceId == izabrano.CveceId);
+
+            int ukupnoTrazeno = trazeno +
+                (postojeca == null ? 0 : postojeca.Kolicina);
 
             if (ukupnoTrazeno > izabrano.Kolicina)
             {
-                MessageBox.Show("Na stanju ima samo " + izabrano.Kolicina + " kom.", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Na stanju ima samo " + izabrano.Kolicina + " kom.",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
@@ -128,69 +173,131 @@ namespace Cvecara_AP.Forms
             else
             {
                 StavkaKorpe s = new StavkaKorpe();
+
                 s.CveceId = izabrano.CveceId;
                 s.Naziv = izabrano.Naziv;
                 s.Boja = izabrano.Boja;
                 s.Cena = izabrano.Cena;
                 s.Kolicina = trazeno;
+
                 korpa.Add(s);
             }
+
             nudKolicina.Value = 1;
         }
 
         private void btnUkloni_Click(object sender, EventArgs e)
         {
             StavkaKorpe s = dgvKorpa.CurrentRow == null
-                ? null : dgvKorpa.CurrentRow.DataBoundItem as StavkaKorpe;
+                ? null
+                : dgvKorpa.CurrentRow.DataBoundItem as StavkaKorpe;
 
             if (s == null)
             {
-                MessageBox.Show("Izaberite stavku.", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Izaberite stavku.",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
+
             korpa.Remove(s);
         }
 
         private void OsveziUkupno()
         {
-            lblUkupno.Text = "Ukupno: " + korpa.Sum(s => s.Iznos).ToString("N2") + " RSD";
+            lblUkupno.Text =
+                "Ukupno: " +
+                korpa.Sum(s => s.Iznos).ToString("N2") +
+                " RSD";
         }
 
         private void btnPotvrdi_Click(object sender, EventArgs e)
         {
             Korisnik kupac = cmbKupac.SelectedItem as Korisnik;
+
             if (kupac == null)
             {
-                MessageBox.Show("Izaberite kupca.", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Izaberite kupca.",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
+
             if (korpa.Count == 0)
             {
-                MessageBox.Show("Dodajte bar jedno cveće.", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Dodajte bar jedno cveće.",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            DateTime datumIsporuke = dtpDatumIsporuke.Value.Date;
+
+            if (datumIsporuke < DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Datum isporuke ne može biti u prošlosti.",
+                    "Upozorenje",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
             DialogResult odgovor = MessageBox.Show(
-                "Kupac: " + kupac + "\nUkupno: " + korpa.Sum(s => s.Iznos).ToString("N2") +
+                "Kupac: " + kupac +
+                "\nDatum isporuke: " +
+                datumIsporuke.ToString("dd.MM.yyyy.") +
+                "\nUkupno: " +
+                korpa.Sum(s => s.Iznos).ToString("N2") +
                 " RSD\n\nPotvrditi porudžbinu?",
-                "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (odgovor != DialogResult.Yes) return;
+                "Potvrda",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (odgovor != DialogResult.Yes)
+                return;
 
             try
             {
-                int broj = porudzbinaRepo.Kupi(kupac.KorisniciId, korpa.ToList());
+                int broj = porudzbinaRepo.Kupi(
+                    kupac.KorisniciId,
+                    korpa.ToList(),
+                    datumIsporuke);
+
                 korpa.Clear();
+
                 UcitajPonudu();
-                MessageBox.Show("Porudžbina je sačuvana.\nBroj porudžbine: " + broj, "Uspeh",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // Nakon uspešne porudžbine vraćamo datum na današnji.
+                dtpDatumIsporuke.Value = DateTime.Today;
+
+                MessageBox.Show(
+                    "Porudžbina je sačuvana.\n" +
+                    "Broj porudžbine: " + broj +
+                    "\nDatum isporuke: " +
+                    datumIsporuke.ToString("dd.MM.yyyy."),
+                    "Uspeh",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Porudžbina nije sačuvana:\n" + ex.Message, "Greška",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Porudžbina nije sačuvana:\n" + ex.Message,
+                    "Greška",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
                 UcitajPonudu();
             }
         }
