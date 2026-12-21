@@ -22,6 +22,7 @@ namespace Cvecara_AP.Forms
             this.lblNaslov = new System.Windows.Forms.Label();
             this.lblKupac = new System.Windows.Forms.Label();
             this.cmbKupac = new System.Windows.Forms.ComboBox();
+            this.chkAnoniman = new System.Windows.Forms.CheckBox();
             this.lblDatumIsporuke = new System.Windows.Forms.Label();
             this.dtpDatumIsporuke = new System.Windows.Forms.DateTimePicker();
             this.lblNaziv = new System.Windows.Forms.Label();
@@ -83,6 +84,17 @@ namespace Cvecara_AP.Forms
             this.cmbKupac.Size =
                 new System.Drawing.Size(300, 24);
             this.cmbKupac.TabIndex = 2;
+
+            // chkAnoniman
+            this.chkAnoniman.AutoSize = true;
+            this.chkAnoniman.Location =
+                new System.Drawing.Point(480, 43);
+            this.chkAnoniman.Name = "chkAnoniman";
+            this.chkAnoniman.Size =
+                new System.Drawing.Size(140, 20);
+            this.chkAnoniman.TabIndex = 26;
+            this.chkAnoniman.Text = "Anoniman kupac";
+            this.chkAnoniman.UseVisualStyleBackColor = true;
 
             // lblDatumIsporuke
             this.lblDatumIsporuke.AutoSize = true;
@@ -397,6 +409,7 @@ namespace Cvecara_AP.Forms
             this.Controls.Add(this.lblNaziv);
             this.Controls.Add(this.dtpDatumIsporuke);
             this.Controls.Add(this.lblDatumIsporuke);
+            this.Controls.Add(this.chkAnoniman);
             this.Controls.Add(this.cmbKupac);
             this.Controls.Add(this.lblKupac);
             this.Controls.Add(this.lblNaslov);
@@ -424,6 +437,7 @@ namespace Cvecara_AP.Forms
         private System.Windows.Forms.Label lblNaslov;
         private System.Windows.Forms.Label lblKupac;
         private System.Windows.Forms.ComboBox cmbKupac;
+        private System.Windows.Forms.CheckBox chkAnoniman;
         private System.Windows.Forms.Label lblDatumIsporuke;
         private System.Windows.Forms.DateTimePicker dtpDatumIsporuke;
         private System.Windows.Forms.Label lblNaziv;

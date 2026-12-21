@@ -29,6 +29,9 @@ namespace Cvecara_AP.Forms
             btnUkloni.Click += btnUkloni_Click;
             btnPotvrdi.Click += btnPotvrdi_Click;
 
+            chkAnoniman.CheckedChanged +=
+                (s, e) => cmbKupac.Enabled = !chkAnoniman.Checked;
+
             korpa.ListChanged += (s, e) => OsveziUkupno();
 
             this.AcceptButton = btnPretrazi;
@@ -39,13 +42,15 @@ namespace Cvecara_AP.Forms
         {
             try
             {
-                // Podešavanje datuma isporuke
                 dtpDatumIsporuke.MinDate = DateTime.Today;
                 dtpDatumIsporuke.Value = DateTime.Today;
                 dtpDatumIsporuke.Format = DateTimePickerFormat.Custom;
                 dtpDatumIsporuke.CustomFormat = "dd.MM.yyyy.";
 
                 cmbKupac.DataSource = korisnikRepo.VratiSve("KUPAC");
+
+                chkAnoniman.Checked = false;
+                cmbKupac.Enabled = true;
 
                 List<TipCveca> tipovi = tipRepo.VratiSve();
                 tipovi.Insert(0, new TipCveca(0, "Svi tipovi"));
@@ -216,17 +221,28 @@ namespace Cvecara_AP.Forms
 
         private void btnPotvrdi_Click(object sender, EventArgs e)
         {
-            Korisnik kupac = cmbKupac.SelectedItem as Korisnik;
+            // Ako je označen anoniman kupac, ID kupca ostaje null.
+            int? kupacId = null;
 
-            if (kupac == null)
+            string nazivKupca = "Anoniman kupac";
+
+            if (!chkAnoniman.Checked)
             {
-                MessageBox.Show(
-                    "Izaberite kupca.",
-                    "Upozorenje",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                Korisnik kupac = cmbKupac.SelectedItem as Korisnik;
 
-                return;
+                if (kupac == null)
+                {
+                    MessageBox.Show(
+                        "Izaberite kupca ili označite opciju Anoniman kupac.",
+                        "Upozorenje",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                kupacId = kupac.KorisniciId;
+                nazivKupca = kupac.ToString();
             }
 
             if (korpa.Count == 0)
@@ -254,7 +270,7 @@ namespace Cvecara_AP.Forms
             }
 
             DialogResult odgovor = MessageBox.Show(
-                "Kupac: " + kupac +
+                "Kupac: " + nazivKupca +
                 "\nDatum isporuke: " +
                 datumIsporuke.ToString("dd.MM.yyyy.") +
                 "\nUkupno: " +
@@ -270,7 +286,7 @@ namespace Cvecara_AP.Forms
             try
             {
                 int broj = porudzbinaRepo.Kupi(
-                    kupac.KorisniciId,
+                    kupacId,
                     korpa.ToList(),
                     datumIsporuke);
 
@@ -278,12 +294,12 @@ namespace Cvecara_AP.Forms
 
                 UcitajPonudu();
 
-                // Nakon uspešne porudžbine vraćamo datum na današnji.
                 dtpDatumIsporuke.Value = DateTime.Today;
 
                 MessageBox.Show(
                     "Porudžbina je sačuvana.\n" +
-                    "Broj porudžbine: " + broj +
+                    "Kupac: " + nazivKupca +
+                    "\nBroj porudžbine: " + broj +
                     "\nDatum isporuke: " +
                     datumIsporuke.ToString("dd.MM.yyyy."),
                     "Uspeh",
