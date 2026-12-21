@@ -1,409 +1,592 @@
-﻿namespace Cvecara_AP.Forms
+﻿
+namespace Cvecara_AP.Forms
 {
     partial class FormRadnik
     {
         private System.ComponentModel.IContainer components = null;
 
+        private System.Windows.Forms.Panel pnlMeni;
+        private System.Windows.Forms.Panel pnlSadrzaj;
+
+        private System.Windows.Forms.Label lblLogo;
+        private System.Windows.Forms.Label lblIkonaKupci;
+        private System.Windows.Forms.Label lblIkonaNovaPorudzbina;
+        private System.Windows.Forms.Label lblIkonaPorudzbine;
+        private System.Windows.Forms.Label lblIkonaOdjava;
+
+        private System.Windows.Forms.Button btnKupci;
+        private System.Windows.Forms.Button btnNovaPorudzbina;
+        private System.Windows.Forms.Button btnPorudzbine;
+        private System.Windows.Forms.Button btnOdjava;
+
+        private System.Windows.Forms.Label lblDobrodosli;
+        private System.Windows.Forms.Label lblOpis;
+        private System.Windows.Forms.Panel pnlRazdelnik;
+
+        private System.Windows.Forms.Panel pnlStatKupci;
+        private System.Windows.Forms.Panel pnlStatCvece;
+        private System.Windows.Forms.Panel pnlStatPorudzbine;
+
+        private System.Windows.Forms.Label lblBrojKupci;
+        private System.Windows.Forms.Label lblNazivKupci;
+        private System.Windows.Forms.Label lblBrojCvece;
+        private System.Windows.Forms.Label lblNazivCvece;
+        private System.Windows.Forms.Label lblBrojPorudzbine;
+        private System.Windows.Forms.Label lblNazivPorudzbine;
+
+        private System.Windows.Forms.Label lblNaslovPromet;
+        private System.Windows.Forms.Label lblNaslovPorudzbine;
+        private System.Windows.Forms.Label lblNaslovKalendar;
+        private System.Windows.Forms.Label lblNaslovPoslednje;
+        private System.Windows.Forms.Label lblNaslovZalihe;
+
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartPromet;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartPorudzbine;
+
+        private System.Windows.Forms.Panel pnlKalendar;
+        private System.Windows.Forms.MonthCalendar kalendar;
+        private System.Windows.Forms.Label lblBrojIsporukaDatum;
+
+        private System.Windows.Forms.DataGridView dgvPoslednje;
+        private System.Windows.Forms.DataGridView dgvZalihe;
+
+        private System.Windows.Forms.Label lblFooter;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
+
             base.Dispose(disposing);
         }
-
-        #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
             this.pnlMeni = new System.Windows.Forms.Panel();
             this.lblLogo = new System.Windows.Forms.Label();
-            this.pnlLinijaMeni = new System.Windows.Forms.Panel();
+
             this.lblIkonaKupci = new System.Windows.Forms.Label();
             this.lblIkonaNovaPorudzbina = new System.Windows.Forms.Label();
             this.lblIkonaPorudzbine = new System.Windows.Forms.Label();
             this.lblIkonaOdjava = new System.Windows.Forms.Label();
+
             this.btnKupci = new System.Windows.Forms.Button();
             this.btnNovaPorudzbina = new System.Windows.Forms.Button();
             this.btnPorudzbine = new System.Windows.Forms.Button();
             this.btnOdjava = new System.Windows.Forms.Button();
+
             this.pnlSadrzaj = new System.Windows.Forms.Panel();
+
             this.lblDobrodosli = new System.Windows.Forms.Label();
             this.lblOpis = new System.Windows.Forms.Label();
             this.pnlRazdelnik = new System.Windows.Forms.Panel();
+
             this.pnlStatKupci = new System.Windows.Forms.Panel();
             this.lblBrojKupci = new System.Windows.Forms.Label();
             this.lblNazivKupci = new System.Windows.Forms.Label();
+
             this.pnlStatCvece = new System.Windows.Forms.Panel();
             this.lblBrojCvece = new System.Windows.Forms.Label();
             this.lblNazivCvece = new System.Windows.Forms.Label();
+
             this.pnlStatPorudzbine = new System.Windows.Forms.Panel();
             this.lblBrojPorudzbine = new System.Windows.Forms.Label();
             this.lblNazivPorudzbine = new System.Windows.Forms.Label();
+
+            this.lblNaslovPromet = new System.Windows.Forms.Label();
+            this.lblNaslovPorudzbine = new System.Windows.Forms.Label();
+            this.lblNaslovKalendar = new System.Windows.Forms.Label();
+            this.lblNaslovPoslednje = new System.Windows.Forms.Label();
+            this.lblNaslovZalihe = new System.Windows.Forms.Label();
+
+            this.chartPromet = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.chartPorudzbine = new System.Windows.Forms.DataVisualization.Charting.Chart();
+
+            this.pnlKalendar = new System.Windows.Forms.Panel();
+            this.kalendar = new System.Windows.Forms.MonthCalendar();
+            this.lblBrojIsporukaDatum = new System.Windows.Forms.Label();
+
+            this.dgvPoslednje = new System.Windows.Forms.DataGridView();
+            this.dgvZalihe = new System.Windows.Forms.DataGridView();
+
             this.lblFooter = new System.Windows.Forms.Label();
+
             this.pnlMeni.SuspendLayout();
             this.pnlSadrzaj.SuspendLayout();
+
             this.pnlStatKupci.SuspendLayout();
             this.pnlStatCvece.SuspendLayout();
             this.pnlStatPorudzbine.SuspendLayout();
+
+            ((System.ComponentModel.ISupportInitialize)(this.chartPromet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartPorudzbine)).BeginInit();
+
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPoslednje)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvZalihe)).BeginInit();
+
+            this.pnlKalendar.SuspendLayout();
             this.SuspendLayout();
+
             // 
             // pnlMeni
             // 
             this.pnlMeni.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.pnlMeni.Controls.Add(this.lblIkonaOdjava);
-            this.pnlMeni.Controls.Add(this.lblIkonaPorudzbine);
-            this.pnlMeni.Controls.Add(this.lblIkonaNovaPorudzbina);
-            this.pnlMeni.Controls.Add(this.lblIkonaKupci);
-            this.pnlMeni.Controls.Add(this.btnOdjava);
-            this.pnlMeni.Controls.Add(this.btnPorudzbine);
-            this.pnlMeni.Controls.Add(this.btnNovaPorudzbina);
-            this.pnlMeni.Controls.Add(this.btnKupci);
-            this.pnlMeni.Controls.Add(this.pnlLinijaMeni);
             this.pnlMeni.Controls.Add(this.lblLogo);
+            this.pnlMeni.Controls.Add(this.lblIkonaKupci);
+            this.pnlMeni.Controls.Add(this.btnKupci);
+            this.pnlMeni.Controls.Add(this.lblIkonaNovaPorudzbina);
+            this.pnlMeni.Controls.Add(this.btnNovaPorudzbina);
+            this.pnlMeni.Controls.Add(this.lblIkonaPorudzbine);
+            this.pnlMeni.Controls.Add(this.btnPorudzbine);
+            this.pnlMeni.Controls.Add(this.lblIkonaOdjava);
+            this.pnlMeni.Controls.Add(this.btnOdjava);
             this.pnlMeni.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMeni.Location = new System.Drawing.Point(0, 0);
             this.pnlMeni.Name = "pnlMeni";
             this.pnlMeni.Size = new System.Drawing.Size(250, 650);
             this.pnlMeni.TabIndex = 0;
+
             // 
             // lblLogo
             // 
             this.lblLogo.AutoSize = true;
-            this.lblLogo.BackColor = System.Drawing.Color.Transparent;
             this.lblLogo.Font = new System.Drawing.Font("Georgia", 22F, System.Drawing.FontStyle.Bold);
             this.lblLogo.ForeColor = System.Drawing.Color.White;
             this.lblLogo.Location = new System.Drawing.Point(40, 40);
             this.lblLogo.Name = "lblLogo";
+            this.lblLogo.Size = new System.Drawing.Size(130, 35);
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "Cvećara";
+
             // 
-            // pnlLinijaMeni
+            // Ikonice
             // 
-            this.pnlLinijaMeni.BackColor = System.Drawing.Color.FromArgb(214, 120, 156);
-            this.pnlLinijaMeni.Location = new System.Drawing.Point(25, 100);
-            this.pnlLinijaMeni.Name = "pnlLinijaMeni";
-            this.pnlLinijaMeni.Size = new System.Drawing.Size(200, 1);
-            this.pnlLinijaMeni.TabIndex = 1;
+            this.lblIkonaKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaKupci.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaKupci.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaKupci.Location = new System.Drawing.Point(25, 125);
+            this.lblIkonaKupci.Name = "lblIkonaKupci";
+            this.lblIkonaKupci.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaKupci.TabIndex = 1;
+            this.lblIkonaKupci.Text = "\uE716";
+            this.lblIkonaKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.lblIkonaNovaPorudzbina.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaNovaPorudzbina.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaNovaPorudzbina.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaNovaPorudzbina.Location = new System.Drawing.Point(25, 185);
+            this.lblIkonaNovaPorudzbina.Name = "lblIkonaNovaPorudzbina";
+            this.lblIkonaNovaPorudzbina.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaNovaPorudzbina.TabIndex = 3;
+            this.lblIkonaNovaPorudzbina.Text = "\uE734";
+            this.lblIkonaNovaPorudzbina.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.lblIkonaPorudzbine.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaPorudzbine.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaPorudzbine.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaPorudzbine.Location = new System.Drawing.Point(25, 245);
+            this.lblIkonaPorudzbine.Name = "lblIkonaPorudzbine";
+            this.lblIkonaPorudzbine.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaPorudzbine.TabIndex = 5;
+            this.lblIkonaPorudzbine.Text = "\uE7BF";
+            this.lblIkonaPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.lblIkonaOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaOdjava.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaOdjava.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaOdjava.Location = new System.Drawing.Point(25, 575);
+            this.lblIkonaOdjava.Name = "lblIkonaOdjava";
+            this.lblIkonaOdjava.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaOdjava.TabIndex = 7;
+            this.lblIkonaOdjava.Text = "\uE7E8";
+            this.lblIkonaOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
             // 
-            // btnKupci
+            // Dugmad menija
             // 
             this.btnKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.btnKupci.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnKupci.FlatAppearance.BorderSize = 0;
+            this.btnKupci.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
             this.btnKupci.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKupci.Font = new System.Drawing.Font("Georgia", 11F);
+            this.btnKupci.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.btnKupci.ForeColor = System.Drawing.Color.White;
-            this.btnKupci.Location = new System.Drawing.Point(15, 125);
+            this.btnKupci.Location = new System.Drawing.Point(65, 120);
             this.btnKupci.Name = "btnKupci";
-            this.btnKupci.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
-            this.btnKupci.Size = new System.Drawing.Size(220, 50);
+            this.btnKupci.Size = new System.Drawing.Size(165, 40);
             this.btnKupci.TabIndex = 2;
             this.btnKupci.Text = "Kupci";
             this.btnKupci.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnKupci.UseVisualStyleBackColor = false;
-            // 
-            // btnNovaPorudzbina
-            // 
+
             this.btnNovaPorudzbina.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.btnNovaPorudzbina.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNovaPorudzbina.FlatAppearance.BorderSize = 0;
+            this.btnNovaPorudzbina.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
             this.btnNovaPorudzbina.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNovaPorudzbina.Font = new System.Drawing.Font("Georgia", 11F);
+            this.btnNovaPorudzbina.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.btnNovaPorudzbina.ForeColor = System.Drawing.Color.White;
-            this.btnNovaPorudzbina.Location = new System.Drawing.Point(15, 185);
+            this.btnNovaPorudzbina.Location = new System.Drawing.Point(65, 180);
             this.btnNovaPorudzbina.Name = "btnNovaPorudzbina";
-            this.btnNovaPorudzbina.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
-            this.btnNovaPorudzbina.Size = new System.Drawing.Size(220, 50);
-            this.btnNovaPorudzbina.TabIndex = 3;
+            this.btnNovaPorudzbina.Size = new System.Drawing.Size(165, 40);
+            this.btnNovaPorudzbina.TabIndex = 4;
             this.btnNovaPorudzbina.Text = "Nova porudžbina";
             this.btnNovaPorudzbina.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNovaPorudzbina.UseVisualStyleBackColor = false;
-            // 
-            // btnPorudzbine
-            // 
+
             this.btnPorudzbine.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.btnPorudzbine.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPorudzbine.FlatAppearance.BorderSize = 0;
+            this.btnPorudzbine.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
             this.btnPorudzbine.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPorudzbine.Font = new System.Drawing.Font("Georgia", 11F);
+            this.btnPorudzbine.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.btnPorudzbine.ForeColor = System.Drawing.Color.White;
-            this.btnPorudzbine.Location = new System.Drawing.Point(15, 245);
+            this.btnPorudzbine.Location = new System.Drawing.Point(65, 240);
             this.btnPorudzbine.Name = "btnPorudzbine";
-            this.btnPorudzbine.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
-            this.btnPorudzbine.Size = new System.Drawing.Size(220, 50);
-            this.btnPorudzbine.TabIndex = 4;
+            this.btnPorudzbine.Size = new System.Drawing.Size(165, 40);
+            this.btnPorudzbine.TabIndex = 6;
             this.btnPorudzbine.Text = "Porudžbine";
             this.btnPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPorudzbine.UseVisualStyleBackColor = false;
-            // 
-            // btnOdjava
-            // 
+
             this.btnOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.btnOdjava.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdjava.FlatAppearance.BorderSize = 0;
+            this.btnOdjava.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
             this.btnOdjava.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOdjava.Font = new System.Drawing.Font("Georgia", 11F);
+            this.btnOdjava.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.btnOdjava.ForeColor = System.Drawing.Color.White;
-            this.btnOdjava.Location = new System.Drawing.Point(15, 575);
+            this.btnOdjava.Location = new System.Drawing.Point(65, 570);
             this.btnOdjava.Name = "btnOdjava";
-            this.btnOdjava.Padding = new System.Windows.Forms.Padding(50, 0, 0, 0);
-            this.btnOdjava.Size = new System.Drawing.Size(220, 50);
-            this.btnOdjava.TabIndex = 5;
+            this.btnOdjava.Size = new System.Drawing.Size(165, 40);
+            this.btnOdjava.TabIndex = 8;
             this.btnOdjava.Text = "Odjava";
             this.btnOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOdjava.UseVisualStyleBackColor = false;
-            // 
-            // lblIkonaKupci
-            // 
-            this.lblIkonaKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblIkonaKupci.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblIkonaKupci.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIkonaKupci.ForeColor = System.Drawing.Color.White;
-            this.lblIkonaKupci.Location = new System.Drawing.Point(25, 135);
-            this.lblIkonaKupci.Name = "lblIkonaKupci";
-            this.lblIkonaKupci.Size = new System.Drawing.Size(30, 30);
-            this.lblIkonaKupci.TabIndex = 6;
-            this.lblIkonaKupci.Text = "\uE716";
-            this.lblIkonaKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblIkonaNovaPorudzbina
-            // 
-            this.lblIkonaNovaPorudzbina.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblIkonaNovaPorudzbina.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblIkonaNovaPorudzbina.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIkonaNovaPorudzbina.ForeColor = System.Drawing.Color.White;
-            this.lblIkonaNovaPorudzbina.Location = new System.Drawing.Point(25, 195);
-            this.lblIkonaNovaPorudzbina.Name = "lblIkonaNovaPorudzbina";
-            this.lblIkonaNovaPorudzbina.Size = new System.Drawing.Size(30, 30);
-            this.lblIkonaNovaPorudzbina.TabIndex = 7;
-            this.lblIkonaNovaPorudzbina.Text = "\uE7BF";
-            this.lblIkonaNovaPorudzbina.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblIkonaPorudzbine
-            // 
-            this.lblIkonaPorudzbine.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblIkonaPorudzbine.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblIkonaPorudzbine.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIkonaPorudzbine.ForeColor = System.Drawing.Color.White;
-            this.lblIkonaPorudzbine.Location = new System.Drawing.Point(25, 255);
-            this.lblIkonaPorudzbine.Name = "lblIkonaPorudzbine";
-            this.lblIkonaPorudzbine.Size = new System.Drawing.Size(30, 30);
-            this.lblIkonaPorudzbine.TabIndex = 8;
-            this.lblIkonaPorudzbine.Text = "\uE8FD";
-            this.lblIkonaPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblIkonaOdjava
-            // 
-            this.lblIkonaOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblIkonaOdjava.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblIkonaOdjava.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
-            this.lblIkonaOdjava.ForeColor = System.Drawing.Color.White;
-            this.lblIkonaOdjava.Location = new System.Drawing.Point(25, 585);
-            this.lblIkonaOdjava.Name = "lblIkonaOdjava";
-            this.lblIkonaOdjava.Size = new System.Drawing.Size(30, 30);
-            this.lblIkonaOdjava.TabIndex = 9;
-            this.lblIkonaOdjava.Text = "\uE7E8";
-            this.lblIkonaOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
             // 
             // pnlSadrzaj
             // 
+            this.pnlSadrzaj.AutoScroll = true;
+            this.pnlSadrzaj.AutoScrollMinSize = new System.Drawing.Size(0, 790);
             this.pnlSadrzaj.BackColor = System.Drawing.Color.FromArgb(253, 240, 245);
-            this.pnlSadrzaj.Controls.Add(this.lblFooter);
-            this.pnlSadrzaj.Controls.Add(this.pnlStatPorudzbine);
-            this.pnlSadrzaj.Controls.Add(this.pnlStatCvece);
-            this.pnlSadrzaj.Controls.Add(this.pnlStatKupci);
-            this.pnlSadrzaj.Controls.Add(this.pnlRazdelnik);
-            this.pnlSadrzaj.Controls.Add(this.lblOpis);
             this.pnlSadrzaj.Controls.Add(this.lblDobrodosli);
+            this.pnlSadrzaj.Controls.Add(this.lblOpis);
+            this.pnlSadrzaj.Controls.Add(this.pnlRazdelnik);
+
+            this.pnlSadrzaj.Controls.Add(this.pnlStatKupci);
+            this.pnlSadrzaj.Controls.Add(this.pnlStatCvece);
+            this.pnlSadrzaj.Controls.Add(this.pnlStatPorudzbine);
+
+            this.pnlSadrzaj.Controls.Add(this.lblNaslovPromet);
+            this.pnlSadrzaj.Controls.Add(this.lblNaslovPorudzbine);
+            this.pnlSadrzaj.Controls.Add(this.lblNaslovKalendar);
+
+            this.pnlSadrzaj.Controls.Add(this.chartPromet);
+            this.pnlSadrzaj.Controls.Add(this.chartPorudzbine);
+            this.pnlSadrzaj.Controls.Add(this.pnlKalendar);
+
+            this.pnlSadrzaj.Controls.Add(this.lblNaslovPoslednje);
+            this.pnlSadrzaj.Controls.Add(this.lblNaslovZalihe);
+
+            this.pnlSadrzaj.Controls.Add(this.dgvPoslednje);
+            this.pnlSadrzaj.Controls.Add(this.dgvZalihe);
+
+            this.pnlSadrzaj.Controls.Add(this.lblFooter);
             this.pnlSadrzaj.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlSadrzaj.Location = new System.Drawing.Point(250, 0);
             this.pnlSadrzaj.Name = "pnlSadrzaj";
             this.pnlSadrzaj.Size = new System.Drawing.Size(950, 650);
             this.pnlSadrzaj.TabIndex = 1;
+
             // 
-            // lblDobrodosli
+            // Naslovni deo
             // 
             this.lblDobrodosli.AutoSize = true;
-            this.lblDobrodosli.Font = new System.Drawing.Font("Georgia", 26F, System.Drawing.FontStyle.Bold);
-            this.lblDobrodosli.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
-            this.lblDobrodosli.Location = new System.Drawing.Point(44, 40);
+            this.lblDobrodosli.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
+            this.lblDobrodosli.ForeColor = System.Drawing.Color.FromArgb(100, 35, 65);
+            this.lblDobrodosli.Location = new System.Drawing.Point(48, 25);
             this.lblDobrodosli.Name = "lblDobrodosli";
+            this.lblDobrodosli.Size = new System.Drawing.Size(350, 41);
             this.lblDobrodosli.TabIndex = 0;
-            this.lblDobrodosli.Text = "Dobrodošli!";
-            // 
-            // lblOpis
-            // 
+            this.lblDobrodosli.Text = "Dobrodošli, radniče!";
+
             this.lblOpis.AutoSize = true;
-            this.lblOpis.Font = new System.Drawing.Font("Georgia", 12F);
-            this.lblOpis.ForeColor = System.Drawing.Color.FromArgb(100, 80, 90);
-            this.lblOpis.Location = new System.Drawing.Point(48, 105);
+            this.lblOpis.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblOpis.ForeColor = System.Drawing.Color.FromArgb(120, 90, 105);
+            this.lblOpis.Location = new System.Drawing.Point(48, 85);
             this.lblOpis.Name = "lblOpis";
+            this.lblOpis.Size = new System.Drawing.Size(350, 19);
             this.lblOpis.TabIndex = 1;
-            this.lblOpis.Text = "Vodite evidenciju o kupcima i unosite porudžbine iz menija sa leve strane.";
-            // 
-            // pnlRazdelnik
-            // 
-            this.pnlRazdelnik.BackColor = System.Drawing.Color.FromArgb(225, 160, 185);
-            this.pnlRazdelnik.Location = new System.Drawing.Point(48, 150);
+            this.lblOpis.Text = "Pregled poslovanja, porudžbina i isporuka.";
+
+            this.pnlRazdelnik.BackColor = System.Drawing.Color.FromArgb(230, 190, 205);
+            this.pnlRazdelnik.Location = new System.Drawing.Point(48, 125);
             this.pnlRazdelnik.Name = "pnlRazdelnik";
-            this.pnlRazdelnik.Size = new System.Drawing.Size(850, 1);
+            this.pnlRazdelnik.Size = new System.Drawing.Size(850, 2);
             this.pnlRazdelnik.TabIndex = 2;
+
             // 
-            // pnlStatKupci
+            // Kartica kupci
             // 
             this.pnlStatKupci.BackColor = System.Drawing.Color.White;
-            this.pnlStatKupci.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlStatKupci.Controls.Add(this.lblNazivKupci);
             this.pnlStatKupci.Controls.Add(this.lblBrojKupci);
-            this.pnlStatKupci.Location = new System.Drawing.Point(48, 190);
+            this.pnlStatKupci.Controls.Add(this.lblNazivKupci);
+            this.pnlStatKupci.Location = new System.Drawing.Point(48, 155);
             this.pnlStatKupci.Name = "pnlStatKupci";
-            this.pnlStatKupci.Size = new System.Drawing.Size(265, 170);
+            this.pnlStatKupci.Size = new System.Drawing.Size(265, 105);
             this.pnlStatKupci.TabIndex = 3;
-            // 
-            // lblBrojKupci
-            // 
-            this.lblBrojKupci.AutoSize = true;
-            this.lblBrojKupci.Font = new System.Drawing.Font("Georgia", 40F, System.Drawing.FontStyle.Bold);
+
+            this.lblBrojKupci.Font = new System.Drawing.Font("Georgia", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrojKupci.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblBrojKupci.Location = new System.Drawing.Point(20, 25);
+            this.lblBrojKupci.Location = new System.Drawing.Point(20, 5);
             this.lblBrojKupci.Name = "lblBrojKupci";
+            this.lblBrojKupci.Size = new System.Drawing.Size(225, 55);
             this.lblBrojKupci.TabIndex = 0;
             this.lblBrojKupci.Text = "0";
-            // 
-            // lblNazivKupci
-            // 
-            this.lblNazivKupci.AutoSize = true;
-            this.lblNazivKupci.Font = new System.Drawing.Font("Georgia", 13F);
-            this.lblNazivKupci.ForeColor = System.Drawing.Color.FromArgb(80, 60, 70);
-            this.lblNazivKupci.Location = new System.Drawing.Point(24, 115);
+            this.lblBrojKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.lblNazivKupci.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNazivKupci.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNazivKupci.Location = new System.Drawing.Point(22, 65);
             this.lblNazivKupci.Name = "lblNazivKupci";
+            this.lblNazivKupci.Size = new System.Drawing.Size(220, 25);
             this.lblNazivKupci.TabIndex = 1;
-            this.lblNazivKupci.Text = "Kupaca u evidenciji";
+            this.lblNazivKupci.Text = "Kupaca";
+            this.lblNazivKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
             // 
-            // pnlStatCvece
+            // Kartica cvece
             // 
             this.pnlStatCvece.BackColor = System.Drawing.Color.White;
-            this.pnlStatCvece.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlStatCvece.Controls.Add(this.lblNazivCvece);
             this.pnlStatCvece.Controls.Add(this.lblBrojCvece);
-            this.pnlStatCvece.Location = new System.Drawing.Point(343, 190);
+            this.pnlStatCvece.Controls.Add(this.lblNazivCvece);
+            this.pnlStatCvece.Location = new System.Drawing.Point(343, 155);
             this.pnlStatCvece.Name = "pnlStatCvece";
-            this.pnlStatCvece.Size = new System.Drawing.Size(265, 170);
+            this.pnlStatCvece.Size = new System.Drawing.Size(265, 105);
             this.pnlStatCvece.TabIndex = 4;
-            // 
-            // lblBrojCvece
-            // 
-            this.lblBrojCvece.AutoSize = true;
-            this.lblBrojCvece.Font = new System.Drawing.Font("Georgia", 40F, System.Drawing.FontStyle.Bold);
+
+            this.lblBrojCvece.Font = new System.Drawing.Font("Georgia", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrojCvece.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblBrojCvece.Location = new System.Drawing.Point(20, 25);
+            this.lblBrojCvece.Location = new System.Drawing.Point(20, 5);
             this.lblBrojCvece.Name = "lblBrojCvece";
+            this.lblBrojCvece.Size = new System.Drawing.Size(225, 55);
             this.lblBrojCvece.TabIndex = 0;
             this.lblBrojCvece.Text = "0";
-            // 
-            // lblNazivCvece
-            // 
-            this.lblNazivCvece.AutoSize = true;
-            this.lblNazivCvece.Font = new System.Drawing.Font("Georgia", 13F);
-            this.lblNazivCvece.ForeColor = System.Drawing.Color.FromArgb(80, 60, 70);
-            this.lblNazivCvece.Location = new System.Drawing.Point(24, 115);
+            this.lblBrojCvece.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.lblNazivCvece.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNazivCvece.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNazivCvece.Location = new System.Drawing.Point(22, 65);
             this.lblNazivCvece.Name = "lblNazivCvece";
+            this.lblNazivCvece.Size = new System.Drawing.Size(220, 25);
             this.lblNazivCvece.TabIndex = 1;
-            this.lblNazivCvece.Text = "Vrsta cveća u ponudi";
+            this.lblNazivCvece.Text = "Vrsta cveća";
+            this.lblNazivCvece.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
             // 
-            // pnlStatPorudzbine
+            // Kartica porudzbine
             // 
             this.pnlStatPorudzbine.BackColor = System.Drawing.Color.White;
-            this.pnlStatPorudzbine.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlStatPorudzbine.Controls.Add(this.lblNazivPorudzbine);
             this.pnlStatPorudzbine.Controls.Add(this.lblBrojPorudzbine);
-            this.pnlStatPorudzbine.Location = new System.Drawing.Point(638, 190);
+            this.pnlStatPorudzbine.Controls.Add(this.lblNazivPorudzbine);
+            this.pnlStatPorudzbine.Location = new System.Drawing.Point(638, 155);
             this.pnlStatPorudzbine.Name = "pnlStatPorudzbine";
-            this.pnlStatPorudzbine.Size = new System.Drawing.Size(265, 170);
+            this.pnlStatPorudzbine.Size = new System.Drawing.Size(265, 105);
             this.pnlStatPorudzbine.TabIndex = 5;
-            // 
-            // lblBrojPorudzbine
-            // 
-            this.lblBrojPorudzbine.AutoSize = true;
-            this.lblBrojPorudzbine.Font = new System.Drawing.Font("Georgia", 40F, System.Drawing.FontStyle.Bold);
+
+            this.lblBrojPorudzbine.Font = new System.Drawing.Font("Georgia", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrojPorudzbine.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblBrojPorudzbine.Location = new System.Drawing.Point(20, 25);
+            this.lblBrojPorudzbine.Location = new System.Drawing.Point(20, 5);
             this.lblBrojPorudzbine.Name = "lblBrojPorudzbine";
+            this.lblBrojPorudzbine.Size = new System.Drawing.Size(225, 55);
             this.lblBrojPorudzbine.TabIndex = 0;
             this.lblBrojPorudzbine.Text = "0";
-            // 
-            // lblNazivPorudzbine
-            // 
-            this.lblNazivPorudzbine.AutoSize = true;
-            this.lblNazivPorudzbine.Font = new System.Drawing.Font("Georgia", 13F);
-            this.lblNazivPorudzbine.ForeColor = System.Drawing.Color.FromArgb(80, 60, 70);
-            this.lblNazivPorudzbine.Location = new System.Drawing.Point(24, 115);
+            this.lblBrojPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            this.lblNazivPorudzbine.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNazivPorudzbine.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNazivPorudzbine.Location = new System.Drawing.Point(22, 65);
             this.lblNazivPorudzbine.Name = "lblNazivPorudzbine";
+            this.lblNazivPorudzbine.Size = new System.Drawing.Size(220, 25);
             this.lblNazivPorudzbine.TabIndex = 1;
-            this.lblNazivPorudzbine.Text = "Ukupno porudžbina";
+            this.lblNazivPorudzbine.Text = "Porudžbina";
+            this.lblNazivPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            // 
+            // Naslovi sekcija
+            // 
+            this.lblNaslovPromet.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNaslovPromet.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
+            this.lblNaslovPromet.Location = new System.Drawing.Point(48, 285);
+            this.lblNaslovPromet.Name = "lblNaslovPromet";
+            this.lblNaslovPromet.Size = new System.Drawing.Size(270, 25);
+            this.lblNaslovPromet.TabIndex = 6;
+            this.lblNaslovPromet.Text = "Mesečni promet";
+
+            this.lblNaslovPorudzbine.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNaslovPorudzbine.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
+            this.lblNaslovPorudzbine.Location = new System.Drawing.Point(330, 285);
+            this.lblNaslovPorudzbine.Name = "lblNaslovPorudzbine";
+            this.lblNaslovPorudzbine.Size = new System.Drawing.Size(270, 25);
+            this.lblNaslovPorudzbine.TabIndex = 7;
+            this.lblNaslovPorudzbine.Text = "Broj porudžbina";
+
+            this.lblNaslovKalendar.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNaslovKalendar.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
+            this.lblNaslovKalendar.Location = new System.Drawing.Point(612, 285);
+            this.lblNaslovKalendar.Name = "lblNaslovKalendar";
+            this.lblNaslovKalendar.Size = new System.Drawing.Size(290, 25);
+            this.lblNaslovKalendar.TabIndex = 8;
+            this.lblNaslovKalendar.Text = "Kalendar isporuka";
+
+            // 
+            // chartPromet
+            // 
+            this.chartPromet.BackColor = System.Drawing.Color.White;
+            this.chartPromet.Location = new System.Drawing.Point(48, 315);
+            this.chartPromet.Name = "chartPromet";
+            this.chartPromet.Size = new System.Drawing.Size(270, 205);
+            this.chartPromet.TabIndex = 9;
+            this.chartPromet.Text = "chartPromet";
+
+            // 
+            // chartPorudzbine
+            // 
+            this.chartPorudzbine.BackColor = System.Drawing.Color.White;
+            this.chartPorudzbine.Location = new System.Drawing.Point(330, 315);
+            this.chartPorudzbine.Name = "chartPorudzbine";
+            this.chartPorudzbine.Size = new System.Drawing.Size(270, 205);
+            this.chartPorudzbine.TabIndex = 10;
+            this.chartPorudzbine.Text = "chartPorudzbine";
+
+            // 
+            // pnlKalendar
+            // 
+            this.pnlKalendar.BackColor = System.Drawing.Color.White;
+            this.pnlKalendar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlKalendar.Controls.Add(this.kalendar);
+            this.pnlKalendar.Controls.Add(this.lblBrojIsporukaDatum);
+            this.pnlKalendar.Location = new System.Drawing.Point(612, 315);
+            this.pnlKalendar.Name = "pnlKalendar";
+            this.pnlKalendar.Size = new System.Drawing.Size(290, 205);
+            this.pnlKalendar.TabIndex = 11;
+
+            // 
+            // kalendar
+            // 
+            this.kalendar.Location = new System.Drawing.Point(18, 10);
+            this.kalendar.MaxSelectionCount = 1;
+            this.kalendar.Name = "kalendar";
+            this.kalendar.ShowToday = true;
+            this.kalendar.ShowTodayCircle = true;
+            this.kalendar.TabIndex = 0;
+
+            // 
+            // lblBrojIsporukaDatum
+            // 
+            this.lblBrojIsporukaDatum.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblBrojIsporukaDatum.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblBrojIsporukaDatum.Location = new System.Drawing.Point(10, 175);
+            this.lblBrojIsporukaDatum.Name = "lblBrojIsporukaDatum";
+            this.lblBrojIsporukaDatum.Size = new System.Drawing.Size(265, 20);
+            this.lblBrojIsporukaDatum.TabIndex = 1;
+            this.lblBrojIsporukaDatum.Text = "Isporuke:";
+            this.lblBrojIsporukaDatum.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+
+            // 
+            // Naslovi tabela
+            // 
+            this.lblNaslovPoslednje.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNaslovPoslednje.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
+            this.lblNaslovPoslednje.Location = new System.Drawing.Point(48, 540);
+            this.lblNaslovPoslednje.Name = "lblNaslovPoslednje";
+            this.lblNaslovPoslednje.Size = new System.Drawing.Size(530, 25);
+            this.lblNaslovPoslednje.TabIndex = 12;
+            this.lblNaslovPoslednje.Text = "Poslednje porudžbine";
+
+            this.lblNaslovZalihe.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblNaslovZalihe.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
+            this.lblNaslovZalihe.Location = new System.Drawing.Point(600, 540);
+            this.lblNaslovZalihe.Name = "lblNaslovZalihe";
+            this.lblNaslovZalihe.Size = new System.Drawing.Size(302, 25);
+            this.lblNaslovZalihe.TabIndex = 13;
+            this.lblNaslovZalihe.Text = "Upozorenje - male zalihe";
+
+            // 
+            // dgvPoslednje
+            // 
+            this.dgvPoslednje.AllowUserToAddRows = false;
+            this.dgvPoslednje.AllowUserToDeleteRows = false;
+            this.dgvPoslednje.BackgroundColor = System.Drawing.Color.White;
+            this.dgvPoslednje.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvPoslednje.Location = new System.Drawing.Point(48, 570);
+            this.dgvPoslednje.MultiSelect = false;
+            this.dgvPoslednje.Name = "dgvPoslednje";
+            this.dgvPoslednje.ReadOnly = true;
+            this.dgvPoslednje.RowHeadersVisible = false;
+            this.dgvPoslednje.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvPoslednje.Size = new System.Drawing.Size(530, 155);
+            this.dgvPoslednje.TabIndex = 14;
+
+            // 
+            // dgvZalihe
+            // 
+            this.dgvZalihe.AllowUserToAddRows = false;
+            this.dgvZalihe.AllowUserToDeleteRows = false;
+            this.dgvZalihe.BackgroundColor = System.Drawing.Color.White;
+            this.dgvZalihe.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvZalihe.Location = new System.Drawing.Point(600, 570);
+            this.dgvZalihe.MultiSelect = false;
+            this.dgvZalihe.Name = "dgvZalihe";
+            this.dgvZalihe.ReadOnly = true;
+            this.dgvZalihe.RowHeadersVisible = false;
+            this.dgvZalihe.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvZalihe.Size = new System.Drawing.Size(302, 155);
+            this.dgvZalihe.TabIndex = 15;
+
             // 
             // lblFooter
             // 
             this.lblFooter.AutoSize = true;
-            this.lblFooter.Font = new System.Drawing.Font("Georgia", 11F, System.Drawing.FontStyle.Italic);
-            this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.lblFooter.Location = new System.Drawing.Point(48, 560);
+            this.lblFooter.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(150, 110, 125);
+            this.lblFooter.Location = new System.Drawing.Point(48, 750);
             this.lblFooter.Name = "lblFooter";
-            this.lblFooter.TabIndex = 6;
-            this.lblFooter.Text = "Najlepše cveće za svaku priliku";
+            this.lblFooter.Size = new System.Drawing.Size(200, 13);
+            this.lblFooter.TabIndex = 16;
+            this.lblFooter.Text = "Cvećara | Korisnički panel";
+
             // 
             // FormRadnik
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(253, 240, 245);
             this.ClientSize = new System.Drawing.Size(1200, 650);
             this.Controls.Add(this.pnlSadrzaj);
             this.Controls.Add(this.pnlMeni);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.MinimumSize = new System.Drawing.Size(1100, 650);
             this.Name = "FormRadnik";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Cvećara - Korisnik";
+            this.Text = "Cvećara - Radnik";
+
             this.pnlMeni.ResumeLayout(false);
             this.pnlMeni.PerformLayout();
+
             this.pnlSadrzaj.ResumeLayout(false);
             this.pnlSadrzaj.PerformLayout();
+
             this.pnlStatKupci.ResumeLayout(false);
-            this.pnlStatKupci.PerformLayout();
             this.pnlStatCvece.ResumeLayout(false);
-            this.pnlStatCvece.PerformLayout();
             this.pnlStatPorudzbine.ResumeLayout(false);
-            this.pnlStatPorudzbine.PerformLayout();
+
+            ((System.ComponentModel.ISupportInitialize)(this.chartPromet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartPorudzbine)).EndInit();
+
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPoslednje)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvZalihe)).EndInit();
+
+            this.pnlKalendar.ResumeLayout(false);
+
             this.ResumeLayout(false);
-
         }
-
-        #endregion
-
-        private System.Windows.Forms.Panel pnlMeni;
-        private System.Windows.Forms.Label lblLogo;
-        private System.Windows.Forms.Panel pnlLinijaMeni;
-        private System.Windows.Forms.Label lblIkonaKupci;
-        private System.Windows.Forms.Label lblIkonaNovaPorudzbina;
-        private System.Windows.Forms.Label lblIkonaPorudzbine;
-        private System.Windows.Forms.Label lblIkonaOdjava;
-        private System.Windows.Forms.Button btnKupci;
-        private System.Windows.Forms.Button btnNovaPorudzbina;
-        private System.Windows.Forms.Button btnPorudzbine;
-        private System.Windows.Forms.Button btnOdjava;
-        private System.Windows.Forms.Panel pnlSadrzaj;
-        private System.Windows.Forms.Label lblDobrodosli;
-        private System.Windows.Forms.Label lblOpis;
-        private System.Windows.Forms.Panel pnlRazdelnik;
-        private System.Windows.Forms.Panel pnlStatKupci;
-        private System.Windows.Forms.Label lblBrojKupci;
-        private System.Windows.Forms.Label lblNazivKupci;
-        private System.Windows.Forms.Panel pnlStatCvece;
-        private System.Windows.Forms.Label lblBrojCvece;
-        private System.Windows.Forms.Label lblNazivCvece;
-        private System.Windows.Forms.Panel pnlStatPorudzbine;
-        private System.Windows.Forms.Label lblBrojPorudzbine;
-        private System.Windows.Forms.Label lblNazivPorudzbine;
-        private System.Windows.Forms.Label lblFooter;
     }
 }
