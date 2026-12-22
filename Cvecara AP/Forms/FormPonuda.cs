@@ -22,6 +22,9 @@ namespace Cvecara_AP.Forms
         {
             InitializeComponent();
 
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
             btnPretrazi.Click += (s, e) => UcitajPonudu();
             btnPrikaziSve.Click += btnPonisti_Click;
             btnDodajUKorpu.Click += btnDodajUKorpu_Click;

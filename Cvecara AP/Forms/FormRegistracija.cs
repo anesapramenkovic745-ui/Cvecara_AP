@@ -15,6 +15,10 @@ namespace Cvecara_AP.Forms
         public FormRegistracija()
         {
             InitializeComponent();
+
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
             btnRegistruj.Click += btnRegistruj_Click;
             btnOtkazi.Click += (s, e) => this.Close();
             this.AcceptButton = btnRegistruj;

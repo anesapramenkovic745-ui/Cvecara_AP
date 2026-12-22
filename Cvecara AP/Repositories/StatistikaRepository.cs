@@ -9,6 +9,10 @@ namespace Cvecara_AP.Repositories
 {
     public class StatistikaRepository
     {
+        // =========================================
+        // OSNOVNA STATISTIKA
+        // =========================================
+
         public int BrojKupaca()
         {
             return Prebroj(
@@ -52,7 +56,10 @@ namespace Cvecara_AP.Repositories
             }
         }
 
-        // Poslednjih pet porudžbina, uključujući anonimne kupce
+        // =========================================
+        // POSLEDNJE PORUDŽBINE
+        // =========================================
+
         public DataTable PoslednjePorudzbine()
         {
             DataTable tabela = new DataTable();
@@ -87,7 +94,10 @@ namespace Cvecara_AP.Repositories
             return tabela;
         }
 
-        // Mesečni promet: stornirane porudžbine se ne računaju
+        // =========================================
+        // GRAFIKONI
+        // =========================================
+
         public DataTable PrometPoMesecima()
         {
             DataTable tabela = new DataTable();
@@ -112,7 +122,6 @@ namespace Cvecara_AP.Repositories
             return tabela;
         }
 
-        // Broj porudžbina po mesecima
         public DataTable PorudzbinePoMesecima()
         {
             DataTable tabela = new DataTable();
@@ -137,7 +146,10 @@ namespace Cvecara_AP.Repositories
             return tabela;
         }
 
-        // Datumi aktivnih isporuka za prikaz u kalendaru
+        // =========================================
+        // KALENDAR ISPORUKA
+        // =========================================
+
         public List<DateTime> VratiDatumeIsporuke(
             DateTime od, DateTime doDatuma)
         {
@@ -170,7 +182,10 @@ namespace Cvecara_AP.Repositories
             return datumi;
         }
 
-        // Cveće čija je količina 5 ili manje
+        // =========================================
+        // MALE ZALIHE
+        // =========================================
+
         public DataTable CveceSaMalomZalihom()
         {
             DataTable tabela = new DataTable();
@@ -188,6 +203,131 @@ namespace Cvecara_AP.Repositories
             using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
             {
                 adapter.Fill(tabela);
+            }
+
+            return tabela;
+        }
+
+        // =========================================
+        // IZVEŠTAJ - STATISTIKA ZA PERIOD
+        // =========================================
+
+        public int BrojPorudzbinaPeriod(
+            DateTime od, DateTime doDatuma)
+        {
+            return PrebrojZaPeriod(
+                @"SELECT COUNT(*)
+                  FROM porudzbine
+                  WHERE DATE(datum) BETWEEN @od AND @do",
+                od, doDatuma);
+        }
+
+        public int BrojIsporucenihPeriod(
+            DateTime od, DateTime doDatuma)
+        {
+            return PrebrojZaPeriod(
+                @"SELECT COUNT(*)
+                  FROM porudzbine
+                  WHERE DATE(datum) BETWEEN @od AND @do
+                  AND status = 'ISPORUCENA'",
+                od, doDatuma);
+        }
+
+        public int BrojStorniranihPeriod(
+            DateTime od, DateTime doDatuma)
+        {
+            return PrebrojZaPeriod(
+                @"SELECT COUNT(*)
+                  FROM porudzbine
+                  WHERE DATE(datum) BETWEEN @od AND @do
+                  AND status = 'STORNIRANA'",
+                od, doDatuma);
+        }
+
+        public decimal UkupanPrometPeriod(
+            DateTime od, DateTime doDatuma)
+        {
+            string sql = @"
+                SELECT IFNULL(SUM(ukupna_cena), 0)
+                FROM porudzbine
+                WHERE DATE(datum) BETWEEN @od AND @do
+                AND status <> 'STORNIRANA'";
+
+            using (MySqlConnection conn = Konekcija.NapraviKonekciju())
+            using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@od", od.Date);
+                cmd.Parameters.AddWithValue("@do", doDatuma.Date);
+
+                conn.Open();
+
+                return Convert.ToDecimal(cmd.ExecuteScalar());
+            }
+        }
+
+        private int PrebrojZaPeriod(
+            string sql, DateTime od, DateTime doDatuma)
+        {
+            using (MySqlConnection conn = Konekcija.NapraviKonekciju())
+            using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@od", od.Date);
+                cmd.Parameters.AddWithValue("@do", doDatuma.Date);
+
+                conn.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
+        // =========================================
+        // IZVEŠTAJ - TABELA PORUDŽBINA ZA PERIOD
+        // =========================================
+
+        public DataTable PorudzbineZaIzvestaj(
+            DateTime od, DateTime doDatuma)
+        {
+            DataTable tabela = new DataTable();
+
+            string sql = @"
+                SELECT
+                    p.porudzbine_id AS 'Broj porudžbine',
+
+                    COALESCE(
+                        NULLIF(TRIM(CONCAT(
+                            IFNULL(k.ime, ''),
+                            ' ',
+                            IFNULL(k.prezime, '')
+                        )), ''),
+                        'Anoniman kupac'
+                    ) AS 'Kupac',
+
+                    DATE_FORMAT(p.datum, '%d.%m.%Y') AS 'Datum',
+
+                    p.ukupna_cena AS 'Iznos',
+
+                    p.status AS 'Status'
+
+                FROM porudzbine p
+
+                LEFT JOIN korisnici k
+                    ON p.kupac_id = k.korisnici_id
+
+                WHERE DATE(p.datum) BETWEEN @od AND @do
+
+                ORDER BY p.datum DESC, p.porudzbine_id DESC";
+
+            using (MySqlConnection conn = Konekcija.NapraviKonekciju())
+            using (MySqlCommand cmd = new MySqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@od", od.Date);
+                cmd.Parameters.AddWithValue("@do", doDatuma.Date);
+
+                using (MySqlDataAdapter adapter =
+                    new MySqlDataAdapter(cmd))
+                {
+                    adapter.Fill(tabela);
+                }
             }
 
             return tabela;

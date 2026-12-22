@@ -3,6 +3,7 @@ using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -17,16 +18,36 @@ namespace Cvecara_AP.Forms
         private int izabraniId = 0;
         private bool inicijalizovano = false;
 
+        private Dictionary<Control, Point> pocetnePozicije =
+            new Dictionary<Control, Point>();
+
+        private const int SirinaSadrzaja = 1143;
+        private const int VisinaSadrzaja = 629;
+
         public FormCvece()
         {
             InitializeComponent();
+
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
+            this.FormBorderStyle = FormBorderStyle.Sizable;
+            this.MaximizeBox = true;
+            this.MinimumSize = new Size(1160, 680);
+
+            foreach (Control kontrola in this.Controls)
+            {
+                pocetnePozicije[kontrola] = kontrola.Location;
+            }
+
+            this.Resize += FormCvece_Resize;
+            this.Load += FormCvece_Load;
 
             dgvCvece.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
             dgvCvece.MultiSelect = false;
 
-            // Opcije sortiranja
             cmbSortiranje.Items.Add("Podrazumevano");
             cmbSortiranje.Items.Add("Najskuplje prvo");
             cmbSortiranje.Items.Add("Najjeftinije prvo");
@@ -45,12 +66,37 @@ namespace Cvecara_AP.Forms
 
             dgvCvece.SelectionChanged +=
                 dgvCvece_SelectionChanged;
+        }
 
-            this.Load += FormCvece_Load;
+        private void FormCvece_Resize(object sender, EventArgs e)
+        {
+            PodesiRaspored();
+        }
+
+        private void PodesiRaspored()
+        {
+            if (pocetnePozicije.Count == 0)
+                return;
+
+            int pomerajX = Math.Max(
+                0, (this.ClientSize.Width - SirinaSadrzaja) / 2);
+
+            int pomerajY = Math.Max(
+                0, (this.ClientSize.Height - VisinaSadrzaja) / 2);
+
+            foreach (KeyValuePair<Control, Point> stavka in pocetnePozicije)
+            {
+                stavka.Key.Location = new Point(
+                    stavka.Value.X + pomerajX,
+                    stavka.Value.Y + pomerajY
+                );
+            }
         }
 
         private void FormCvece_Load(object sender, EventArgs e)
         {
+            PodesiRaspored();
+
             try
             {
                 // Učitavanje dobavljača
@@ -95,7 +141,6 @@ namespace Cvecara_AP.Forms
             {
                 List<Cvece> lista = repo.VratiSve();
 
-                // Sortiranje
                 switch (cmbSortiranje.SelectedIndex)
                 {
                     case 1:
@@ -187,7 +232,6 @@ namespace Cvecara_AP.Forms
 
             cmbDobavljac.SelectedValue = c.DobavljacId;
 
-            // Štikliranje tipova cveća
             List<int> tipIds =
                 repo.VratiTipIds(c.CveceId);
 
@@ -275,7 +319,6 @@ namespace Cvecara_AP.Forms
                 return false;
             }
 
-            // Tipovi cveća nisu obavezni.
             return true;
         }
 

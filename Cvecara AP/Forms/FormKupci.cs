@@ -3,6 +3,7 @@ using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Cvecara_AP.Forms
@@ -12,9 +13,34 @@ namespace Cvecara_AP.Forms
         private KorisnikRepository repo = new KorisnikRepository();
         private int izabraniId = 0;
 
+        // Čuvamo početne pozicije svih kontrola
+        private Dictionary<Control, Point> pocetnePozicije =
+            new Dictionary<Control, Point>();
+
+        private const int SirinaSadrzaja = 980;
+        private const int VisinaSadrzaja = 545;
+
         public FormKupci()
         {
             InitializeComponent();
+
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
+            // Omogućavamo promenu veličine prozora
+            this.FormBorderStyle = FormBorderStyle.Sizable;
+            this.MaximizeBox = true;
+            this.MinimumSize = new Size(1000, 600);
+
+            // Pamtimo originalne pozicije kontrola
+            foreach (Control kontrola in this.Controls)
+            {
+                pocetnePozicije[kontrola] = kontrola.Location;
+            }
+
+            this.Resize += FormKupci_Resize;
+            this.Load += FormKupci_Load;
+
             dgvKupci.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvKupci.MultiSelect = false;
 
@@ -24,8 +50,38 @@ namespace Cvecara_AP.Forms
             btnOcisti.Click += (s, e) => OcistiPolja();
 
             dgvKupci.SelectionChanged += dgvKupci_SelectionChanged;
+        }
 
-            this.Load += (s, e) => UcitajKupce();
+        private void FormKupci_Load(object sender, EventArgs e)
+        {
+            PodesiRaspored();
+            UcitajKupce();
+        }
+
+        // Centriranje kompletnog sadržaja forme
+        private void FormKupci_Resize(object sender, EventArgs e)
+        {
+            PodesiRaspored();
+        }
+
+        private void PodesiRaspored()
+        {
+            if (pocetnePozicije.Count == 0)
+                return;
+
+            int pomerajX = Math.Max(
+                0, (this.ClientSize.Width - SirinaSadrzaja) / 2);
+
+            int pomerajY = Math.Max(
+                0, (this.ClientSize.Height - VisinaSadrzaja) / 2);
+
+            foreach (KeyValuePair<Control, Point> stavka in pocetnePozicije)
+            {
+                stavka.Key.Location = new Point(
+                    stavka.Value.X + pomerajX,
+                    stavka.Value.Y + pomerajY
+                );
+            }
         }
 
         private void UcitajKupce()

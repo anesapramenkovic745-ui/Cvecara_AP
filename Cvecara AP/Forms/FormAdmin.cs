@@ -2,6 +2,7 @@
 using Cvecara_AP.Data;
 using Cvecara_AP.Repositories;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Cvecara_AP.Forms
@@ -11,11 +12,17 @@ namespace Cvecara_AP.Forms
         private FormLogin loginForma;
         private StatistikaRepository statistika = new StatistikaRepository();
 
+        private const int SirinaMenija = 250;
+        private const int MaksimalnaSirinaSadrzaja = 1100;
+
         public FormAdmin(FormLogin login)
         {
             InitializeComponent();
 
             loginForma = login;
+
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
 
             // Meni
             btnKupci.Click += (s, e) => Otvori(new FormKupci());
@@ -36,8 +43,12 @@ namespace Cvecara_AP.Forms
             btnOdjava.Click += btnOdjava_Click;
             lblIkonaOdjava.Click += btnOdjava_Click;
 
+            // Raspored koji se prilagođava veličini ekrana
+            this.Resize += (s, e) => PodesiRaspored();
+
             this.Load += (s, e) =>
             {
+                PodesiRaspored();
                 OsveziBrojeve();
                 UcitajPoslednjePorudzbine();
             };
@@ -45,7 +56,137 @@ namespace Cvecara_AP.Forms
             this.FormClosed += FormAdmin_FormClosed;
         }
 
-        // Učitavanje statistike
+        // =========================================
+        // RASPORED I CENTRIRANJE
+        // =========================================
+
+        private void PodesiRaspored()
+        {
+            if (pnlSadrzaj == null || pnlMeni == null)
+                return;
+
+            int sirina = pnlSadrzaj.ClientSize.Width;
+            int visina = pnlSadrzaj.ClientSize.Height;
+
+            if (sirina <= 0 || visina <= 0)
+                return;
+
+            int sadrzajSirina = Math.Min(
+                MaksimalnaSirinaSadrzaja,
+                sirina - 60);
+
+            sadrzajSirina = Math.Max(650, sadrzajSirina);
+
+            int levo = (sirina - sadrzajSirina) / 2;
+
+            // Centriranje celog sadržaja po visini
+            int ukupnaVisina = 650;
+            int gore = Math.Max(30, (visina - ukupnaVisina) / 2);
+
+            // Naslov
+            lblDobrodosli.Location = new Point(
+                levo + (sadrzajSirina - lblDobrodosli.Width) / 2,
+                gore);
+
+            // Opis
+            lblOpis.Location = new Point(
+                levo + (sadrzajSirina - lblOpis.Width) / 2,
+                gore + 65);
+
+            // Razdelna linija
+            pnlRazdelnik.Location = new Point(
+                levo,
+                gore + 110);
+
+            pnlRazdelnik.Size = new Size(
+                sadrzajSirina, 2);
+
+            // Tri statističke kartice
+            int razmak = 25;
+            int karticaSirina = (sadrzajSirina - 2 * razmak) / 3;
+
+            int karticaVisina = 105;
+            int karticeY = gore + 135;
+
+            PostaviKarticu(
+                pnlStatKupci,
+                lblBrojKupci,
+                lblNazivKupci,
+                levo,
+                karticeY,
+                karticaSirina,
+                karticaVisina);
+
+            PostaviKarticu(
+                pnlStatCvece,
+                lblBrojCvece,
+                lblNazivCvece,
+                levo + karticaSirina + razmak,
+                karticeY,
+                karticaSirina,
+                karticaVisina);
+
+            PostaviKarticu(
+                pnlStatPorudzbine,
+                lblBrojPorudzbine,
+                lblNazivPorudzbine,
+                levo + 2 * (karticaSirina + razmak),
+                karticeY,
+                karticaSirina,
+                karticaVisina);
+
+            // Naslov tabele
+            lblNaslovPorudzbine.Location = new Point(
+                levo,
+                gore + 275);
+
+            // Tabela poslednjih porudžbina
+            dgvPoslednjePorudzbine.Location = new Point(
+                levo,
+                gore + 315);
+
+            dgvPoslednjePorudzbine.Size = new Size(
+                sadrzajSirina,
+                230);
+
+            // Footer
+            lblFooter.Location = new Point(
+                levo + (sadrzajSirina - lblFooter.Width) / 2,
+                gore + 570);
+
+            // Meni ostaje fiksno levo i zauzima celu visinu
+            pnlMeni.Width = SirinaMenija;
+        }
+
+        private void PostaviKarticu(
+            Panel panel,
+            Label lblBroj,
+            Label lblNaziv,
+            int x,
+            int y,
+            int sirina,
+            int visina)
+        {
+            panel.Location = new Point(x, y);
+            panel.Size = new Size(sirina, visina);
+
+            // Broj u sredini kartice
+            lblBroj.AutoSize = false;
+            lblBroj.TextAlign = ContentAlignment.MiddleCenter;
+            lblBroj.Location = new Point(5, 5);
+            lblBroj.Size = new Size(sirina - 10, 52);
+
+            // Naziv u sredini kartice
+            lblNaziv.AutoSize = false;
+            lblNaziv.TextAlign = ContentAlignment.MiddleCenter;
+            lblNaziv.Location = new Point(5, 60);
+            lblNaziv.Size = new Size(sirina - 10, 30);
+        }
+
+        // =========================================
+        // STATISTIKA
+        // =========================================
+
         private void OsveziBrojeve()
         {
             try
@@ -69,7 +210,10 @@ namespace Cvecara_AP.Forms
             }
         }
 
-        // Učitavanje poslednjih pet porudžbina
+        // =========================================
+        // POSLEDNJE PORUDŽBINE
+        // =========================================
+
         private void UcitajPoslednjePorudzbine()
         {
             try
@@ -102,7 +246,10 @@ namespace Cvecara_AP.Forms
             }
         }
 
-        // Otvaranje drugih formi
+        // =========================================
+        // OTVARANJE FORMI
+        // =========================================
+
         private void Otvori(Form forma)
         {
             forma.ShowDialog();
@@ -111,7 +258,10 @@ namespace Cvecara_AP.Forms
             UcitajPoslednjePorudzbine();
         }
 
-        // Odjava administratora
+        // =========================================
+        // ODJAVA
+        // =========================================
+
         private void btnOdjava_Click(object sender, EventArgs e)
         {
             Sesija.TrenutniKorisnik = null;
@@ -122,7 +272,10 @@ namespace Cvecara_AP.Forms
             this.Hide();
         }
 
-        // Zatvaranje aplikacije klikom na X
+        // =========================================
+        // ZATVARANJE APLIKACIJE
+        // =========================================
+
         private void FormAdmin_FormClosed(
             object sender, FormClosedEventArgs e)
         {

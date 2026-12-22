@@ -11,6 +11,10 @@ namespace Cvecara_AP.Forms
         public FormKupac(FormLogin login)
         {
             InitializeComponent();
+
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
             loginForma = login;
 
             lblDobrodosli.Text = "Dobrodošli, " + Sesija.TrenutniKorisnik.KorisnickoIme + "!";

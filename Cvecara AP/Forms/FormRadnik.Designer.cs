@@ -12,11 +12,13 @@ namespace Cvecara_AP.Forms
         private System.Windows.Forms.Label lblIkonaKupci;
         private System.Windows.Forms.Label lblIkonaNovaPorudzbina;
         private System.Windows.Forms.Label lblIkonaPorudzbine;
+        private System.Windows.Forms.Label lblIkonaIzvestaj;
         private System.Windows.Forms.Label lblIkonaOdjava;
 
         private System.Windows.Forms.Button btnKupci;
         private System.Windows.Forms.Button btnNovaPorudzbina;
         private System.Windows.Forms.Button btnPorudzbine;
+        private System.Windows.Forms.Button btnIzvestaj;
         private System.Windows.Forms.Button btnOdjava;
 
         private System.Windows.Forms.Label lblDobrodosli;
@@ -68,11 +70,13 @@ namespace Cvecara_AP.Forms
             this.lblIkonaKupci = new System.Windows.Forms.Label();
             this.lblIkonaNovaPorudzbina = new System.Windows.Forms.Label();
             this.lblIkonaPorudzbine = new System.Windows.Forms.Label();
+            this.lblIkonaIzvestaj = new System.Windows.Forms.Label();
             this.lblIkonaOdjava = new System.Windows.Forms.Label();
 
             this.btnKupci = new System.Windows.Forms.Button();
             this.btnNovaPorudzbina = new System.Windows.Forms.Button();
             this.btnPorudzbine = new System.Windows.Forms.Button();
+            this.btnIzvestaj = new System.Windows.Forms.Button();
             this.btnOdjava = new System.Windows.Forms.Button();
 
             this.pnlSadrzaj = new System.Windows.Forms.Panel();
@@ -127,40 +131,46 @@ namespace Cvecara_AP.Forms
             this.pnlKalendar.SuspendLayout();
             this.SuspendLayout();
 
-            // 
-            // pnlMeni
-            // 
+            // MENI
+
             this.pnlMeni.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.pnlMeni.Controls.Add(this.lblLogo);
+
             this.pnlMeni.Controls.Add(this.lblIkonaKupci);
             this.pnlMeni.Controls.Add(this.btnKupci);
+
             this.pnlMeni.Controls.Add(this.lblIkonaNovaPorudzbina);
             this.pnlMeni.Controls.Add(this.btnNovaPorudzbina);
+
             this.pnlMeni.Controls.Add(this.lblIkonaPorudzbine);
             this.pnlMeni.Controls.Add(this.btnPorudzbine);
+
+            this.pnlMeni.Controls.Add(this.lblIkonaIzvestaj);
+            this.pnlMeni.Controls.Add(this.btnIzvestaj);
+
             this.pnlMeni.Controls.Add(this.lblIkonaOdjava);
             this.pnlMeni.Controls.Add(this.btnOdjava);
+
             this.pnlMeni.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlMeni.Location = new System.Drawing.Point(0, 0);
             this.pnlMeni.Name = "pnlMeni";
             this.pnlMeni.Size = new System.Drawing.Size(250, 650);
             this.pnlMeni.TabIndex = 0;
 
-            // 
-            // lblLogo
-            // 
+            // LOGO
+
             this.lblLogo.AutoSize = true;
-            this.lblLogo.Font = new System.Drawing.Font("Georgia", 22F, System.Drawing.FontStyle.Bold);
+            this.lblLogo.Font = new System.Drawing.Font(
+                "Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblLogo.ForeColor = System.Drawing.Color.White;
             this.lblLogo.Location = new System.Drawing.Point(40, 40);
             this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(130, 35);
+            this.lblLogo.Size = new System.Drawing.Size(150, 41);
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "Cvećara";
 
-            // 
-            // Ikonice
-            // 
+            // IKONICE
+
             this.lblIkonaKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblIkonaKupci.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
             this.lblIkonaKupci.ForeColor = System.Drawing.Color.White;
@@ -170,6 +180,7 @@ namespace Cvecara_AP.Forms
             this.lblIkonaKupci.TabIndex = 1;
             this.lblIkonaKupci.Text = "\uE716";
             this.lblIkonaKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblIkonaKupci.Cursor = System.Windows.Forms.Cursors.Hand;
 
             this.lblIkonaNovaPorudzbina.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblIkonaNovaPorudzbina.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
@@ -180,6 +191,7 @@ namespace Cvecara_AP.Forms
             this.lblIkonaNovaPorudzbina.TabIndex = 3;
             this.lblIkonaNovaPorudzbina.Text = "\uE734";
             this.lblIkonaNovaPorudzbina.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblIkonaNovaPorudzbina.Cursor = System.Windows.Forms.Cursors.Hand;
 
             this.lblIkonaPorudzbine.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblIkonaPorudzbine.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
@@ -190,6 +202,18 @@ namespace Cvecara_AP.Forms
             this.lblIkonaPorudzbine.TabIndex = 5;
             this.lblIkonaPorudzbine.Text = "\uE7BF";
             this.lblIkonaPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblIkonaPorudzbine.Cursor = System.Windows.Forms.Cursors.Hand;
+
+            this.lblIkonaIzvestaj.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblIkonaIzvestaj.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
+            this.lblIkonaIzvestaj.ForeColor = System.Drawing.Color.White;
+            this.lblIkonaIzvestaj.Location = new System.Drawing.Point(25, 305);
+            this.lblIkonaIzvestaj.Name = "lblIkonaIzvestaj";
+            this.lblIkonaIzvestaj.Size = new System.Drawing.Size(30, 30);
+            this.lblIkonaIzvestaj.TabIndex = 7;
+            this.lblIkonaIzvestaj.Text = "\uE9D9";
+            this.lblIkonaIzvestaj.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblIkonaIzvestaj.Cursor = System.Windows.Forms.Cursors.Hand;
 
             this.lblIkonaOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblIkonaOdjava.Font = new System.Drawing.Font("Segoe MDL2 Assets", 14F);
@@ -197,13 +221,13 @@ namespace Cvecara_AP.Forms
             this.lblIkonaOdjava.Location = new System.Drawing.Point(25, 575);
             this.lblIkonaOdjava.Name = "lblIkonaOdjava";
             this.lblIkonaOdjava.Size = new System.Drawing.Size(30, 30);
-            this.lblIkonaOdjava.TabIndex = 7;
+            this.lblIkonaOdjava.TabIndex = 9;
             this.lblIkonaOdjava.Text = "\uE7E8";
             this.lblIkonaOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblIkonaOdjava.Cursor = System.Windows.Forms.Cursors.Hand;
 
-            // 
-            // Dugmad menija
-            // 
+            // DUGMAD
+
             this.btnKupci.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnKupci.FlatAppearance.BorderSize = 0;
             this.btnKupci.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
@@ -246,6 +270,20 @@ namespace Cvecara_AP.Forms
             this.btnPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPorudzbine.UseVisualStyleBackColor = false;
 
+            this.btnIzvestaj.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.btnIzvestaj.FlatAppearance.BorderSize = 0;
+            this.btnIzvestaj.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
+            this.btnIzvestaj.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnIzvestaj.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnIzvestaj.ForeColor = System.Drawing.Color.White;
+            this.btnIzvestaj.Location = new System.Drawing.Point(65, 300);
+            this.btnIzvestaj.Name = "btnIzvestaj";
+            this.btnIzvestaj.Size = new System.Drawing.Size(165, 40);
+            this.btnIzvestaj.TabIndex = 8;
+            this.btnIzvestaj.Text = "Izveštaj";
+            this.btnIzvestaj.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnIzvestaj.UseVisualStyleBackColor = false;
+
             this.btnOdjava.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnOdjava.FlatAppearance.BorderSize = 0;
             this.btnOdjava.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(145, 30, 76);
@@ -255,17 +293,17 @@ namespace Cvecara_AP.Forms
             this.btnOdjava.Location = new System.Drawing.Point(65, 570);
             this.btnOdjava.Name = "btnOdjava";
             this.btnOdjava.Size = new System.Drawing.Size(165, 40);
-            this.btnOdjava.TabIndex = 8;
+            this.btnOdjava.TabIndex = 10;
             this.btnOdjava.Text = "Odjava";
             this.btnOdjava.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOdjava.UseVisualStyleBackColor = false;
 
-            // 
-            // pnlSadrzaj
-            // 
+            // GLAVNI PANEL
+
             this.pnlSadrzaj.AutoScroll = true;
             this.pnlSadrzaj.AutoScrollMinSize = new System.Drawing.Size(0, 790);
             this.pnlSadrzaj.BackColor = System.Drawing.Color.FromArgb(253, 240, 245);
+
             this.pnlSadrzaj.Controls.Add(this.lblDobrodosli);
             this.pnlSadrzaj.Controls.Add(this.lblOpis);
             this.pnlSadrzaj.Controls.Add(this.pnlRazdelnik);
@@ -289,15 +327,15 @@ namespace Cvecara_AP.Forms
             this.pnlSadrzaj.Controls.Add(this.dgvZalihe);
 
             this.pnlSadrzaj.Controls.Add(this.lblFooter);
+
             this.pnlSadrzaj.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlSadrzaj.Location = new System.Drawing.Point(250, 0);
             this.pnlSadrzaj.Name = "pnlSadrzaj";
             this.pnlSadrzaj.Size = new System.Drawing.Size(950, 650);
             this.pnlSadrzaj.TabIndex = 1;
 
-            // 
-            // Naslovni deo
-            // 
+            // NASLOV
+
             this.lblDobrodosli.AutoSize = true;
             this.lblDobrodosli.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblDobrodosli.ForeColor = System.Drawing.Color.FromArgb(100, 35, 65);
@@ -322,9 +360,8 @@ namespace Cvecara_AP.Forms
             this.pnlRazdelnik.Size = new System.Drawing.Size(850, 2);
             this.pnlRazdelnik.TabIndex = 2;
 
-            // 
-            // Kartica kupci
-            // 
+            // KARTICA KUPCI
+
             this.pnlStatKupci.BackColor = System.Drawing.Color.White;
             this.pnlStatKupci.Controls.Add(this.lblBrojKupci);
             this.pnlStatKupci.Controls.Add(this.lblNazivKupci);
@@ -333,7 +370,7 @@ namespace Cvecara_AP.Forms
             this.pnlStatKupci.Size = new System.Drawing.Size(265, 105);
             this.pnlStatKupci.TabIndex = 3;
 
-            this.lblBrojKupci.Font = new System.Drawing.Font("Georgia", 32F, System.Drawing.FontStyle.Bold);
+            this.lblBrojKupci.Font = new System.Drawing.Font("Segoe UI", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrojKupci.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblBrojKupci.Location = new System.Drawing.Point(20, 5);
             this.lblBrojKupci.Name = "lblBrojKupci";
@@ -351,9 +388,8 @@ namespace Cvecara_AP.Forms
             this.lblNazivKupci.Text = "Kupaca";
             this.lblNazivKupci.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // 
-            // Kartica cvece
-            // 
+            // KARTICA CVEĆE
+
             this.pnlStatCvece.BackColor = System.Drawing.Color.White;
             this.pnlStatCvece.Controls.Add(this.lblBrojCvece);
             this.pnlStatCvece.Controls.Add(this.lblNazivCvece);
@@ -362,7 +398,7 @@ namespace Cvecara_AP.Forms
             this.pnlStatCvece.Size = new System.Drawing.Size(265, 105);
             this.pnlStatCvece.TabIndex = 4;
 
-            this.lblBrojCvece.Font = new System.Drawing.Font("Georgia", 32F, System.Drawing.FontStyle.Bold);
+            this.lblBrojCvece.Font = new System.Drawing.Font("Segoe UI", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrojCvece.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblBrojCvece.Location = new System.Drawing.Point(20, 5);
             this.lblBrojCvece.Name = "lblBrojCvece";
@@ -380,9 +416,8 @@ namespace Cvecara_AP.Forms
             this.lblNazivCvece.Text = "Vrsta cveća";
             this.lblNazivCvece.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // 
-            // Kartica porudzbine
-            // 
+            // KARTICA PORUDŽBINE
+
             this.pnlStatPorudzbine.BackColor = System.Drawing.Color.White;
             this.pnlStatPorudzbine.Controls.Add(this.lblBrojPorudzbine);
             this.pnlStatPorudzbine.Controls.Add(this.lblNazivPorudzbine);
@@ -391,7 +426,7 @@ namespace Cvecara_AP.Forms
             this.pnlStatPorudzbine.Size = new System.Drawing.Size(265, 105);
             this.pnlStatPorudzbine.TabIndex = 5;
 
-            this.lblBrojPorudzbine.Font = new System.Drawing.Font("Georgia", 32F, System.Drawing.FontStyle.Bold);
+            this.lblBrojPorudzbine.Font = new System.Drawing.Font("Segoe UI", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrojPorudzbine.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblBrojPorudzbine.Location = new System.Drawing.Point(20, 5);
             this.lblBrojPorudzbine.Name = "lblBrojPorudzbine";
@@ -406,12 +441,11 @@ namespace Cvecara_AP.Forms
             this.lblNazivPorudzbine.Name = "lblNazivPorudzbine";
             this.lblNazivPorudzbine.Size = new System.Drawing.Size(220, 25);
             this.lblNazivPorudzbine.TabIndex = 1;
-            this.lblNazivPorudzbine.Text = "Porudžbina";
+            this.lblNazivPorudzbine.Text = "Porudžbine";
             this.lblNazivPorudzbine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // 
-            // Naslovi sekcija
-            // 
+            // NASLOVI GRAFIKONA I KALENDARA
+
             this.lblNaslovPromet.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblNaslovPromet.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
             this.lblNaslovPromet.Location = new System.Drawing.Point(48, 285);
@@ -436,9 +470,8 @@ namespace Cvecara_AP.Forms
             this.lblNaslovKalendar.TabIndex = 8;
             this.lblNaslovKalendar.Text = "Kalendar isporuka";
 
-            // 
-            // chartPromet
-            // 
+            // GRAFIKON PROMETA
+
             this.chartPromet.BackColor = System.Drawing.Color.White;
             this.chartPromet.Location = new System.Drawing.Point(48, 315);
             this.chartPromet.Name = "chartPromet";
@@ -446,9 +479,8 @@ namespace Cvecara_AP.Forms
             this.chartPromet.TabIndex = 9;
             this.chartPromet.Text = "chartPromet";
 
-            // 
-            // chartPorudzbine
-            // 
+            // GRAFIKON PORUDŽBINA
+
             this.chartPorudzbine.BackColor = System.Drawing.Color.White;
             this.chartPorudzbine.Location = new System.Drawing.Point(330, 315);
             this.chartPorudzbine.Name = "chartPorudzbine";
@@ -456,9 +488,8 @@ namespace Cvecara_AP.Forms
             this.chartPorudzbine.TabIndex = 10;
             this.chartPorudzbine.Text = "chartPorudzbine";
 
-            // 
-            // pnlKalendar
-            // 
+            // KALENDAR
+
             this.pnlKalendar.BackColor = System.Drawing.Color.White;
             this.pnlKalendar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlKalendar.Controls.Add(this.kalendar);
@@ -468,9 +499,6 @@ namespace Cvecara_AP.Forms
             this.pnlKalendar.Size = new System.Drawing.Size(290, 205);
             this.pnlKalendar.TabIndex = 11;
 
-            // 
-            // kalendar
-            // 
             this.kalendar.Location = new System.Drawing.Point(18, 10);
             this.kalendar.MaxSelectionCount = 1;
             this.kalendar.Name = "kalendar";
@@ -478,9 +506,6 @@ namespace Cvecara_AP.Forms
             this.kalendar.ShowTodayCircle = true;
             this.kalendar.TabIndex = 0;
 
-            // 
-            // lblBrojIsporukaDatum
-            // 
             this.lblBrojIsporukaDatum.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblBrojIsporukaDatum.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblBrojIsporukaDatum.Location = new System.Drawing.Point(10, 175);
@@ -490,9 +515,8 @@ namespace Cvecara_AP.Forms
             this.lblBrojIsporukaDatum.Text = "Isporuke:";
             this.lblBrojIsporukaDatum.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            // 
-            // Naslovi tabela
-            // 
+            // NASLOVI TABELA
+
             this.lblNaslovPoslednje.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblNaslovPoslednje.ForeColor = System.Drawing.Color.FromArgb(60, 40, 50);
             this.lblNaslovPoslednje.Location = new System.Drawing.Point(48, 540);
@@ -509,9 +533,8 @@ namespace Cvecara_AP.Forms
             this.lblNaslovZalihe.TabIndex = 13;
             this.lblNaslovZalihe.Text = "Upozorenje - male zalihe";
 
-            // 
-            // dgvPoslednje
-            // 
+            // TABELA POSLEDNJIH PORUDŽBINA
+
             this.dgvPoslednje.AllowUserToAddRows = false;
             this.dgvPoslednje.AllowUserToDeleteRows = false;
             this.dgvPoslednje.BackgroundColor = System.Drawing.Color.White;
@@ -525,9 +548,8 @@ namespace Cvecara_AP.Forms
             this.dgvPoslednje.Size = new System.Drawing.Size(530, 155);
             this.dgvPoslednje.TabIndex = 14;
 
-            // 
-            // dgvZalihe
-            // 
+            // TABELA MALIH ZALIHA
+
             this.dgvZalihe.AllowUserToAddRows = false;
             this.dgvZalihe.AllowUserToDeleteRows = false;
             this.dgvZalihe.BackgroundColor = System.Drawing.Color.White;
@@ -541,9 +563,8 @@ namespace Cvecara_AP.Forms
             this.dgvZalihe.Size = new System.Drawing.Size(302, 155);
             this.dgvZalihe.TabIndex = 15;
 
-            // 
-            // lblFooter
-            // 
+            // FOOTER
+
             this.lblFooter.AutoSize = true;
             this.lblFooter.Font = new System.Drawing.Font("Segoe UI", 8F);
             this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(150, 110, 125);
@@ -553,9 +574,8 @@ namespace Cvecara_AP.Forms
             this.lblFooter.TabIndex = 16;
             this.lblFooter.Text = "Cvećara | Korisnički panel";
 
-            // 
-            // FormRadnik
-            // 
+            // FORMA
+
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(253, 240, 245);

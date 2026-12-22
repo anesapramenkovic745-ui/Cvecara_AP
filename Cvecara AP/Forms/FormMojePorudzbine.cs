@@ -13,6 +13,10 @@ namespace Cvecara_AP.Forms
         public FormMojePorudzbine()
         {
             InitializeComponent();
+
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
             dgvPorudzbine.CellClick += (s, e) => PrikaziStavke();
             this.Load += (s, e) => UcitajPorudzbine();
             this.Shown += (s, e) => OcistiIzbor();

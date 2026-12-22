@@ -113,6 +113,12 @@
     <Compile Include="Forms\FormDobavljaci.Designer.cs">
       <DependentUpon>FormDobavljaci.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FormIzvestaj.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FormIzvestaj.Designer.cs">
+      <DependentUpon>FormIzvestaj.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FormKupac.cs">
       <SubType>Form</SubType>
     </Compile>

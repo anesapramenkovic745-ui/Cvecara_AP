@@ -18,6 +18,9 @@ namespace Cvecara_AP.Forms
         {
             InitializeComponent();
 
+            this.WindowState = FormWindowState.Maximized;
+            this.StartPosition = FormStartPosition.CenterScreen;
+
             radnik = otvorioRadnik;
 
             dgvPorudzbine.SelectionMode =
