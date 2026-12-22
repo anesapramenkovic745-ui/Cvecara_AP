@@ -302,7 +302,13 @@ namespace Cvecara_AP.Repositories
                         'Anoniman kupac'
                     ) AS 'Kupac',
 
-                    DATE_FORMAT(p.datum, '%d.%m.%Y') AS 'Datum',
+                    DATE_FORMAT(
+                        p.datum, '%d.%m.%Y'
+                    ) AS 'Datum porudžbine',
+
+                    DATE_FORMAT(
+                        p.datum_isporuke, '%d.%m.%Y'
+                    ) AS 'Datum isporuke',
 
                     p.ukupna_cena AS 'Iznos',
 

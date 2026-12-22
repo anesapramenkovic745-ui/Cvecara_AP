@@ -317,12 +317,21 @@ namespace Cvecara_AP.Forms
             this.Controls.Add(this.lblSortiranje);
             this.Controls.Add(this.lblNaslov);
 
+            // Podešavanja forme
             this.FormBorderStyle =
-                System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
+                System.Windows.Forms.FormBorderStyle.Sizable;
+
+            this.MaximizeBox = true;
+            this.MinimizeBox = true;
+
+            this.MinimumSize =
+                new System.Drawing.Size(900, 550);
+
             this.Name = "FormCvece";
+
             this.StartPosition =
-                System.Windows.Forms.FormStartPosition.CenterParent;
+                System.Windows.Forms.FormStartPosition.CenterScreen;
+
             this.Text = "Cveće";
 
             ((System.ComponentModel.ISupportInitialize)(this.dgvCvece)).EndInit();

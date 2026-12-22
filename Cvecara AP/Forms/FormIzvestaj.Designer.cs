@@ -14,6 +14,7 @@ namespace Cvecara_AP.Forms
         private System.Windows.Forms.DateTimePicker dtpDo;
 
         private System.Windows.Forms.Button btnPrikazi;
+        private System.Windows.Forms.Button btnOcistiDatume;
         private System.Windows.Forms.Button btnStampaj;
         private System.Windows.Forms.Button btnZatvori;
 
@@ -56,6 +57,7 @@ namespace Cvecara_AP.Forms
             this.dtpDo = new System.Windows.Forms.DateTimePicker();
 
             this.btnPrikazi = new System.Windows.Forms.Button();
+            this.btnOcistiDatume = new System.Windows.Forms.Button();
             this.btnStampaj = new System.Windows.Forms.Button();
             this.btnZatvori = new System.Windows.Forms.Button();
 
@@ -91,7 +93,7 @@ namespace Cvecara_AP.Forms
 
             this.BackColor = System.Drawing.Color.FromArgb(253, 240, 245);
             this.ClientSize = new System.Drawing.Size(1050, 700);
-            this.MinimumSize = new System.Drawing.Size(1000, 650);
+            this.MinimumSize = new System.Drawing.Size(1050, 700);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Cvećara - Izveštaj";
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -141,42 +143,64 @@ namespace Cvecara_AP.Forms
 
             // DUGME PRIKAZI
 
-            this.btnPrikazi.BackColor = System.Drawing.Color.FromArgb(176, 42, 96);
-            this.btnPrikazi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrikazi.BackColor =
+                System.Drawing.Color.FromArgb(176, 42, 96);
+            this.btnPrikazi.FlatStyle =
+                System.Windows.Forms.FlatStyle.Flat;
             this.btnPrikazi.FlatAppearance.BorderSize = 0;
             this.btnPrikazi.ForeColor = System.Drawing.Color.White;
             this.btnPrikazi.Font = new System.Drawing.Font(
-                "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnPrikazi.Location = new System.Drawing.Point(540, 115);
-            this.btnPrikazi.Size = new System.Drawing.Size(140, 38);
+                "Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnPrikazi.Location = new System.Drawing.Point(520, 115);
+            this.btnPrikazi.Size = new System.Drawing.Size(130, 38);
             this.btnPrikazi.Name = "btnPrikazi";
             this.btnPrikazi.Text = "Prikaži izveštaj";
             this.btnPrikazi.Cursor = System.Windows.Forms.Cursors.Hand;
 
+            // DUGME OČISTI DATUME
+
+            this.btnOcistiDatume.BackColor =
+                System.Drawing.Color.FromArgb(176, 42, 96);
+            this.btnOcistiDatume.FlatStyle =
+                System.Windows.Forms.FlatStyle.Flat;
+            this.btnOcistiDatume.FlatAppearance.BorderSize = 0;
+            this.btnOcistiDatume.ForeColor = System.Drawing.Color.White;
+            this.btnOcistiDatume.Font = new System.Drawing.Font(
+                "Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnOcistiDatume.Location = new System.Drawing.Point(660, 115);
+            this.btnOcistiDatume.Size = new System.Drawing.Size(130, 38);
+            this.btnOcistiDatume.Name = "btnOcistiDatume";
+            this.btnOcistiDatume.Text = "Očisti datume";
+            this.btnOcistiDatume.Cursor = System.Windows.Forms.Cursors.Hand;
+
             // DUGME ŠTAMPAJ
 
-            this.btnStampaj.BackColor = System.Drawing.Color.FromArgb(110, 75, 95);
-            this.btnStampaj.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStampaj.BackColor =
+                System.Drawing.Color.FromArgb(110, 75, 95);
+            this.btnStampaj.FlatStyle =
+                System.Windows.Forms.FlatStyle.Flat;
             this.btnStampaj.FlatAppearance.BorderSize = 0;
             this.btnStampaj.ForeColor = System.Drawing.Color.White;
             this.btnStampaj.Font = new System.Drawing.Font(
-                "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnStampaj.Location = new System.Drawing.Point(695, 115);
-            this.btnStampaj.Size = new System.Drawing.Size(140, 38);
+                "Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnStampaj.Location = new System.Drawing.Point(800, 115);
+            this.btnStampaj.Size = new System.Drawing.Size(90, 38);
             this.btnStampaj.Name = "btnStampaj";
             this.btnStampaj.Text = "Štampaj";
             this.btnStampaj.Cursor = System.Windows.Forms.Cursors.Hand;
 
             // DUGME ZATVORI
 
-            this.btnZatvori.BackColor = System.Drawing.Color.FromArgb(180, 150, 160);
-            this.btnZatvori.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnZatvori.BackColor =
+                System.Drawing.Color.FromArgb(180, 150, 160);
+            this.btnZatvori.FlatStyle =
+                System.Windows.Forms.FlatStyle.Flat;
             this.btnZatvori.FlatAppearance.BorderSize = 0;
             this.btnZatvori.ForeColor = System.Drawing.Color.White;
             this.btnZatvori.Font = new System.Drawing.Font(
-                "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnZatvori.Location = new System.Drawing.Point(850, 115);
-            this.btnZatvori.Size = new System.Drawing.Size(140, 38);
+                "Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnZatvori.Location = new System.Drawing.Point(900, 115);
+            this.btnZatvori.Size = new System.Drawing.Size(90, 38);
             this.btnZatvori.Name = "btnZatvori";
             this.btnZatvori.Text = "Zatvori";
             this.btnZatvori.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -191,19 +215,23 @@ namespace Cvecara_AP.Forms
 
             this.lblBrojPorudzbina.Font = new System.Drawing.Font(
                 "Segoe UI", 25F, System.Drawing.FontStyle.Bold);
-            this.lblBrojPorudzbina.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblBrojPorudzbina.ForeColor =
+                System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblBrojPorudzbina.Location = new System.Drawing.Point(10, 10);
             this.lblBrojPorudzbina.Size = new System.Drawing.Size(205, 50);
             this.lblBrojPorudzbina.Text = "0";
-            this.lblBrojPorudzbina.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblBrojPorudzbina.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             this.lblNaslovPorudzbina.Font = new System.Drawing.Font(
                 "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNaslovPorudzbina.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNaslovPorudzbina.ForeColor =
+                System.Drawing.Color.FromArgb(100, 65, 80);
             this.lblNaslovPorudzbina.Location = new System.Drawing.Point(10, 65);
             this.lblNaslovPorudzbina.Size = new System.Drawing.Size(205, 25);
             this.lblNaslovPorudzbina.Text = "Ukupno porudžbina";
-            this.lblNaslovPorudzbina.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNaslovPorudzbina.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             // KARTICA ISPORUČENE
 
@@ -215,19 +243,23 @@ namespace Cvecara_AP.Forms
 
             this.lblBrojIsporucenih.Font = new System.Drawing.Font(
                 "Segoe UI", 25F, System.Drawing.FontStyle.Bold);
-            this.lblBrojIsporucenih.ForeColor = System.Drawing.Color.FromArgb(50, 145, 100);
+            this.lblBrojIsporucenih.ForeColor =
+                System.Drawing.Color.FromArgb(50, 145, 100);
             this.lblBrojIsporucenih.Location = new System.Drawing.Point(10, 10);
             this.lblBrojIsporucenih.Size = new System.Drawing.Size(205, 50);
             this.lblBrojIsporucenih.Text = "0";
-            this.lblBrojIsporucenih.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblBrojIsporucenih.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             this.lblNaslovIsporucene.Font = new System.Drawing.Font(
                 "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNaslovIsporucene.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNaslovIsporucene.ForeColor =
+                System.Drawing.Color.FromArgb(100, 65, 80);
             this.lblNaslovIsporucene.Location = new System.Drawing.Point(10, 65);
             this.lblNaslovIsporucene.Size = new System.Drawing.Size(205, 25);
             this.lblNaslovIsporucene.Text = "Isporučene porudžbine";
-            this.lblNaslovIsporucene.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNaslovIsporucene.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             // KARTICA STORNIRANE
 
@@ -239,19 +271,23 @@ namespace Cvecara_AP.Forms
 
             this.lblBrojStorniranih.Font = new System.Drawing.Font(
                 "Segoe UI", 25F, System.Drawing.FontStyle.Bold);
-            this.lblBrojStorniranih.ForeColor = System.Drawing.Color.FromArgb(190, 75, 75);
+            this.lblBrojStorniranih.ForeColor =
+                System.Drawing.Color.FromArgb(190, 75, 75);
             this.lblBrojStorniranih.Location = new System.Drawing.Point(10, 10);
             this.lblBrojStorniranih.Size = new System.Drawing.Size(205, 50);
             this.lblBrojStorniranih.Text = "0";
-            this.lblBrojStorniranih.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblBrojStorniranih.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             this.lblNaslovStornirane.Font = new System.Drawing.Font(
                 "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNaslovStornirane.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNaslovStornirane.ForeColor =
+                System.Drawing.Color.FromArgb(100, 65, 80);
             this.lblNaslovStornirane.Location = new System.Drawing.Point(10, 65);
             this.lblNaslovStornirane.Size = new System.Drawing.Size(205, 25);
             this.lblNaslovStornirane.Text = "Stornirane porudžbine";
-            this.lblNaslovStornirane.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNaslovStornirane.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             // KARTICA PROMET
 
@@ -263,26 +299,31 @@ namespace Cvecara_AP.Forms
 
             this.lblUkupanPromet.Font = new System.Drawing.Font(
                 "Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblUkupanPromet.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblUkupanPromet.ForeColor =
+                System.Drawing.Color.FromArgb(176, 42, 96);
             this.lblUkupanPromet.Location = new System.Drawing.Point(5, 10);
             this.lblUkupanPromet.Size = new System.Drawing.Size(190, 50);
             this.lblUkupanPromet.Text = "0,00";
-            this.lblUkupanPromet.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblUkupanPromet.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             this.lblNaslovPromet.Font = new System.Drawing.Font(
                 "Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblNaslovPromet.ForeColor = System.Drawing.Color.FromArgb(100, 65, 80);
+            this.lblNaslovPromet.ForeColor =
+                System.Drawing.Color.FromArgb(100, 65, 80);
             this.lblNaslovPromet.Location = new System.Drawing.Point(5, 65);
             this.lblNaslovPromet.Size = new System.Drawing.Size(190, 25);
             this.lblNaslovPromet.Text = "Ukupan promet";
-            this.lblNaslovPromet.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNaslovPromet.TextAlign =
+                System.Drawing.ContentAlignment.MiddleCenter;
 
             // TABELA
 
             this.lblNaslovTabela.AutoSize = true;
             this.lblNaslovTabela.Font = new System.Drawing.Font(
                 "Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblNaslovTabela.ForeColor = System.Drawing.Color.FromArgb(100, 35, 65);
+            this.lblNaslovTabela.ForeColor =
+                System.Drawing.Color.FromArgb(100, 35, 65);
             this.lblNaslovTabela.Location = new System.Drawing.Point(40, 325);
             this.lblNaslovTabela.Text = "Detaljan pregled porudžbina";
 
@@ -290,7 +331,8 @@ namespace Cvecara_AP.Forms
             this.dgvIzvestaj.Size = new System.Drawing.Size(950, 260);
             this.dgvIzvestaj.Name = "dgvIzvestaj";
             this.dgvIzvestaj.BackgroundColor = System.Drawing.Color.White;
-            this.dgvIzvestaj.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvIzvestaj.BorderStyle =
+                System.Windows.Forms.BorderStyle.FixedSingle;
             this.dgvIzvestaj.AllowUserToAddRows = false;
             this.dgvIzvestaj.AllowUserToDeleteRows = false;
             this.dgvIzvestaj.ReadOnly = true;
@@ -305,7 +347,8 @@ namespace Cvecara_AP.Forms
 
             this.lblFooter.AutoSize = true;
             this.lblFooter.Font = new System.Drawing.Font("Segoe UI", 8F);
-            this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(150, 110, 125);
+            this.lblFooter.ForeColor =
+                System.Drawing.Color.FromArgb(150, 110, 125);
             this.lblFooter.Location = new System.Drawing.Point(40, 650);
             this.lblFooter.Text = "Cvećara | Poslovni izveštaj";
 
@@ -321,6 +364,7 @@ namespace Cvecara_AP.Forms
             this.Controls.Add(this.dtpDo);
 
             this.Controls.Add(this.btnPrikazi);
+            this.Controls.Add(this.btnOcistiDatume);
             this.Controls.Add(this.btnStampaj);
             this.Controls.Add(this.btnZatvori);
 

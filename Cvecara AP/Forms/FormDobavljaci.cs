@@ -2,6 +2,8 @@
 using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Cvecara_AP.Forms
@@ -13,22 +15,185 @@ namespace Cvecara_AP.Forms
 
         private bool ignorisiSelekciju = false;
 
+        private Dictionary<Control, Rectangle> pocetneDimenzije =
+            new Dictionary<Control, Rectangle>();
+
+        private Dictionary<Control, float> pocetneVelicineFonta =
+            new Dictionary<Control, float>();
+
+        private Size pocetnaVelicinaForme;
+        private bool rasporedSacuvan = false;
+
         public FormDobavljaci()
         {
             InitializeComponent();
 
-            this.WindowState = FormWindowState.Maximized;
             this.StartPosition = FormStartPosition.CenterScreen;
+            this.WindowState = FormWindowState.Normal;
+            this.FormBorderStyle = FormBorderStyle.Sizable;
+            this.MaximizeBox = true;
+            this.MinimumSize = new Size(900, 550);
+
+            pocetnaVelicinaForme = this.ClientSize;
+
+            SacuvajRaspored(this);
+            rasporedSacuvan = true;
+
+            this.Resize += FormDobavljaci_Resize;
 
             btnDodaj.Click += btnDodaj_Click;
             btnIzmeni.Click += btnIzmeni_Click;
             btnObrisi.Click += btnObrisi_Click;
             btnOcisti.Click += (s, e) => OcistiPolja();
 
-            dgvDobavljaci.SelectionChanged += dgvDobavljaci_SelectionChanged;
+            dgvDobavljaci.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
 
-            this.Load += (s, e) => UcitajDobavljace();
+            dgvDobavljaci.MultiSelect = false;
+
+            dgvDobavljaci.SelectionChanged +=
+                dgvDobavljaci_SelectionChanged;
+
+            this.Load += FormDobavljaci_Load;
             this.Shown += FormDobavljaci_Shown;
+        }
+
+        // Cuvanje pocetnog rasporeda
+        private void SacuvajRaspored(Control roditelj)
+        {
+            foreach (Control kontrola in roditelj.Controls)
+            {
+                pocetneDimenzije[kontrola] = kontrola.Bounds;
+                pocetneVelicineFonta[kontrola] = kontrola.Font.Size;
+
+                SacuvajRaspored(kontrola);
+            }
+        }
+
+        // Skaliranje pri promeni velicine forme
+        private void FormDobavljaci_Resize(object sender, EventArgs e)
+        {
+            if (!rasporedSacuvan)
+                return;
+
+            PodesiRaspored();
+        }
+
+        private void PodesiRaspored()
+        {
+            if (pocetnaVelicinaForme.Width <= 0 ||
+                pocetnaVelicinaForme.Height <= 0)
+                return;
+
+            int margina = 20;
+
+            float faktorX =
+                (float)(this.ClientSize.Width - margina * 2) /
+                pocetnaVelicinaForme.Width;
+
+            float faktorY =
+                (float)(this.ClientSize.Height - margina * 2) /
+                pocetnaVelicinaForme.Height;
+
+            faktorX = Math.Max(0.5f, faktorX);
+            faktorY = Math.Max(0.5f, faktorY);
+
+            this.SuspendLayout();
+
+            SkalirajKontrole(
+                this,
+                faktorX,
+                faktorY,
+                margina,
+                margina);
+
+            this.ResumeLayout(true);
+        }
+
+        private void SkalirajKontrole(
+            Control roditelj,
+            float faktorX,
+            float faktorY,
+            int pomerajX,
+            int pomerajY)
+        {
+            foreach (Control kontrola in roditelj.Controls)
+            {
+                if (!pocetneDimenzije.ContainsKey(kontrola))
+                    continue;
+
+                Rectangle original =
+                    pocetneDimenzije[kontrola];
+
+                int x = (int)(original.X * faktorX) + pomerajX;
+                int y = (int)(original.Y * faktorY) + pomerajY;
+
+                int sirina = Math.Max(
+                    1, (int)(original.Width * faktorX));
+
+                int visina = Math.Max(
+                    1, (int)(original.Height * faktorY));
+
+                kontrola.Bounds =
+                    new Rectangle(x, y, sirina, visina);
+
+                float originalniFont =
+                    pocetneVelicineFonta[kontrola];
+
+                float faktorFonta =
+                    Math.Min(faktorX, faktorY);
+
+                float novaVelicina =
+                    Math.Max(8f, originalniFont * faktorFonta);
+
+                kontrola.Font = new Font(
+                    kontrola.Font.FontFamily,
+                    novaVelicina,
+                    kontrola.Font.Style,
+                    GraphicsUnit.Point);
+
+                DataGridView tabela = kontrola as DataGridView;
+
+                if (tabela != null)
+                {
+                    tabela.RowTemplate.Height =
+                        Math.Max(25, (int)(30 * faktorY));
+
+                    tabela.ColumnHeadersHeight =
+                        Math.Max(30, (int)(35 * faktorY));
+
+                    tabela.ColumnHeadersHeightSizeMode =
+                        DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
+                    tabela.RowHeadersWidth =
+                        Math.Max(30, (int)(40 * faktorX));
+
+                    tabela.DefaultCellStyle.Font =
+                        new Font("Segoe UI", novaVelicina);
+
+                    tabela.ColumnHeadersDefaultCellStyle.Font =
+                        new Font(
+                            "Segoe UI",
+                            novaVelicina,
+                            FontStyle.Bold);
+                }
+
+                SkalirajKontrole(
+                    kontrola,
+                    faktorX,
+                    faktorY,
+                    0,
+                    0);
+            }
+        }
+
+        private void FormDobavljaci_Load(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
+
+            PodesiRaspored();
+
+            UcitajDobavljace();
         }
 
         private void FormDobavljaci_Shown(object sender, EventArgs e)
@@ -66,6 +231,7 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // Podesavanje kolona i roze izgleda tabele
         private void PodesiKolone()
         {
             if (dgvDobavljaci.Columns["DobavljacId"] != null)
@@ -75,11 +241,61 @@ namespace Cvecara_AP.Forms
 
             if (dgvDobavljaci.Columns["KontaktOsoba"] != null)
             {
-                dgvDobavljaci.Columns["KontaktOsoba"].HeaderText = "Kontakt osoba";
+                dgvDobavljaci.Columns["KontaktOsoba"].HeaderText =
+                    "Kontakt osoba";
             }
+
+            PodesiIzgledTabele();
         }
 
-        private void dgvDobavljaci_SelectionChanged(object sender, EventArgs e)
+        private void PodesiIzgledTabele()
+        {
+            dgvDobavljaci.EnableHeadersVisualStyles = false;
+
+            // Roze zaglavlje
+            dgvDobavljaci.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(245, 220, 231);
+
+            // Tamnoroze nazivi kolona
+            dgvDobavljaci.ColumnHeadersDefaultCellStyle.ForeColor =
+                Color.FromArgb(146, 59, 96);
+
+            dgvDobavljaci.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI", 10, FontStyle.Bold);
+
+            dgvDobavljaci.ColumnHeadersDefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            // Izgled podataka
+            dgvDobavljaci.DefaultCellStyle.BackColor =
+                Color.White;
+
+            dgvDobavljaci.DefaultCellStyle.ForeColor =
+                Color.FromArgb(55, 55, 55);
+
+            // Izabrani red
+            dgvDobavljaci.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(250, 225, 237);
+
+            dgvDobavljaci.DefaultCellStyle.SelectionForeColor =
+                Color.FromArgb(110, 45, 75);
+
+            // Naizmenicni redovi
+            dgvDobavljaci.AlternatingRowsDefaultCellStyle.BackColor =
+                Color.FromArgb(255, 247, 250);
+
+            dgvDobavljaci.GridColor =
+                Color.FromArgb(235, 215, 225);
+
+            dgvDobavljaci.ColumnHeadersBorderStyle =
+                DataGridViewHeaderBorderStyle.Single;
+
+            dgvDobavljaci.CellBorderStyle =
+                DataGridViewCellBorderStyle.SingleHorizontal;
+        }
+
+        private void dgvDobavljaci_SelectionChanged(
+            object sender, EventArgs e)
         {
             if (ignorisiSelekciju)
                 return;

@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Windows.Forms;
+using System.Collections.Generic;
 
 namespace Cvecara_AP.Forms
 {
@@ -27,12 +28,31 @@ namespace Cvecara_AP.Forms
         private Color tamno =
             Color.FromArgb(60, 40, 50);
 
+        // Čuvanje početnog rasporeda kontrola
+        private Dictionary<Control, Rectangle> pocetneDimenzije =
+            new Dictionary<Control, Rectangle>();
+
+        private Dictionary<Control, float> pocetneVelicineFonta =
+            new Dictionary<Control, float>();
+
+        private Size pocetnaVelicinaForme;
+        private bool rasporedSacuvan = false;
+
         public FormIzvestaj()
         {
             InitializeComponent();
 
-            this.WindowState = FormWindowState.Maximized;
             this.StartPosition = FormStartPosition.CenterScreen;
+            this.WindowState = FormWindowState.Normal;
+            this.FormBorderStyle = FormBorderStyle.Sizable;
+            this.MaximizeBox = true;
+
+            // Prvo čuvamo raspored svih kontrola,
+            // uključujući dugme za čišćenje datuma.
+            SacuvajRaspored(this);
+
+            this.Resize += FormIzvestaj_Resize;
+
             PodesiTabelu();
 
             dtpOd.Value = new DateTime(
@@ -43,12 +63,104 @@ namespace Cvecara_AP.Forms
             dtpDo.Value = DateTime.Today;
 
             btnPrikazi.Click += btnPrikazi_Click;
+            btnOcistiDatume.Click += btnOcistiDatume_Click;
             btnStampaj.Click += btnStampaj_Click;
             btnZatvori.Click += (s, e) => this.Close();
 
             dokument.PrintPage += Dokument_PrintPage;
 
-            this.Load += (s, e) => UcitajIzvestaj();
+            this.Load += (s, e) =>
+            {
+                this.WindowState = FormWindowState.Maximized;
+                PodesiRaspored();
+                UcitajIzvestaj();
+            };
+        }
+
+        // =========================================
+        // ČUVANJE POČETNOG RASPOREDA
+        // =========================================
+
+        private void SacuvajRaspored(Control roditelj)
+        {
+            foreach (Control kontrola in roditelj.Controls)
+            {
+                pocetneDimenzije[kontrola] = kontrola.Bounds;
+                pocetneVelicineFonta[kontrola] = kontrola.Font.Size;
+
+                if (kontrola.HasChildren)
+                {
+                    SacuvajRaspored(kontrola);
+                }
+            }
+
+            if (roditelj == this)
+            {
+                pocetnaVelicinaForme = this.ClientSize;
+                rasporedSacuvan = true;
+            }
+        }
+
+        // =========================================
+        // UVEĆAVANJE KONTROLA
+        // =========================================
+
+        private void FormIzvestaj_Resize(object sender, EventArgs e)
+        {
+            if (rasporedSacuvan &&
+                this.WindowState != FormWindowState.Minimized)
+            {
+                PodesiRaspored();
+            }
+        }
+
+        private void PodesiRaspored()
+        {
+            if (!rasporedSacuvan ||
+                pocetnaVelicinaForme.Width <= 0 ||
+                pocetnaVelicinaForme.Height <= 0)
+                return;
+
+            float faktorX =
+                (float)this.ClientSize.Width /
+                pocetnaVelicinaForme.Width;
+
+            float faktorY =
+                (float)this.ClientSize.Height /
+                pocetnaVelicinaForme.Height;
+
+            float faktorFonta = Math.Min(faktorX, faktorY);
+
+            foreach (Control kontrola in pocetneDimenzije.Keys)
+            {
+                Rectangle pocetni = pocetneDimenzije[kontrola];
+
+                int x = (int)(pocetni.X * faktorX);
+                int y = (int)(pocetni.Y * faktorY);
+
+                int sirina = (int)(pocetni.Width * faktorX);
+                int visina = (int)(pocetni.Height * faktorY);
+
+                kontrola.Bounds = new Rectangle(
+                    x,
+                    y,
+                    Math.Max(1, sirina),
+                    Math.Max(1, visina));
+
+                float novaVelicina =
+                    pocetneVelicineFonta[kontrola] * faktorFonta;
+
+                kontrola.Font = new Font(
+                    kontrola.Font.FontFamily,
+                    Math.Max(7F, novaVelicina),
+                    kontrola.Font.Style);
+            }
+
+            dgvIzvestaj.RowTemplate.Height =
+                Math.Max(25, (int)(32 * faktorY));
+
+            dgvIzvestaj.ColumnHeadersHeight =
+                Math.Max(30, (int)(35 * faktorY));
         }
 
         // =========================================
@@ -109,6 +221,28 @@ namespace Cvecara_AP.Forms
             UcitajIzvestaj();
         }
 
+        // =========================================
+        // ČIŠĆENJE DATUMA
+        // =========================================
+
+        private void btnOcistiDatume_Click(
+            object sender,
+            EventArgs e)
+        {
+            dtpOd.Value = new DateTime(
+                DateTime.Today.Year,
+                DateTime.Today.Month,
+                1);
+
+            dtpDo.Value = DateTime.Today;
+
+            UcitajIzvestaj();
+        }
+
+        // =========================================
+        // UČITAVANJE IZVEŠTAJA
+        // =========================================
+
         private void UcitajIzvestaj()
         {
             DateTime od = dtpOd.Value.Date;
@@ -160,6 +294,12 @@ namespace Cvecara_AP.Forms
                 {
                     dgvIzvestaj.Columns["Iznos"]
                         .DefaultCellStyle.Format = "N2";
+                }
+
+                if (dgvIzvestaj.Columns.Contains("Datum isporuke"))
+                {
+                    dgvIzvestaj.Columns["Datum isporuke"]
+                        .DefaultCellStyle.NullValue = "Nije određeno";
                 }
 
                 btnStampaj.Enabled = true;
@@ -250,7 +390,7 @@ namespace Cvecara_AP.Forms
                 y += 55;
 
                 g.DrawString(
-                    "Period: " +
+                    "Period porudžbina: " +
                     dtpOd.Value.ToString("dd.MM.yyyy") +
                     " - " +
                     dtpDo.Value.ToString("dd.MM.yyyy"),
@@ -336,18 +476,20 @@ namespace Cvecara_AP.Forms
 
                 float[] sirine =
                 {
-                    sirina * 0.15f,
-                    sirina * 0.25f,
-                    sirina * 0.18f,
+                    sirina * 0.13f,
                     sirina * 0.20f,
-                    sirina * 0.22f
+                    sirina * 0.18f,
+                    sirina * 0.18f,
+                    sirina * 0.15f,
+                    sirina * 0.16f
                 };
 
                 string[] kolone =
                 {
                     "Broj porudžbine",
                     "Kupac",
-                    "Datum",
+                    "Datum porudžbine",
+                    "Datum isporuke",
                     "Iznos",
                     "Status"
                 };
@@ -409,16 +551,20 @@ namespace Cvecara_AP.Forms
                             red["Iznos"]).ToString("N2");
                     }
 
+                    string datumIsporuke =
+                        red["Datum isporuke"] == DBNull.Value
+                        ? "Nije određeno"
+                        : red["Datum isporuke"].ToString();
+
                     string[] vrednosti =
                     {
                         red["Broj porudžbine"].ToString(),
                         red["Kupac"].ToString(),
-                        red["Datum"].ToString(),
+                        red["Datum porudžbine"].ToString(),
+                        datumIsporuke,
                         iznos,
                         red["Status"].ToString()
                     };
-
-                    // Naizmenična pozadina redova
 
                     if (redZaStampu % 2 == 0)
                     {
