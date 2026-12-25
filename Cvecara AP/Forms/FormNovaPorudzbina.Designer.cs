@@ -1,5 +1,4 @@
-﻿
-namespace Cvecara_AP.Forms
+﻿namespace Cvecara_AP.Forms
 {
     partial class FormNovaPorudzbina
     {
@@ -8,9 +7,7 @@ namespace Cvecara_AP.Forms
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
 
             base.Dispose(disposing);
         }
@@ -58,179 +55,156 @@ namespace Cvecara_AP.Forms
             // lblNaslov
             this.lblNaslov.AutoSize = true;
             this.lblNaslov.Font = new System.Drawing.Font(
-                "Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblNaslov.ForeColor =
-                System.Drawing.Color.FromArgb(214, 51, 108);
-            this.lblNaslov.Location =
-                new System.Drawing.Point(20, 10);
+                "Georgia", 26F, System.Drawing.FontStyle.Bold);
+            this.lblNaslov.ForeColor = System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblNaslov.Location = new System.Drawing.Point(319, 10);
             this.lblNaslov.Name = "lblNaslov";
+            this.lblNaslov.Size = new System.Drawing.Size(411, 51);
             this.lblNaslov.TabIndex = 0;
             this.lblNaslov.Text = "Nova porudžbina";
 
             // lblKupac
             this.lblKupac.AutoSize = true;
-            this.lblKupac.Location =
-                new System.Drawing.Point(420, 18);
+            this.lblKupac.Location = new System.Drawing.Point(180, 78);
             this.lblKupac.Name = "lblKupac";
+            this.lblKupac.Size = new System.Drawing.Size(53, 16);
             this.lblKupac.TabIndex = 1;
             this.lblKupac.Text = "Kupac *";
 
             // cmbKupac
             this.cmbKupac.DropDownStyle =
                 System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbKupac.Location =
-                new System.Drawing.Point(480, 14);
+            this.cmbKupac.Location = new System.Drawing.Point(260, 74);
             this.cmbKupac.Name = "cmbKupac";
-            this.cmbKupac.Size =
-                new System.Drawing.Size(300, 24);
+            this.cmbKupac.Size = new System.Drawing.Size(270, 24);
             this.cmbKupac.TabIndex = 2;
 
             // chkAnoniman
             this.chkAnoniman.AutoSize = true;
-            this.chkAnoniman.Location =
-                new System.Drawing.Point(480, 43);
+            this.chkAnoniman.Location = new System.Drawing.Point(550, 76);
             this.chkAnoniman.Name = "chkAnoniman";
-            this.chkAnoniman.Size =
-                new System.Drawing.Size(140, 20);
+            this.chkAnoniman.Size = new System.Drawing.Size(129, 20);
             this.chkAnoniman.TabIndex = 26;
             this.chkAnoniman.Text = "Anoniman kupac";
             this.chkAnoniman.UseVisualStyleBackColor = true;
 
             // lblDatumIsporuke
             this.lblDatumIsporuke.AutoSize = true;
-            this.lblDatumIsporuke.Location =
-                new System.Drawing.Point(790, 5);
+            this.lblDatumIsporuke.Location = new System.Drawing.Point(735, 62);
             this.lblDatumIsporuke.Name = "lblDatumIsporuke";
+            this.lblDatumIsporuke.Size = new System.Drawing.Size(109, 16);
             this.lblDatumIsporuke.TabIndex = 3;
             this.lblDatumIsporuke.Text = "Datum isporuke *";
 
             // dtpDatumIsporuke
+            this.dtpDatumIsporuke.CustomFormat = "dd.MM.yyyy.";
             this.dtpDatumIsporuke.Format =
                 System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpDatumIsporuke.CustomFormat = "dd.MM.yyyy.";
-            this.dtpDatumIsporuke.Location =
-                new System.Drawing.Point(790, 28);
+            this.dtpDatumIsporuke.Location = new System.Drawing.Point(735, 84);
             this.dtpDatumIsporuke.Name = "dtpDatumIsporuke";
-            this.dtpDatumIsporuke.Size =
-                new System.Drawing.Size(210, 22);
+            this.dtpDatumIsporuke.Size = new System.Drawing.Size(210, 22);
             this.dtpDatumIsporuke.TabIndex = 4;
 
             // lblNaziv
             this.lblNaziv.AutoSize = true;
-            this.lblNaziv.Location =
-                new System.Drawing.Point(20, 65);
+            this.lblNaziv.Location = new System.Drawing.Point(22, 130);
             this.lblNaziv.Name = "lblNaziv";
+            this.lblNaziv.Size = new System.Drawing.Size(41, 16);
             this.lblNaziv.TabIndex = 5;
             this.lblNaziv.Text = "Naziv";
 
             // txtNaziv
-            this.txtNaziv.Location =
-                new System.Drawing.Point(20, 87);
+            this.txtNaziv.Location = new System.Drawing.Point(20, 149);
             this.txtNaziv.Name = "txtNaziv";
-            this.txtNaziv.Size =
-                new System.Drawing.Size(170, 22);
+            this.txtNaziv.Size = new System.Drawing.Size(170, 22);
             this.txtNaziv.TabIndex = 6;
 
             // lblBoja
             this.lblBoja.AutoSize = true;
-            this.lblBoja.Location =
-                new System.Drawing.Point(205, 65);
+            this.lblBoja.Location = new System.Drawing.Point(205, 130);
             this.lblBoja.Name = "lblBoja";
+            this.lblBoja.Size = new System.Drawing.Size(35, 16);
             this.lblBoja.TabIndex = 7;
             this.lblBoja.Text = "Boja";
 
             // txtBoja
-            this.txtBoja.Location =
-                new System.Drawing.Point(205, 87);
+            this.txtBoja.Location = new System.Drawing.Point(208, 149);
             this.txtBoja.Name = "txtBoja";
-            this.txtBoja.Size =
-                new System.Drawing.Size(130, 22);
+            this.txtBoja.Size = new System.Drawing.Size(130, 22);
             this.txtBoja.TabIndex = 8;
 
             // lblCenaOd
             this.lblCenaOd.AutoSize = true;
-            this.lblCenaOd.Location =
-                new System.Drawing.Point(350, 65);
+            this.lblCenaOd.Location = new System.Drawing.Point(350, 130);
             this.lblCenaOd.Name = "lblCenaOd";
+            this.lblCenaOd.Size = new System.Drawing.Size(58, 16);
             this.lblCenaOd.TabIndex = 9;
             this.lblCenaOd.Text = "Cena od";
 
             // nudCenaOd
-            this.nudCenaOd.Location =
-                new System.Drawing.Point(350, 87);
-            this.nudCenaOd.Maximum =
-                new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudCenaOd.Location = new System.Drawing.Point(353, 149);
+            this.nudCenaOd.Maximum = new decimal(new int[] {
+                1000000, 0, 0, 0
+            });
             this.nudCenaOd.Name = "nudCenaOd";
-            this.nudCenaOd.Size =
-                new System.Drawing.Size(100, 22);
+            this.nudCenaOd.Size = new System.Drawing.Size(100, 22);
             this.nudCenaOd.TabIndex = 10;
 
             // lblCenaDo
             this.lblCenaDo.AutoSize = true;
-            this.lblCenaDo.Location =
-                new System.Drawing.Point(465, 65);
+            this.lblCenaDo.Location = new System.Drawing.Point(465, 130);
             this.lblCenaDo.Name = "lblCenaDo";
+            this.lblCenaDo.Size = new System.Drawing.Size(58, 16);
             this.lblCenaDo.TabIndex = 11;
             this.lblCenaDo.Text = "Cena do";
 
             // nudCenaDo
-            this.nudCenaDo.Location =
-                new System.Drawing.Point(465, 87);
-            this.nudCenaDo.Maximum =
-                new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudCenaDo.Location = new System.Drawing.Point(468, 149);
+            this.nudCenaDo.Maximum = new decimal(new int[] {
+                1000000, 0, 0, 0
+            });
             this.nudCenaDo.Name = "nudCenaDo";
-            this.nudCenaDo.Size =
-                new System.Drawing.Size(100, 22);
+            this.nudCenaDo.Size = new System.Drawing.Size(100, 22);
             this.nudCenaDo.TabIndex = 12;
 
             // lblTip
             this.lblTip.AutoSize = true;
-            this.lblTip.Location =
-                new System.Drawing.Point(580, 65);
+            this.lblTip.Location = new System.Drawing.Point(580, 130);
             this.lblTip.Name = "lblTip";
+            this.lblTip.Size = new System.Drawing.Size(67, 16);
             this.lblTip.TabIndex = 13;
             this.lblTip.Text = "Tip cveća";
 
             // cmbTip
             this.cmbTip.DropDownStyle =
                 System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbTip.Location =
-                new System.Drawing.Point(580, 86);
+            this.cmbTip.Location = new System.Drawing.Point(583, 149);
             this.cmbTip.Name = "cmbTip";
-            this.cmbTip.Size =
-                new System.Drawing.Size(190, 24);
+            this.cmbTip.Size = new System.Drawing.Size(190, 24);
             this.cmbTip.TabIndex = 14;
 
             // btnPretrazi
             this.btnPretrazi.BackColor =
-                System.Drawing.Color.FromArgb(214, 51, 108);
+                System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnPretrazi.FlatAppearance.BorderSize = 0;
-            this.btnPretrazi.FlatStyle =
-                System.Windows.Forms.FlatStyle.Flat;
-            this.btnPretrazi.ForeColor =
-                System.Drawing.Color.White;
-            this.btnPretrazi.Location =
-                new System.Drawing.Point(790, 80);
+            this.btnPretrazi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPretrazi.ForeColor = System.Drawing.Color.White;
+            this.btnPretrazi.Location = new System.Drawing.Point(794, 135);
             this.btnPretrazi.Name = "btnPretrazi";
-            this.btnPretrazi.Size =
-                new System.Drawing.Size(100, 36);
+            this.btnPretrazi.Size = new System.Drawing.Size(100, 36);
             this.btnPretrazi.TabIndex = 15;
             this.btnPretrazi.Text = "Pretraži";
             this.btnPretrazi.UseVisualStyleBackColor = false;
 
             // btnPonisti
             this.btnPonisti.BackColor =
-                System.Drawing.Color.FromArgb(120, 120, 120);
+                System.Drawing.Color.FromArgb(125, 92, 105);
             this.btnPonisti.FlatAppearance.BorderSize = 0;
-            this.btnPonisti.FlatStyle =
-                System.Windows.Forms.FlatStyle.Flat;
-            this.btnPonisti.ForeColor =
-                System.Drawing.Color.White;
-            this.btnPonisti.Location =
-                new System.Drawing.Point(900, 80);
+            this.btnPonisti.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPonisti.ForeColor = System.Drawing.Color.White;
+            this.btnPonisti.Location = new System.Drawing.Point(914, 135);
             this.btnPonisti.Name = "btnPonisti";
-            this.btnPonisti.Size =
-                new System.Drawing.Size(100, 36);
+            this.btnPonisti.Size = new System.Drawing.Size(100, 36);
             this.btnPonisti.TabIndex = 16;
             this.btnPonisti.Text = "Poništi";
             this.btnPonisti.UseVisualStyleBackColor = false;
@@ -240,55 +214,51 @@ namespace Cvecara_AP.Forms
             this.dgvPonuda.AllowUserToDeleteRows = false;
             this.dgvPonuda.AutoSizeColumnsMode =
                 System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvPonuda.BackgroundColor =
-                System.Drawing.Color.White;
-            this.dgvPonuda.Location =
-                new System.Drawing.Point(20, 130);
+            this.dgvPonuda.BackgroundColor = System.Drawing.Color.White;
+            this.dgvPonuda.ColumnHeadersHeight = 29;
+            this.dgvPonuda.Location = new System.Drawing.Point(20, 200);
             this.dgvPonuda.MultiSelect = false;
             this.dgvPonuda.Name = "dgvPonuda";
             this.dgvPonuda.ReadOnly = true;
             this.dgvPonuda.RowHeadersVisible = false;
+            this.dgvPonuda.RowHeadersWidth = 51;
             this.dgvPonuda.SelectionMode =
                 System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPonuda.Size =
-                new System.Drawing.Size(980, 210);
+            this.dgvPonuda.Size = new System.Drawing.Size(980, 190);
             this.dgvPonuda.TabIndex = 17;
 
             // lblKolicina
             this.lblKolicina.AutoSize = true;
-            this.lblKolicina.Location =
-                new System.Drawing.Point(20, 358);
+            this.lblKolicina.Location = new System.Drawing.Point(20, 408);
             this.lblKolicina.Name = "lblKolicina";
+            this.lblKolicina.Size = new System.Drawing.Size(54, 16);
             this.lblKolicina.TabIndex = 18;
             this.lblKolicina.Text = "Količina";
 
             // nudKolicina
-            this.nudKolicina.Location =
-                new System.Drawing.Point(90, 355);
-            this.nudKolicina.Maximum =
-                new decimal(new int[] { 1000, 0, 0, 0 });
-            this.nudKolicina.Minimum =
-                new decimal(new int[] { 1, 0, 0, 0 });
+            this.nudKolicina.Location = new System.Drawing.Point(90, 405);
+            this.nudKolicina.Maximum = new decimal(new int[] {
+                1000, 0, 0, 0
+            });
+            this.nudKolicina.Minimum = new decimal(new int[] {
+                1, 0, 0, 0
+            });
             this.nudKolicina.Name = "nudKolicina";
-            this.nudKolicina.Size =
-                new System.Drawing.Size(80, 22);
+            this.nudKolicina.Size = new System.Drawing.Size(80, 22);
             this.nudKolicina.TabIndex = 19;
-            this.nudKolicina.Value =
-                new decimal(new int[] { 1, 0, 0, 0 });
+            this.nudKolicina.Value = new decimal(new int[] {
+                1, 0, 0, 0
+            });
 
             // btnDodajUKorpu
             this.btnDodajUKorpu.BackColor =
-                System.Drawing.Color.FromArgb(214, 51, 108);
+                System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnDodajUKorpu.FlatAppearance.BorderSize = 0;
-            this.btnDodajUKorpu.FlatStyle =
-                System.Windows.Forms.FlatStyle.Flat;
-            this.btnDodajUKorpu.ForeColor =
-                System.Drawing.Color.White;
-            this.btnDodajUKorpu.Location =
-                new System.Drawing.Point(190, 348);
+            this.btnDodajUKorpu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDodajUKorpu.ForeColor = System.Drawing.Color.White;
+            this.btnDodajUKorpu.Location = new System.Drawing.Point(190, 398);
             this.btnDodajUKorpu.Name = "btnDodajUKorpu";
-            this.btnDodajUKorpu.Size =
-                new System.Drawing.Size(170, 36);
+            this.btnDodajUKorpu.Size = new System.Drawing.Size(170, 36);
             this.btnDodajUKorpu.TabIndex = 20;
             this.btnDodajUKorpu.Text = "Dodaj u korpu";
             this.btnDodajUKorpu.UseVisualStyleBackColor = false;
@@ -296,13 +266,12 @@ namespace Cvecara_AP.Forms
             // lblKorpa
             this.lblKorpa.AutoSize = true;
             this.lblKorpa.Font =
-                new System.Drawing.Font(
-                    "Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+                new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblKorpa.ForeColor =
-                System.Drawing.Color.FromArgb(64, 64, 64);
-            this.lblKorpa.Location =
-                new System.Drawing.Point(20, 398);
+                System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblKorpa.Location = new System.Drawing.Point(20, 448);
             this.lblKorpa.Name = "lblKorpa";
+            this.lblKorpa.Size = new System.Drawing.Size(188, 28);
             this.lblKorpa.TabIndex = 21;
             this.lblKorpa.Text = "Stavke porudžbine";
 
@@ -311,81 +280,65 @@ namespace Cvecara_AP.Forms
             this.dgvKorpa.AllowUserToDeleteRows = false;
             this.dgvKorpa.AutoSizeColumnsMode =
                 System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvKorpa.BackgroundColor =
-                System.Drawing.Color.White;
-            this.dgvKorpa.Location =
-                new System.Drawing.Point(20, 428);
+            this.dgvKorpa.BackgroundColor = System.Drawing.Color.White;
+            this.dgvKorpa.ColumnHeadersHeight = 29;
+            this.dgvKorpa.Location = new System.Drawing.Point(20, 478);
             this.dgvKorpa.MultiSelect = false;
             this.dgvKorpa.Name = "dgvKorpa";
             this.dgvKorpa.ReadOnly = true;
             this.dgvKorpa.RowHeadersVisible = false;
+            this.dgvKorpa.RowHeadersWidth = 51;
             this.dgvKorpa.SelectionMode =
                 System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvKorpa.Size =
-                new System.Drawing.Size(640, 160);
+            this.dgvKorpa.Size = new System.Drawing.Size(640, 160);
             this.dgvKorpa.TabIndex = 22;
 
             // lblUkupno
             this.lblUkupno.AutoSize = true;
             this.lblUkupno.Font =
-                new System.Drawing.Font(
-                    "Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+                new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblUkupno.ForeColor =
-                System.Drawing.Color.FromArgb(214, 51, 108);
-            this.lblUkupno.Location =
-                new System.Drawing.Point(690, 430);
+                System.Drawing.Color.FromArgb(176, 42, 96);
+            this.lblUkupno.Location = new System.Drawing.Point(690, 480);
             this.lblUkupno.Name = "lblUkupno";
+            this.lblUkupno.Size = new System.Drawing.Size(221, 32);
             this.lblUkupno.TabIndex = 23;
             this.lblUkupno.Text = "Ukupno: 0,00 RSD";
 
             // btnUkloni
             this.btnUkloni.BackColor =
-                System.Drawing.Color.FromArgb(120, 120, 120);
+                System.Drawing.Color.FromArgb(125, 92, 105);
             this.btnUkloni.FlatAppearance.BorderSize = 0;
-            this.btnUkloni.FlatStyle =
-                System.Windows.Forms.FlatStyle.Flat;
-            this.btnUkloni.ForeColor =
-                System.Drawing.Color.White;
-            this.btnUkloni.Location =
-                new System.Drawing.Point(690, 480);
+            this.btnUkloni.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUkloni.ForeColor = System.Drawing.Color.White;
+            this.btnUkloni.Location = new System.Drawing.Point(690, 530);
             this.btnUkloni.Name = "btnUkloni";
-            this.btnUkloni.Size =
-                new System.Drawing.Size(310, 38);
+            this.btnUkloni.Size = new System.Drawing.Size(310, 38);
             this.btnUkloni.TabIndex = 24;
             this.btnUkloni.Text = "Ukloni stavku";
             this.btnUkloni.UseVisualStyleBackColor = false;
 
             // btnPotvrdi
             this.btnPotvrdi.BackColor =
-                System.Drawing.Color.FromArgb(214, 51, 108);
+                System.Drawing.Color.FromArgb(176, 42, 96);
             this.btnPotvrdi.FlatAppearance.BorderSize = 0;
-            this.btnPotvrdi.FlatStyle =
-                System.Windows.Forms.FlatStyle.Flat;
+            this.btnPotvrdi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPotvrdi.Font =
-                new System.Drawing.Font(
-                    "Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.btnPotvrdi.ForeColor =
-                System.Drawing.Color.White;
-            this.btnPotvrdi.Location =
-                new System.Drawing.Point(690, 528);
+                new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.btnPotvrdi.ForeColor = System.Drawing.Color.White;
+            this.btnPotvrdi.Location = new System.Drawing.Point(690, 578);
             this.btnPotvrdi.Name = "btnPotvrdi";
-            this.btnPotvrdi.Size =
-                new System.Drawing.Size(310, 60);
+            this.btnPotvrdi.Size = new System.Drawing.Size(310, 60);
             this.btnPotvrdi.TabIndex = 25;
             this.btnPotvrdi.Text = "POTVRDI PORUDŽBINU";
             this.btnPotvrdi.UseVisualStyleBackColor = false;
 
             // FormNovaPorudzbina
-            this.AutoScaleDimensions =
-                new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode =
-                System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor =
-                System.Drawing.Color.FromArgb(255, 250, 252);
-
-            this.ClientSize =
-                new System.Drawing.Size(1020, 610);
-
+                System.Drawing.Color.FromArgb(253, 240, 245);
+            this.ClientSize = new System.Drawing.Size(1049, 680);
             this.Controls.Add(this.btnPotvrdi);
             this.Controls.Add(this.btnUkloni);
             this.Controls.Add(this.lblUkupno);
@@ -413,13 +366,9 @@ namespace Cvecara_AP.Forms
             this.Controls.Add(this.cmbKupac);
             this.Controls.Add(this.lblKupac);
             this.Controls.Add(this.lblNaslov);
-
-            this.FormBorderStyle =
-                System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
             this.Name = "FormNovaPorudzbina";
             this.StartPosition =
-                System.Windows.Forms.FormStartPosition.CenterParent;
+                System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Nova porudžbina";
 
             ((System.ComponentModel.ISupportInitialize)(this.nudCenaOd)).EndInit();

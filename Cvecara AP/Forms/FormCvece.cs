@@ -18,38 +18,25 @@ namespace Cvecara_AP.Forms
         private int izabraniId = 0;
         private bool inicijalizovano = false;
 
-        private Dictionary<Control, Rectangle> pocetneDimenzije =
-            new Dictionary<Control, Rectangle>();
-
-        private Dictionary<Control, float> pocetneVelicineFonta =
-            new Dictionary<Control, float>();
-
-        private Size pocetnaVelicinaForme;
-        private bool rasporedSacuvan = false;
-
         public FormCvece()
         {
             InitializeComponent();
 
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.WindowState = FormWindowState.Normal;
+            this.WindowState = FormWindowState.Maximized;
             this.FormBorderStyle = FormBorderStyle.Sizable;
             this.MaximizeBox = true;
-            this.MinimumSize = new Size(900, 550);
+            this.MinimumSize = new Size(1000, 650);
 
-            pocetnaVelicinaForme = this.ClientSize;
-
-            SacuvajRaspored(this);
-            rasporedSacuvan = true;
-
-            this.Resize += FormCvece_Resize;
-            this.Load += FormCvece_Load;
+            PodesiFontove();
+            PodesiIzgledTabele();
 
             dgvCvece.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
             dgvCvece.MultiSelect = false;
 
+            cmbSortiranje.Items.Clear();
             cmbSortiranje.Items.Add("Podrazumevano");
             cmbSortiranje.Items.Add("Najskuplje prvo");
             cmbSortiranje.Items.Add("Najjeftinije prvo");
@@ -68,135 +55,264 @@ namespace Cvecara_AP.Forms
 
             dgvCvece.SelectionChanged +=
                 dgvCvece_SelectionChanged;
-        }
 
-        private void SacuvajRaspored(Control roditelj)
-        {
-            foreach (Control kontrola in roditelj.Controls)
+            this.Resize += (s, e) =>
             {
-                pocetneDimenzije[kontrola] = kontrola.Bounds;
-                pocetneVelicineFonta[kontrola] = kontrola.Font.Size;
+                if (this.WindowState != FormWindowState.Minimized)
+                    PodesiRaspored();
+            };
 
-                SacuvajRaspored(kontrola);
-            }
+            this.Load += FormCvece_Load;
         }
 
-        private void FormCvece_Resize(object sender, EventArgs e)
+        // Fontovi kao na ostalim formama
+        private void PodesiFontove()
         {
-            if (!rasporedSacuvan)
-                return;
+            lblNaslov.Font =
+                new Font("Georgia", 24F, FontStyle.Bold);
 
-            PodesiRaspored();
+            lblNaslov.ForeColor =
+                Color.FromArgb(176, 42, 96);
+
+            lblSortiranje.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            lblSortiranje.ForeColor =
+                Color.FromArgb(90, 55, 70);
+
+            lblNaziv.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            lblBoja.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            lblCena.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            lblKolicina.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            lblDobavljac.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            lblTipovi.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            Color bojaTeksta =
+                Color.FromArgb(90, 55, 70);
+
+            lblNaziv.ForeColor = bojaTeksta;
+            lblBoja.ForeColor = bojaTeksta;
+            lblCena.ForeColor = bojaTeksta;
+            lblKolicina.ForeColor = bojaTeksta;
+            lblDobavljac.ForeColor = bojaTeksta;
+            lblTipovi.ForeColor = bojaTeksta;
+
+            txtNaziv.Font = new Font("Segoe UI", 10F);
+            txtBoja.Font = new Font("Segoe UI", 10F);
+
+            nudCena.Font = new Font("Segoe UI", 10F);
+            nudKolicina.Font = new Font("Segoe UI", 10F);
+
+            cmbDobavljac.Font = new Font("Segoe UI", 10F);
+            cmbSortiranje.Font = new Font("Segoe UI", 10F);
+
+            clbTipovi.Font = new Font("Segoe UI", 10F);
+
+            PodesiDugme(
+                btnDodaj,
+                Color.FromArgb(176, 42, 96));
+
+            PodesiDugme(
+                btnIzmeni,
+                Color.FromArgb(176, 42, 96));
+
+            PodesiDugme(
+                btnObrisi,
+                Color.FromArgb(135, 110, 120));
+
+            PodesiDugme(
+                btnOcisti,
+                Color.FromArgb(135, 110, 120));
         }
 
+        // Izgled dugmadi
+        private void PodesiDugme(Button dugme, Color boja)
+        {
+            dugme.BackColor = boja;
+            dugme.ForeColor = Color.White;
+
+            dugme.FlatStyle = FlatStyle.Flat;
+            dugme.FlatAppearance.BorderSize = 0;
+
+            dugme.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            dugme.UseVisualStyleBackColor = false;
+        }
+
+        // Prilagođavanje rasporeda veličini prozora
         private void PodesiRaspored()
         {
-            if (pocetnaVelicinaForme.Width <= 0 ||
-                pocetnaVelicinaForme.Height <= 0)
+            int sirina = this.ClientSize.Width;
+            int visina = this.ClientSize.Height;
+
+            if (sirina < 700 || visina < 500)
                 return;
 
-            int margina = 20;
+            int margina = 30;
+            int razmak = 30;
 
-            float faktorX =
-                (float)(this.ClientSize.Width - margina * 2) /
-                pocetnaVelicinaForme.Width;
+            int sirinaPanel = Math.Max(
+                330,
+                Math.Min(410, (int)(sirina * 0.32))
+            );
 
-            float faktorY =
-                (float)(this.ClientSize.Height - margina * 2) /
-                pocetnaVelicinaForme.Height;
+            int sirinaTabele =
+                sirina - margina * 2 - razmak - sirinaPanel;
 
-            faktorX = Math.Max(0.5f, faktorX);
-            faktorY = Math.Max(0.5f, faktorY);
+            if (sirinaTabele < 350)
+                sirinaTabele = 350;
 
-            this.SuspendLayout();
+            int xTabele = margina;
+            int xPanel = xTabele + sirinaTabele + razmak;
 
-            SkalirajKontrole(
-                this,
-                faktorX,
-                faktorY,
-                margina,
-                margina);
+            int vrhTabele = 145;
+            int visinaTabele = visina - vrhTabele - 30;
 
-            this.ResumeLayout(true);
+            // Naslov centriran
+            lblNaslov.Location = new Point(
+                (sirina - lblNaslov.Width) / 2,
+                22
+            );
+
+            // Sortiranje iznad tabele
+            lblSortiranje.Location = new Point(
+                xTabele,
+                100
+            );
+
+            cmbSortiranje.Location = new Point(
+                xTabele + 125,
+                95
+            );
+
+            cmbSortiranje.Size = new Size(
+                Math.Min(250, sirinaTabele - 130),
+                30
+            );
+
+            // Tabela cveća
+            dgvCvece.Location = new Point(
+                xTabele,
+                vrhTabele
+            );
+
+            dgvCvece.Size = new Size(
+                sirinaTabele,
+                Math.Max(250, visinaTabele)
+            );
+
+            // Polja za unos
+            int sirinaPolja = sirinaPanel;
+            int y = vrhTabele + 5;
+            int razmakPolja = 64;
+
+            PostaviPolje(lblNaziv, txtNaziv, xPanel, y, sirinaPolja);
+            y += razmakPolja;
+
+            PostaviPolje(lblBoja, txtBoja, xPanel, y, sirinaPolja);
+            y += razmakPolja;
+
+            PostaviPolje(lblCena, nudCena, xPanel, y, sirinaPolja);
+            y += razmakPolja;
+
+            PostaviPolje(lblKolicina, nudKolicina, xPanel, y, sirinaPolja);
+            y += razmakPolja;
+
+            PostaviPolje(lblDobavljac, cmbDobavljac, xPanel, y, sirinaPolja);
+            y += razmakPolja;
+
+            // Tipovi cveća
+            lblTipovi.Location = new Point(xPanel, y);
+
+            clbTipovi.Location = new Point(
+                xPanel,
+                y + 25
+            );
+
+            int preostalaVisina =
+                visina - (y + 25) - 125;
+
+            clbTipovi.Size = new Size(
+                sirinaPolja,
+                Math.Max(65, Math.Min(115, preostalaVisina))
+            );
+
+            // Dugmad
+            int razmakDugmadi = 12;
+            int sirinaDugmeta =
+                (sirinaPanel - razmakDugmadi) / 2;
+
+            int visinaDugmeta = 42;
+            int yDugmadi = clbTipovi.Bottom + 15;
+
+            btnDodaj.Location = new Point(
+                xPanel,
+                yDugmadi
+            );
+
+            btnDodaj.Size = new Size(
+                sirinaDugmeta,
+                visinaDugmeta
+            );
+
+            btnIzmeni.Location = new Point(
+                xPanel + sirinaDugmeta + razmakDugmadi,
+                yDugmadi
+            );
+
+            btnIzmeni.Size = new Size(
+                sirinaDugmeta,
+                visinaDugmeta
+            );
+
+            btnObrisi.Location = new Point(
+                xPanel,
+                yDugmadi + visinaDugmeta + 10
+            );
+
+            btnObrisi.Size = new Size(
+                sirinaDugmeta,
+                visinaDugmeta
+            );
+
+            btnOcisti.Location = new Point(
+                xPanel + sirinaDugmeta + razmakDugmadi,
+                yDugmadi + visinaDugmeta + 10
+            );
+
+            btnOcisti.Size = new Size(
+                sirinaDugmeta,
+                visinaDugmeta
+            );
         }
 
-        private void SkalirajKontrole(
-            Control roditelj,
-            float faktorX,
-            float faktorY,
-            int pomerajX,
-            int pomerajY)
+        // Postavljanje jednog polja i njegove oznake
+        private void PostaviPolje(
+            Label label,
+            Control polje,
+            int x,
+            int y,
+            int sirina)
         {
-            foreach (Control kontrola in roditelj.Controls)
-            {
-                if (!pocetneDimenzije.ContainsKey(kontrola))
-                    continue;
+            label.Location = new Point(x, y);
+            polje.Location = new Point(x, y + 23);
 
-                Rectangle original =
-                    pocetneDimenzije[kontrola];
-
-                int x = (int)(original.X * faktorX) + pomerajX;
-                int y = (int)(original.Y * faktorY) + pomerajY;
-
-                int sirina = Math.Max(
-                    1, (int)(original.Width * faktorX));
-
-                int visina = Math.Max(
-                    1, (int)(original.Height * faktorY));
-
-                kontrola.Bounds =
-                    new Rectangle(x, y, sirina, visina);
-
-                float originalniFont =
-                    pocetneVelicineFonta[kontrola];
-
-                float faktorFonta =
-                    Math.Min(faktorX, faktorY);
-
-                float novaVelicina =
-                    Math.Max(8f, originalniFont * faktorFonta);
-
-                kontrola.Font = new Font(
-                    kontrola.Font.FontFamily,
-                    novaVelicina,
-                    kontrola.Font.Style,
-                    GraphicsUnit.Point);
-
-                DataGridView tabela = kontrola as DataGridView;
-
-                if (tabela != null)
-                {
-                    tabela.RowTemplate.Height =
-                        Math.Max(25, (int)(30 * faktorY));
-
-                    tabela.ColumnHeadersHeight =
-                        Math.Max(30, (int)(35 * faktorY));
-
-                    tabela.ColumnHeadersHeightSizeMode =
-                        DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-
-                    tabela.RowHeadersWidth =
-                        Math.Max(30, (int)(40 * faktorX));
-
-                    tabela.DefaultCellStyle.Font =
-                        new Font("Segoe UI", novaVelicina);
-
-                    tabela.ColumnHeadersDefaultCellStyle.Font =
-                        new Font(
-                            "Segoe UI",
-                            novaVelicina,
-                            FontStyle.Bold);
-                }
-
-                SkalirajKontrole(
-                    kontrola,
-                    faktorX,
-                    faktorY,
-                    0,
-                    0);
-            }
+            polje.Size = new Size(sirina, 30);
         }
 
+        // Učitavanje forme
         private void FormCvece_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
@@ -205,7 +321,9 @@ namespace Cvecara_AP.Forms
 
             try
             {
-                cmbDobavljac.DataSource = dobavljacRepo.VratiSve();
+                cmbDobavljac.DataSource =
+                    dobavljacRepo.VratiSve();
+
                 cmbDobavljac.DisplayMember = "Naziv";
                 cmbDobavljac.ValueMember = "DobavljacId";
 
@@ -230,6 +348,7 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // Promena sortiranja
         private void cmbSortiranje_SelectedIndexChanged(
             object sender, EventArgs e)
         {
@@ -239,6 +358,7 @@ namespace Cvecara_AP.Forms
             UcitajCvece();
         }
 
+        // Učitavanje cveća
         private void UcitajCvece()
         {
             try
@@ -272,6 +392,7 @@ namespace Cvecara_AP.Forms
                         break;
                 }
 
+                dgvCvece.DataSource = null;
                 dgvCvece.DataSource = lista;
 
                 if (dgvCvece.Columns["CveceId"] != null)
@@ -287,6 +408,7 @@ namespace Cvecara_AP.Forms
 
                 if (dgvCvece.Columns["Cena"] != null)
                 {
+                    dgvCvece.Columns["Cena"].HeaderText = "Cena";
                     dgvCvece.Columns["Cena"].FillWeight = 40;
 
                     dgvCvece.Columns["Cena"]
@@ -300,7 +422,6 @@ namespace Cvecara_AP.Forms
                 if (dgvCvece.Columns["Tipovi"] != null)
                     dgvCvece.Columns["Tipovi"].FillWeight = 120;
 
-                // ROZE ZAGLAVLJE TABELE
                 PodesiIzgledTabele();
 
                 OcistiPolja();
@@ -315,54 +436,65 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // Izgled tabele kao na FormPorudzbine
         private void PodesiIzgledTabele()
         {
+            dgvCvece.BackgroundColor = Color.White;
+            dgvCvece.BorderStyle = BorderStyle.None;
             dgvCvece.EnableHeadersVisualStyles = false;
 
-            // Boja zaglavlja
             dgvCvece.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(245, 220, 231);
+                Color.FromArgb(176, 42, 96);
 
-            // Boja naziva kolona
             dgvCvece.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.FromArgb(146, 59, 96);
+                Color.White;
 
             dgvCvece.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 10, FontStyle.Bold);
+                new Font("Segoe UI", 10F, FontStyle.Bold);
 
             dgvCvece.ColumnHeadersDefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            // Podaci u tabeli
             dgvCvece.DefaultCellStyle.BackColor = Color.White;
 
             dgvCvece.DefaultCellStyle.ForeColor =
-                Color.FromArgb(55, 55, 55);
+                Color.FromArgb(60, 40, 50);
+
+            dgvCvece.DefaultCellStyle.Font =
+                new Font("Segoe UI", 10F);
 
             dgvCvece.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(250, 225, 237);
+                Color.FromArgb(235, 190, 210);
 
             dgvCvece.DefaultCellStyle.SelectionForeColor =
-                Color.FromArgb(110, 45, 75);
+                Color.FromArgb(60, 40, 50);
 
             dgvCvece.AlternatingRowsDefaultCellStyle.BackColor =
-                Color.FromArgb(255, 247, 250);
+                Color.FromArgb(253, 240, 245);
 
             dgvCvece.GridColor =
-                Color.FromArgb(235, 215, 225);
+                Color.FromArgb(240, 220, 230);
+
+            dgvCvece.ColumnHeadersHeight = 42;
+            dgvCvece.RowTemplate.Height = 38;
 
             dgvCvece.ColumnHeadersBorderStyle =
                 DataGridViewHeaderBorderStyle.Single;
 
             dgvCvece.CellBorderStyle =
                 DataGridViewCellBorderStyle.SingleHorizontal;
+
+            dgvCvece.RowHeadersVisible = false;
         }
 
+        // Izbor cveća iz tabele
         private void dgvCvece_SelectionChanged(
             object sender, EventArgs e)
         {
-            if (dgvCvece.CurrentRow == null ||
-                !dgvCvece.CurrentRow.Selected)
+            if (dgvCvece.SelectedRows.Count == 0)
+                return;
+
+            if (dgvCvece.CurrentRow == null)
                 return;
 
             Cvece c =
@@ -395,12 +527,13 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // Čišćenje polja
         private void OcistiPolja()
         {
-            dgvCvece.CurrentCell = null;
-            dgvCvece.ClearSelection();
-
             izabraniId = 0;
+
+            dgvCvece.ClearSelection();
+            dgvCvece.CurrentCell = null;
 
             txtNaziv.Clear();
             txtBoja.Clear();
@@ -419,6 +552,7 @@ namespace Cvecara_AP.Forms
             txtNaziv.Focus();
         }
 
+        // Validacija unosa
         private bool ValidacijaUnosa()
         {
             if (string.IsNullOrWhiteSpace(txtNaziv.Text))
@@ -471,6 +605,7 @@ namespace Cvecara_AP.Forms
             return true;
         }
 
+        // Kreiranje objekta cveća iz polja
         private Cvece NapraviIzPolja()
         {
             Cvece c = new Cvece();
@@ -480,12 +615,14 @@ namespace Cvecara_AP.Forms
             c.Boja = txtBoja.Text.Trim();
             c.Cena = nudCena.Value;
             c.Kolicina = Convert.ToInt32(nudKolicina.Value);
+
             c.DobavljacId =
                 Convert.ToInt32(cmbDobavljac.SelectedValue);
 
             return c;
         }
 
+        // Lista izabranih tipova
         private List<int> IzabraniTipovi()
         {
             List<int> ids = new List<int>();
@@ -498,6 +635,7 @@ namespace Cvecara_AP.Forms
             return ids;
         }
 
+        // Dodavanje cveća
         private void btnDodaj_Click(object sender, EventArgs e)
         {
             if (!ValidacijaUnosa())
@@ -527,6 +665,7 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // Izmena cveća
         private void btnIzmeni_Click(object sender, EventArgs e)
         {
             if (izabraniId == 0)
@@ -567,6 +706,7 @@ namespace Cvecara_AP.Forms
             }
         }
 
+        // Brisanje cveća
         private void btnObrisi_Click(object sender, EventArgs e)
         {
             if (izabraniId == 0)

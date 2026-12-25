@@ -2,6 +2,8 @@
 using Cvecara_AP.Models;
 using Cvecara_AP.Repositories;
 using System;
+using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -14,14 +16,24 @@ namespace Cvecara_AP.Forms
 
         private bool radnik;
 
+        // Podaci za prilagođavanje veličine forme
+        private Dictionary<Control, Rectangle> pocetneDimenzije =
+            new Dictionary<Control, Rectangle>();
+
+        private Dictionary<Control, float> pocetneVelicineFonta =
+            new Dictionary<Control, float>();
+
+        private Size pocetnaVelicinaForme;
+        private bool rasporedSacuvan = false;
+
         public FormPorudzbine(bool otvorioRadnik = false)
         {
             InitializeComponent();
 
-            this.WindowState = FormWindowState.Maximized;
-            this.StartPosition = FormStartPosition.CenterScreen;
-
             radnik = otvorioRadnik;
+
+            SacuvajRaspored(this);
+            PodesiIzgledTabela();
 
             dgvPorudzbine.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
@@ -58,13 +70,166 @@ namespace Cvecara_AP.Forms
 
             this.AcceptButton = btnPretrazi;
 
+            this.Resize +=
+                (s, e) =>
+                {
+                    if (this.WindowState != FormWindowState.Minimized)
+                        PodesiRaspored();
+                };
+
             this.Load +=
-                (s, e) => UcitajPorudzbine();
+                FormPorudzbine_Load;
 
             btnIsporuceno.Visible = radnik;
 
             btnStorniraj.Enabled = false;
             btnIsporuceno.Enabled = false;
+        }
+
+        // Učitavanje forme
+        private void FormPorudzbine_Load(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Maximized;
+            PodesiRaspored();
+            UcitajPorudzbine();
+        }
+
+        // Čuvanje početnog rasporeda kontrola
+        private void SacuvajRaspored(Control roditelj)
+        {
+            if (roditelj == this)
+                pocetnaVelicinaForme = this.ClientSize;
+
+            foreach (Control kontrola in roditelj.Controls)
+            {
+                pocetneDimenzije[kontrola] = kontrola.Bounds;
+                pocetneVelicineFonta[kontrola] =
+                    kontrola.Font.Size;
+
+                if (kontrola.HasChildren)
+                    SacuvajRaspored(kontrola);
+            }
+
+            rasporedSacuvan = true;
+        }
+
+        // Prilagođavanje rasporeda veličini prozora
+        private void PodesiRaspored()
+        {
+            if (!rasporedSacuvan ||
+                pocetnaVelicinaForme.Width == 0 ||
+                pocetnaVelicinaForme.Height == 0)
+                return;
+
+            float faktorX =
+                (float)this.ClientSize.Width /
+                pocetnaVelicinaForme.Width;
+
+            float faktorY =
+                (float)this.ClientSize.Height /
+                pocetnaVelicinaForme.Height;
+
+            foreach (var stavka in pocetneDimenzije)
+            {
+                Control kontrola = stavka.Key;
+
+                if (kontrola.IsDisposed)
+                    continue;
+
+                Rectangle pocetni = stavka.Value;
+
+                kontrola.Bounds = new Rectangle(
+                    (int)(pocetni.X * faktorX),
+                    (int)(pocetni.Y * faktorY),
+                    (int)(pocetni.Width * faktorX),
+                    (int)(pocetni.Height * faktorY)
+                );
+
+                if (pocetneVelicineFonta.ContainsKey(kontrola))
+                {
+                    float velicina =
+                        pocetneVelicineFonta[kontrola] *
+                        Math.Min(faktorX, faktorY);
+
+                    kontrola.Font = new Font(
+                        kontrola.Font.FontFamily,
+                        Math.Max(7F, velicina),
+                        kontrola.Font.Style
+                    );
+                }
+            }
+
+            PodesiVisinuRedova(dgvPorudzbine, faktorY);
+            PodesiVisinuRedova(dgvStavke, faktorY);
+        }
+
+        private void PodesiVisinuRedova(
+            DataGridView tabela, float faktorY)
+        {
+            if (tabela == null || tabela.IsDisposed)
+                return;
+
+            tabela.ColumnHeadersHeight =
+                Math.Max(30, (int)(42 * faktorY));
+
+            tabela.RowTemplate.Height =
+                Math.Max(25, (int)(38 * faktorY));
+
+            foreach (DataGridViewRow red in tabela.Rows)
+            {
+                red.Height = Math.Max(
+                    25, (int)(38 * faktorY));
+            }
+        }
+
+        // Ružičasti izgled tabela
+        private void PodesiIzgledTabela()
+        {
+            PodesiIzgledJedneTabele(dgvPorudzbine);
+            PodesiIzgledJedneTabele(dgvStavke);
+        }
+
+        private void PodesiIzgledJedneTabele(
+            DataGridView tabela)
+        {
+            tabela.BackgroundColor = Color.White;
+            tabela.BorderStyle = BorderStyle.None;
+            tabela.EnableHeadersVisualStyles = false;
+
+            tabela.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(176, 42, 96);
+
+            tabela.ColumnHeadersDefaultCellStyle.ForeColor =
+                Color.White;
+
+            tabela.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            tabela.ColumnHeadersDefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            tabela.DefaultCellStyle.BackColor = Color.White;
+
+            tabela.DefaultCellStyle.ForeColor =
+                Color.FromArgb(60, 40, 50);
+
+            tabela.DefaultCellStyle.Font =
+                new Font("Segoe UI", 10F);
+
+            tabela.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(235, 190, 210);
+
+            tabela.DefaultCellStyle.SelectionForeColor =
+                Color.FromArgb(60, 40, 50);
+
+            tabela.AlternatingRowsDefaultCellStyle.BackColor =
+                Color.FromArgb(253, 240, 245);
+
+            tabela.GridColor =
+                Color.FromArgb(240, 220, 230);
+
+            tabela.ColumnHeadersHeight = 42;
+            tabela.RowTemplate.Height = 38;
         }
 
         // Učitavanje porudžbina
@@ -129,50 +294,7 @@ namespace Cvecara_AP.Forms
                 dgvPorudzbine.DataSource = null;
                 dgvPorudzbine.DataSource = lista;
 
-                if (dgvPorudzbine.Columns["PorudzbinaId"] != null)
-                {
-                    dgvPorudzbine.Columns["PorudzbinaId"].HeaderText =
-                        "Br. porudžbine";
-                }
-
-                if (dgvPorudzbine.Columns["Kupac"] != null)
-                {
-                    dgvPorudzbine.Columns["Kupac"].HeaderText =
-                        "Kupac";
-                }
-
-                if (dgvPorudzbine.Columns["Datum"] != null)
-                {
-                    dgvPorudzbine.Columns["Datum"].HeaderText =
-                        "Datum porudžbine";
-
-                    dgvPorudzbine.Columns["Datum"]
-                        .DefaultCellStyle.Format = "dd.MM.yyyy.";
-                }
-
-                if (dgvPorudzbine.Columns["DatumIsporuke"] != null)
-                {
-                    dgvPorudzbine.Columns["DatumIsporuke"].HeaderText =
-                        "Datum isporuke";
-
-                    dgvPorudzbine.Columns["DatumIsporuke"]
-                        .DefaultCellStyle.Format = "dd.MM.yyyy.";
-                }
-
-                if (dgvPorudzbine.Columns["UkupnaCena"] != null)
-                {
-                    dgvPorudzbine.Columns["UkupnaCena"].HeaderText =
-                        "Ukupno (RSD)";
-
-                    dgvPorudzbine.Columns["UkupnaCena"]
-                        .DefaultCellStyle.Format = "N2";
-                }
-
-                if (dgvPorudzbine.Columns["Status"] != null)
-                {
-                    dgvPorudzbine.Columns["Status"].HeaderText =
-                        "Status";
-                }
+                PodesiKolonePorudzbina();
 
                 dgvPorudzbine.ClearSelection();
                 dgvPorudzbine.CurrentCell = null;
@@ -190,6 +312,55 @@ namespace Cvecara_AP.Forms
                     "Greška",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        // Podešavanje naziva kolona
+        private void PodesiKolonePorudzbina()
+        {
+            if (dgvPorudzbine.Columns["PorudzbinaId"] != null)
+            {
+                dgvPorudzbine.Columns["PorudzbinaId"].HeaderText =
+                    "Br. porudžbine";
+            }
+
+            if (dgvPorudzbine.Columns["Kupac"] != null)
+            {
+                dgvPorudzbine.Columns["Kupac"].HeaderText =
+                    "Kupac";
+            }
+
+            if (dgvPorudzbine.Columns["Datum"] != null)
+            {
+                dgvPorudzbine.Columns["Datum"].HeaderText =
+                    "Datum porudžbine";
+
+                dgvPorudzbine.Columns["Datum"]
+                    .DefaultCellStyle.Format = "dd.MM.yyyy.";
+            }
+
+            if (dgvPorudzbine.Columns["DatumIsporuke"] != null)
+            {
+                dgvPorudzbine.Columns["DatumIsporuke"].HeaderText =
+                    "Datum isporuke";
+
+                dgvPorudzbine.Columns["DatumIsporuke"]
+                    .DefaultCellStyle.Format = "dd.MM.yyyy.";
+            }
+
+            if (dgvPorudzbine.Columns["UkupnaCena"] != null)
+            {
+                dgvPorudzbine.Columns["UkupnaCena"].HeaderText =
+                    "Ukupno (RSD)";
+
+                dgvPorudzbine.Columns["UkupnaCena"]
+                    .DefaultCellStyle.Format = "N2";
+            }
+
+            if (dgvPorudzbine.Columns["Status"] != null)
+            {
+                dgvPorudzbine.Columns["Status"].HeaderText =
+                    "Status";
             }
         }
 
@@ -291,6 +462,8 @@ namespace Cvecara_AP.Forms
                 lblStavke.Text =
                     "Stavke porudžbine br. " +
                     p.PorudzbinaId;
+
+                PodesiIzgledJedneTabele(dgvStavke);
             }
             catch (Exception ex)
             {

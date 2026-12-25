@@ -248,17 +248,18 @@ namespace Cvecara_AP.Forms
             PodesiIzgledTabele();
         }
 
+        // Izgled tabele - ista boja zaglavlja kao kod kupaca
         private void PodesiIzgledTabele()
         {
             dgvDobavljaci.EnableHeadersVisualStyles = false;
 
-            // Roze zaglavlje
+            // Tamnorozе zaglavlje
             dgvDobavljaci.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(245, 220, 231);
+                Color.FromArgb(176, 42, 96);
 
-            // Tamnoroze nazivi kolona
+            // Beli nazivi kolona
             dgvDobavljaci.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.FromArgb(146, 59, 96);
+                Color.White;
 
             dgvDobavljaci.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Segoe UI", 10, FontStyle.Bold);
